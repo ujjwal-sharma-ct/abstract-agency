@@ -40,7 +40,7 @@
         ::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="m-0 p-0 bg-lightbg min-h-screen text-gray-800 flex overflow-hidden">
+<body class="m-0 p-0 bg-lightbg min-h-screen text-gray-800 flex overflow-hidden" data-s6-page data-s1-states="default loading empty error validation denied large acknowledge notsent noagreement branch conflict">
 
     <!-- Sidebar -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex-shrink-0 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto z-20">
@@ -152,12 +152,12 @@
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
                 <div class="flex items-center gap-2">
-                    <h2 class="text-lg font-sora font-semibold text-gray-900">Self-Bills</h2>
+                    <h2 class="text-lg font-sora font-semibold text-gray-900" data-s6-text="Self-bills">Self-Bills</h2>
                 </div>
             </div>
             
             <div class="flex items-center gap-4">
-                <div class="relative hidden sm:block">
+                <div class="relative hidden sm:block" data-s7-later>
                     <a id="search-open" href="agency.shell.search-results.html" aria-label="Open search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue transition-colors"><i class="fa-solid fa-search text-gray-400 text-sm"></i></a>
                     <input type="text" onkeydown="if(event.key==='Enter'){window.location.href='agency.shell.search-results.html?q='+encodeURIComponent(this.value)}" aria-label="Search" placeholder="Search vacancies, candidates..." class="pl-9 pr-4 py-1.5 bg-lightbg border-transparent focus:bg-white focus:border-blue focus:ring-1 focus:ring-blue rounded-md text-sm w-64 transition-all outline-none">
                 </div>
@@ -165,8 +165,8 @@
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="bell-dot absolute top-0 right-0 w-2 h-2 bg-danger rounded-full border border-white"></span>
                 </button>
-                <div class="h-6 w-px bg-gray-200 mx-2"></div>
-                <div class="relative hidden sm:block">
+                <div class="h-6 w-px bg-gray-200 mx-2" data-s7-later></div>
+                <div class="relative hidden sm:block" data-s7-later>
                     <select aria-label="Branch scope" class="appearance-none bg-transparent border border-gray-200 rounded-md pl-3 pr-8 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue cursor-pointer">
                         <option>All branches</option>
                         <option>London HQ</option>
@@ -185,60 +185,62 @@
                 <!-- Page Header & Actions -->
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div>
-                        <h1 class="text-2xl font-sora font-bold text-navy">Agency Self-Bills</h1>
-                        <p class="text-sm text-gray-500 mt-1">Manage and view all self-billing invoices across your branches.</p>
+                        <h1 class="text-2xl font-sora font-bold text-navy" data-s6-text="Self-bills">Agency Self-Bills</h1>
+                        <p id="sb-sub" class="text-sm text-gray-500 mt-1">Manage and view all self-billing invoices across your branches.</p>
                     </div>
                 </div>
+                <div id="sb-banner" class="space-y-3" hidden></div>
+                <div id="sb-state" hidden></div>
 
                 <!-- KPI Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div id="sb-kpis" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-sm font-medium text-gray-500">Total Outstanding</p>
-                                <h3 class="text-2xl font-sora font-bold text-navy mt-1">£24,500.00</h3>
+                                <p id="sb-k1-l" class="text-sm font-medium text-gray-500">Total Outstanding</p>
+                                <h3 id="sb-k1" class="text-2xl font-sora font-bold text-navy mt-1">£24,500.00</h3>
                             </div>
                             <div class="w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center text-warning">
                                 <i class="fa-solid fa-clock"></i>
                             </div>
                         </div>
-                        <p class="text-xs text-gray-500 mt-4"><span class="text-gray-900 font-medium">12</span> pending invoices</p>
+                        <p id="sb-k1-n" class="text-xs text-gray-500 mt-4"><span class="text-gray-900 font-medium">12</span> pending invoices</p>
                     </div>
                     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-sm font-medium text-gray-500">Paid This Month</p>
-                                <h3 class="text-2xl font-sora font-bold text-navy mt-1">£85,240.50</h3>
+                                <p id="sb-k2-l" class="text-sm font-medium text-gray-500">Paid This Month</p>
+                                <h3 id="sb-k2" class="text-2xl font-sora font-bold text-navy mt-1">£85,240.50</h3>
                             </div>
                             <div class="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center text-success">
                                 <i class="fa-solid fa-check-double"></i>
                             </div>
                         </div>
-                        <p class="text-xs text-gray-500 mt-4"><span class="text-gray-900 font-medium">45</span> settled invoices</p>
+                        <p id="sb-k2-n" class="text-xs text-gray-500 mt-4"><span class="text-gray-900 font-medium">45</span> settled invoices</p>
                     </div>
                     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-sm font-medium text-gray-500">Overdue</p>
-                                <h3 class="text-2xl font-sora font-bold text-danger mt-1">£0.00</h3>
+                                <p id="sb-k3-l" class="text-sm font-medium text-gray-500">Overdue</p>
+                                <h3 id="sb-k3" class="text-2xl font-sora font-bold text-danger mt-1">£0.00</h3>
                             </div>
                             <div class="w-10 h-10 rounded-full bg-danger/10 flex items-center justify-center text-danger">
                                 <i class="fa-solid fa-triangle-exclamation"></i>
                             </div>
                         </div>
-                        <p class="text-xs text-gray-500 mt-4"><span class="text-gray-900 font-medium">0</span> overdue invoices</p>
+                        <p id="sb-k3-n" class="text-xs text-gray-500 mt-4"><span class="text-gray-900 font-medium">0</span> overdue invoices</p>
                     </div>
                 </div>
 
                 <!-- Main Data Card -->
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div id="sb-card" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                     
                     <!-- Filters Bar -->
                     <div class="p-4 border-b border-gray-200 bg-white flex flex-col md:flex-row gap-4 justify-between items-center">
                         <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
                             <!-- Branch Dropdown -->
                             <div class="relative min-w-[160px]">
-                                <select class="w-full appearance-none pl-3 pr-10 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue focus:border-blue text-gray-700">
+                                <select id="sb-branch" aria-label="Branch" class="w-full appearance-none pl-3 pr-10 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue focus:border-blue text-gray-700">
                                     <option value="">All Branches</option>
                                     <option value="bham">Birmingham Central</option>
                                     <option value="manc">Manchester Hub</option>
@@ -249,7 +251,7 @@
 
                             <!-- Status Dropdown -->
                             <div class="relative min-w-[140px]">
-                                <select class="w-full appearance-none pl-3 pr-10 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue focus:border-blue text-gray-700">
+                                <select id="sb-status" aria-label="Status" class="w-full appearance-none pl-3 pr-10 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue focus:border-blue text-gray-700">
                                     <option value="">All Statuses</option>
                                     <option value="generated">Generated</option>
                                     <option value="sent">Sent</option>
@@ -262,11 +264,12 @@
                             <!-- Date Range -->
                             <div class="relative min-w-[200px]">
                                 <i class="fa-regular fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                                <input type="text" placeholder="Filter by Date Range..." value="Last 30 Days" class="w-full pl-9 pr-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue focus:border-blue text-gray-700 cursor-pointer" readonly>
+                                <input id="sb-range" aria-label="Date range" type="text" placeholder="Filter by Date Range..." value="Last 30 Days" class="w-full pl-9 pr-3 py-2 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue focus:border-blue text-gray-700 cursor-pointer" readonly>
                             </div>
+                            <div id="sb-range-err" class="w-full"></div>
                         </div>
 
-                        <div class="flex items-center gap-3 w-full md:w-auto">
+                        <div class="flex items-center gap-3 w-full md:w-auto" data-s7-later>
                             <button onclick="toast('Download started — the file will appear in your downloads.','fa-file-arrow-down')" class="px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors whitespace-nowrap">
                                 <i class="fa-solid fa-download mr-1.5"></i> Export CSV
                             </button>
@@ -274,9 +277,9 @@
                     </div>
 
                     <!-- Table -->
-                    <div class="overflow-x-auto">
+                    <div class="overflow-x-auto" role="region" aria-label="Self-bills" tabindex="0">
                         <table class="w-full text-left border-collapse whitespace-nowrap">
-                            <thead class="bg-gray-50 border-b border-gray-200">
+                            <thead id="sb-thead" class="bg-gray-50 border-b border-gray-200">
                                 <tr>
                                     <th class="py-3 px-5 text-xs font-bold text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100 group">
                                         Self-Bill Number <i class="fa-solid fa-arrow-down-long text-gray-300 group-hover:text-gray-500 ml-1"></i>
@@ -297,7 +300,7 @@
                                     <th class="py-3 px-5 text-xs font-bold text-gray-500 uppercase tracking-wider text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-gray-100">
+                            <tbody id="sb-rows" class="divide-y divide-gray-100">
                                 <!-- Row 1 -->
                                 <tr class="hover:bg-blue/5 transition-colors cursor-pointer group" onclick="window.location.href='agency.money.self-bill-detail.html'">
                                     <td class="py-4 px-5 text-sm font-mono font-medium text-blue group-hover:underline">SB-2023-1042</td>
@@ -408,13 +411,13 @@
                         </table>
                     </div>
 
-                    <div class="px-5 py-3 border-t border-gray-100 bg-gray-50/50 text-xs text-gray-500 flex flex-col gap-1">
+                    <div id="sb-notes" class="px-5 py-3 border-t border-gray-100 bg-gray-50/50 text-xs text-gray-500 flex flex-col gap-1">
                         <span class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-blue mt-0.5"></i> Self-bills are generated only after the corresponding client invoice is raised. The Period column shows the client invoice period that gated each self-bill.</span>
                         <span class="flex items-start gap-2"><i class="fa-solid fa-sterling-sign text-gray-400 mt-0.5"></i> Totals are calculated on agency pay rates only.</span>
                     </div>
 
                     <!-- Pagination -->
-                    <div class="p-4 border-t border-gray-200 bg-white flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div id="sb-pager" class="p-4 border-t border-gray-200 bg-white flex flex-col sm:flex-row justify-between items-center gap-4">
                         <div class="text-sm text-gray-500">
                             Showing <span class="font-medium text-gray-900">1</span> to <span class="font-medium text-gray-900">4</span> of <span class="font-medium text-gray-900">128</span> results
                         </div>
@@ -755,7 +758,7 @@
             },
             acknowledgeSelfBill: {
                 title: 'Acknowledge this self-bill?',
-                body: 'You are confirming the figures match your records. The self-bill moves from Sent to Acknowledged and Abstract is notified. Raise a query with Abstract instead if anything looks wrong.',
+                body: 'Acknowledging confirms the figures as received. The self-bill moves from Sent to Acknowledged and Abstract is told; Abstract then pays it. If anything looks wrong, contact Abstract instead of acknowledging.',
                 cta: 'Acknowledge', tone: 'success'
             },
             unbookDay: {
@@ -764,12 +767,14 @@
                 cta: 'Send request', tone: 'blue'
             }
         };
-        function openConfirm(key) {
+        // onGo (slice 6): the action the confirm runs; title: a title naming the record
+        function openConfirm(key, onGo, title) {
             var c = CONFIRMS[key]; if (!c) return;
-            document.getElementById('confirm-title').textContent = c.title;
+            document.getElementById('confirm-title').textContent = title || c.title;
             document.getElementById('confirm-body').textContent = c.body;
             var go = document.getElementById('confirm-go');
             go.textContent = c.cta;
+            go.onclick = function () { closeConfirm(); if (onGo) onGo(); };
             go.className = 'px-4 py-2 text-white rounded-md text-sm font-medium transition-colors bg-' + c.tone + ' hover:bg-' + c.tone + '/90';
             var icon = document.getElementById('confirm-icon');
             icon.className = 'w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-' + c.tone + '/10 text-' + c.tone;
@@ -855,6 +860,160 @@
         }
     </script>
 
+<script src="slice5-proto.js"></script>
+<script src="slice5-agency.js"></script>
+<script src="slice6-proto.js"></script>
+<script>
+/* Slice 6 — Self-bills (TSD §3.3.11 /agency/self-bills, 6.7 TV-1, TV-3, TV-7; GET /self-bills: filters branch (subtree),
+   status, from / to; 20 a page). Drawn in slice 6 mode into the export's own KPI tiles, filter bar, table and footer; the
+   export's static rows stay in the file and show in the full product. Period, net, VAT, gross, due and the kernel's
+   self-bill words (Generated, Sent, Acknowledged, Paid); Acknowledge on a Sent self-bill behind the page's own confirm.
+   No charge figure, no margin, no client invoice number, no source (an agency page). Seen by Administrator and Finance
+   (self_bill:view); a Recruiter has no Self-bills item and a deep link answers the denied card. */
+(function () {
+  var esc = A5.esc, page = 1, ORIG = {};
+  var IDS = ['sb-sub', 'sb-k1-l', 'sb-k1', 'sb-k1-n', 'sb-k2-l', 'sb-k2', 'sb-k2-n', 'sb-k3-l', 'sb-k3', 'sb-k3-n', 'sb-branch', 'sb-status', 'sb-thead', 'sb-rows', 'sb-notes', 'sb-pager'];
+  function $(id) { return document.getElementById(id); }
+  // the export's own content, kept so the full product shows it again after slice 6 mode
+  function keep() { IDS.forEach(function (id) { if (ORIG[id] == null) ORIG[id] = $(id).innerHTML; }); if (ORIG.range == null) ORIG.range = $('sb-range').value; }
+  function restore() {
+    IDS.forEach(function (id) { if (ORIG[id] != null) $(id).innerHTML = ORIG[id]; });
+    if (ORIG.range != null) $('sb-range').value = ORIG.range;
+    ['sb-banner', 'sb-state'].forEach(function (id) { $(id).hidden = true; });
+    ['sb-kpis', 'sb-card'].forEach(function (id) { $(id).hidden = false; });
+    $('sb-range-err').innerHTML = ''; $('sb-pager').hidden = false;
+    var c = document.querySelector('[data-a5-cards]'); if (c) c.hidden = true;
+    var f = $('sb-rows').closest('.overflow-x-auto'); f.classList.remove('hidden', 'xl:block');
+  }
+  var TH = 'py-3 px-5 text-xs font-bold text-gray-500 uppercase tracking-wider';
+  function head() {
+    return '<tr>' + [['Self-bill', ''], ['Issued', ''], ['Branches', ''], ['Period', ''], ['Net (GBP)', ' text-right'], ['VAT (GBP)', ' text-right'], ['Gross (GBP)', ' text-right'], ['Due', ''], ['Status', ' text-center'], ['Actions', ' text-right']]
+      .map(function (h) { return '<th class="' + TH + h[1] + '">' + h[0] + '</th>'; }).join('') + '</tr>';
+  }
+  function list(state) {
+    var all = state === 'empty' ? [] : state === 'large' ? S6.large.selfBills() : S6.selfBills();
+    if (state === 'notsent' || state === 'noagreement') all = all.map(function (s) { s = JSON.parse(JSON.stringify(s)); if (s.id === 'sb-7') { s.status = 'Generated'; s.sentAt = null; s.acknowledgedAt = null; s.acknowledgedByName = null; } return s; });
+    if (state === 'acknowledge' || state === 'conflict') all = all.map(function (s) { if (s.id === 'sb-7') { s = JSON.parse(JSON.stringify(s)); s.status = 'Sent'; s.acknowledgedAt = null; s.acknowledgedByName = null; } return s; });
+    return all;
+  }
+  function href(s) { return s.id && s.id.indexOf('lsb-') !== 0 ? 'agency.money.self-bill-detail.html?id=' + encodeURIComponent(s.id) : 'agency.money.self-bill-detail.html?id=sb-7&state=large'; }
+  function branches(s) { return s.branchCount === 1 ? '1 branch' : s.branchCount + ' branches'; }
+  function ackBtn(s) { return '<button type="button" data-ack="' + esc(s.id) + '" class="px-2.5 py-1 bg-warning/10 text-warning border border-warning/20 rounded text-[11px] font-semibold hover:bg-warning/20 transition-colors"><i class="fa-solid fa-check mr-1"></i> Acknowledge</button>'; }
+  function pdf(s) {
+    return s.documentState === 'ready' ? '<button type="button" data-s6-download="' + esc(s.selfBillNumber) + '.pdf" onclick="event.stopPropagation()" aria-label="Download ' + esc(s.selfBillNumber) + ' PDF" class="p-1.5 text-gray-400 hover:text-blue transition-colors rounded hover:bg-blue/10"><i class="fa-solid fa-file-pdf"></i></button>'
+      : '<span class="p-1.5 text-gray-400" title="The PDF is being prepared"><i class="fa-solid fa-spinner fa-spin"></i><span class="sr-only">PDF rendering</span></span>';
+  }
+  function statusCell(s) {
+    return S6.ui.selfBillBadge(s.status, true) +
+      (s.status === 'Acknowledged' && s.acknowledgedByName ? '<div class="text-[11px] text-gray-500 mt-1">by ' + esc(s.acknowledgedByName) + ', ' + S6.date(s.acknowledgedAt) + '</div>' : '') +
+      (s.status === 'Generated' ? '<div class="text-[11px] text-gray-500 mt-1 whitespace-normal max-w-[11rem] mx-auto">' + esc(S6.why.ackNotSent) + '</div>' : '');
+  }
+  function row(s) {
+    var h = href(s);
+    return '<tr class="hover:bg-blue/5 transition-colors cursor-pointer group" onclick="window.location.href=\'' + h + '\'">' +
+      '<td class="py-4 px-5 text-sm font-mono font-medium text-blue group-hover:underline">' + esc(s.selfBillNumber) + '</td>' +
+      '<td class="py-4 px-5 text-sm text-gray-900">' + S6.date(s.issueDate) + '</td>' +
+      '<td class="py-4 px-5 text-sm text-gray-700">' + branches(s) + '</td>' +
+      '<td class="py-4 px-5 text-sm text-gray-500">' + S6.period(s.periodStart, s.periodEnd) + '</td>' +
+      '<td class="py-4 px-5 text-sm font-mono text-gray-700 text-right">' + S6.money(s.netTotal) + '</td>' +
+      '<td class="py-4 px-5 text-sm font-mono text-gray-500 text-right">' + S6.money(s.vatTotal) + '</td>' +
+      '<td class="py-4 px-5 text-sm font-mono font-bold text-navy text-right">' + S6.money(s.grossTotal) + '</td>' +
+      '<td class="py-4 px-5 text-sm text-gray-700">' + S6.date(s.dueDate) + '</td>' +
+      '<td class="py-4 px-5 text-center">' + statusCell(s) + '</td>' +
+      '<td class="py-4 px-5 text-right"><div class="flex items-center justify-end gap-2" onclick="event.stopPropagation()">' + (s.status === 'Sent' ? ackBtn(s) : '') +
+        '<a href="' + h + '" class="p-1.5 inline-flex text-gray-400 hover:text-blue transition-colors rounded hover:bg-blue/10" aria-label="View ' + esc(s.selfBillNumber) + '"><i class="fa-regular fa-eye"></i></a>' + pdf(s) + '</div></td></tr>';
+  }
+  // below 1280 px each self-bill as a card in the same white card (A5.mirror, slice 5's agency lists)
+  function card(s) {
+    var h = href(s);
+    return '<div class="p-4 sm:px-5 hover:bg-blue/5 transition-colors cursor-pointer" onclick="window.location.href=\'' + h + '\'">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-sm font-mono font-medium text-blue">' + esc(s.selfBillNumber) + '</p><p class="text-xs text-gray-500">Issued ' + S6.date(s.issueDate) + ' · ' + branches(s) + '</p></div><div class="text-right">' + statusCell(s) + '</div></div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3">' + A5.fact('Period', S6.period(s.periodStart, s.periodEnd)) + A5.fact('Net', '<span class="font-mono">' + S6.money(s.netTotal) + '</span>') + A5.fact('VAT', '<span class="font-mono">' + S6.money(s.vatTotal) + '</span>') +
+      A5.fact('Gross', '<span class="font-mono font-bold text-navy">' + S6.money(s.grossTotal) + '</span>') + A5.fact('Due', S6.date(s.dueDate)) + '</div>' +
+      '<div class="flex items-center gap-2 mt-3" onclick="event.stopPropagation()">' + (s.status === 'Sent' ? ackBtn(s) : '') + '<a href="' + h + '" class="p-1.5 inline-flex text-gray-400 hover:text-blue rounded" aria-label="View ' + esc(s.selfBillNumber) + '"><i class="fa-regular fa-eye"></i></a>' + pdf(s) + '</div></div>';
+  }
+  function kpis(all, state) {
+    $('sb-k1-l').textContent = 'Awaiting payment'; $('sb-k2-l').textContent = 'Paid this month'; $('sb-k3-l').textContent = 'Past its due date';
+    if (state === 'loading') { ['sb-k1', 'sb-k2', 'sb-k3'].forEach(function (id) { $(id).innerHTML = '<span class="block h-6 w-28 rounded bg-gray-200 animate-pulse mt-1"></span><span class="sr-only">Loading</span>'; }); ['sb-k1-n', 'sb-k2-n', 'sb-k3-n'].forEach(function (id) { $(id).innerHTML = '<span class="inline-block h-2.5 w-24 rounded bg-gray-100 animate-pulse"></span>'; }); return; }
+    var open = all.filter(function (s) { return s.status !== 'Paid'; }), paid = all.filter(function (s) { return s.status === 'Paid' && s.paidOn && s.paidOn.slice(0, 7) === S6.TODAY.slice(0, 7); });
+    var past = open.filter(function (s) { return s.status !== 'Generated' && s.dueDate < S6.TODAY; });
+    var sum = function (a) { return a.reduce(function (m, s) { return m + s.grossTotal; }, 0); }, n = function (k, w) { return '<span class="text-gray-900 font-medium">' + k + '</span> ' + w + (k === 1 ? '' : 's'); };
+    $('sb-k1').textContent = S6.money(sum(open)); $('sb-k1-n').innerHTML = n(open.length, 'self-bill') + ' not yet paid';
+    $('sb-k2').textContent = S6.money(sum(paid)); $('sb-k2-n').innerHTML = n(paid.length, 'self-bill') + ' paid in ' + S6.date(S6.TODAY).replace(/^\d+ /, '');
+    $('sb-k3').textContent = S6.money(sum(past)); $('sb-k3-n').innerHTML = n(past.length, 'self-bill') + ' not paid by the due date';
+  }
+  function banner(state) {
+    var b = $('sb-banner'), h = [];
+    var ag = S6.org().agreement;
+    if (state === 'noagreement' || (ag && !ag.inDate)) h.push(A5.alert('warning', '<strong>' + esc(S6.why.noAgreement) + '</strong> Abstract holds the self-bills of your invoiced weeks until it is; nothing owed to you is lost. Ask Abstract to send the self-billing agreement for signature.'));
+    if (state === 'branch') h.push(A5.alert('info', 'You see the self-bills that carry your branch, <strong>Leeds branch</strong>. A self-bill’s totals are the whole document’s; its detail shows your branch’s lines.'));
+    if (state === 'conflict') h.push(A5.alert('error', '<strong>TFR-00007 changed since you opened this page, so it was not acknowledged.</strong> Abstract may have updated it. <button type="button" onclick="location.reload()" class="underline font-semibold">Reload</button> to see its latest state.'));
+    b.innerHTML = h.join(''); b.hidden = !h.length;
+  }
+  function acknowledge(id) {
+    var s = S6.selfBill(id);
+    openConfirm('acknowledgeSelfBill', function () {
+      try { S6.act.acknowledge(id); toast(s.selfBillNumber + ' acknowledged. Abstract has been told.', 'fa-circle-check'); }
+      catch (e) { toast(e.message, 'fa-circle-exclamation'); }
+      paint(A5.state());
+    }, 'Acknowledge ' + s.selfBillNumber + '?');
+  }
+  function labels(six) { document.querySelectorAll('[data-s6-text]').forEach(function (e) { if (e.dataset.s6Orig == null) e.dataset.s6Orig = e.textContent; e.textContent = six ? e.getAttribute('data-s6-text') : e.dataset.s6Orig; }); }
+  function paint(state) {
+    labels(S6.six());
+    if (!S6.six()) { restore(); return; }
+    keep();
+    var slot = $('sb-state'), cardEl = $('sb-card'), k = $('sb-kpis');
+    $('sb-sub').textContent = 'The self-bills Abstract raises for your agency, at your agency pay rates.';
+    $('sb-range-err').innerHTML = ''; slot.hidden = true; cardEl.hidden = false; k.hidden = false;
+    if (!$('sb-branch').dataset.s6) {
+      $('sb-branch').dataset.s6 = '1';
+      $('sb-status').onchange = function () { page = 1; paint(A5.state()); };
+    }
+    $('sb-branch').innerHTML = '<option value="">All branches</option><option value="tf-north">North</option><option value="tf-leeds">— Leeds branch</option><option value="tf-mid">Midlands</option><option value="tf-bham">— Birmingham branch</option>';
+    if (state === 'branch') $('sb-branch').innerHTML = '<option value="tf-leeds">Leeds branch</option>';
+    $('sb-branch').value = $('sb-branch').dataset.v || (state === 'branch' ? 'tf-leeds' : '');
+    $('sb-branch').onchange = function () { $('sb-branch').dataset.v = $('sb-branch').value; page = 1; paint(A5.state()); };
+    if (!/value="Generated"/.test($('sb-status').innerHTML)) $('sb-status').innerHTML = '<option value="">All statuses</option>' + ['Generated', 'Sent', 'Acknowledged', 'Paid'].map(function (w) { return '<option value="' + w + '">' + w + '</option>'; }).join('');
+    $('sb-range').value = '1 Sep 2026 – 10 Oct 2026';
+    $('sb-thead').innerHTML = head();
+    $('sb-notes').innerHTML = '<span class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-blue mt-0.5"></i> Abstract’s weekly run produces a self-bill once the client invoice for the period is issued. The period is the weeks the self-bill pays for.</span>' +
+      '<span class="flex items-start gap-2"><i class="fa-solid fa-sterling-sign text-gray-400 mt-0.5"></i> Figures are at your agency pay rates. A change Abstract makes to an invoiced week appears as an adjustment line on your next self-bill.</span>';
+    banner(state);
+    if (state === 'error' || state === 'denied') {
+      slot.hidden = false; cardEl.hidden = true; k.hidden = true;
+      slot.innerHTML = A5.stateCard(state, state === 'denied' ? { title: 'You don’t have access to self-bills', body: 'Self-bills are for administrators and finance users at your agency. Ask an administrator if you need them.' } : { body: 'We couldn’t load your self-bills. Nothing has changed on them.' });
+      return;
+    }
+    var all = list(state);
+    kpis(all, state);
+    var body = $('sb-rows'), pager = $('sb-pager');
+    if (state === 'loading') { body.innerHTML = A5.skeletonRows(10, 6); A5.mirror(body); pager.hidden = true; return; }
+    if (!all.length) {
+      slot.hidden = false; cardEl.hidden = true;
+      slot.innerHTML = A5.stateCard('empty', { icon: 'fa-file-invoice-dollar', title: 'No self-bills yet', body: 'Abstract’s weekly run produces a self-bill once the client invoice for your candidates’ weeks is issued. It appears here when it does.' });
+      return;
+    }
+    if (state === 'validation') {
+      $('sb-range').value = '10 Oct 2026 – 1 Sep 2026';
+      $('sb-range-err').innerHTML = A5.fieldError('The end date is before the start date. Choose an end date on or after 10 Oct 2026.');
+      body.innerHTML = '<tr><td colspan="10" class="px-6 py-10 text-center text-sm text-gray-500">Nothing was searched.</td></tr>'; A5.mirror(body); pager.hidden = true; return;
+    }
+    var br = $('sb-branch').value, st = $('sb-status').value;
+    // the branch filter takes the subtree (agencyOrgNodeId): TFR-00007's one section is Leeds branch, under North
+    function hasBranch(s) { if (!br) return true; var north = ['tf-north', 'tf-leeds'].indexOf(br) >= 0; return s.id.indexOf('lsb-') === 0 ? north || s.branchCount > 1 : north; }
+    var shown = all.filter(function (s) { return (!st || s.status === st) && hasBranch(s); });
+    if (!shown.length) { body.innerHTML = '<tr><td colspan="10" class="px-6 py-10 text-center text-sm text-gray-500">No self-bill matches these filters.</td></tr>'; A5.mirror(body); pager.hidden = true; return; }
+    var r = A5.pager(pager, shown.length, page, function (p) { page = p; paint(A5.state()); });
+    var slice = shown.slice(r.from, r.to);
+    body.innerHTML = slice.map(row).join('');
+    A5.mirror(body, slice.map(card).join(''));
+    document.querySelectorAll('[data-ack]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); if (A5.state() === 'conflict') { banner('conflict'); return; } acknowledge(b.getAttribute('data-ack')); }; });
+    if (state === 'acknowledge' && !document.getElementById('confirm-modal').classList.contains('flex')) acknowledge('sb-7');
+  }
+  A5.ready(paint);
+})();
+</script>
 <script src="slice1-kit.js"></script>
 </body>
 </html>

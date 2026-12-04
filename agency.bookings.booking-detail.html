@@ -806,6 +806,7 @@
 
 <script src="slice5-proto.js"></script>
 <script src="slice5-agency.js"></script>
+<script src="slice6-proto.js"></script>
 <script>
 /* Slice 5 C5 — Booking Detail with AgencyBookingWeeks (TSD 5.8 TV-5, TV-6, TV-7; §3.3.4 rule 2; §3.3.6; §3.3.7).
    ?id=<booking id> (default b2210, BK-2210). The agency reads reference, candidate, job role, client, business unit,
@@ -821,12 +822,47 @@
   function signed(x) { var n = Number(x); return (n < 0 ? '−' : '') + A5.money(Math.abs(n)); }
   function addDays(d, n) { var p = d.split('-'), x = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return x.toISOString().slice(0, 10); }
   function info(label, value, hl) { return hl ? '<div class="bg-blue/5 p-3 rounded-lg border border-blue/10"><label class="block text-xs font-bold text-blue uppercase tracking-wider mb-1">' + label + '</label>' + value + '</div>' : '<div><label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">' + label + '</label><p class="text-sm font-medium text-gray-900">' + value + '</p></div>'; }
+  // Slice 6 (TSD §3.3.11 /agency/bookings/:id, 6.7 TV-4; §3.3.8 rule 6): in slice 6 mode and the full product an invoiced
+  // week reads its status Invoiced (Adjusted once Abstract has adjusted it) and the self-bill it was settled on; an adjusted
+  // day reads its new hours and pay, Abstract's reason, and the change. The agency's copy carries the pay change only; the
+  // day's own Agency net margin is worked out as slice5-proto.js works it out (the worker's gross pay scaled by the hours,
+  // the engine's statutory rates). Nothing of this draws in slice 5 mode.
+  var STAT_BP = [1500, 1207, 300, 50];
+  function s6Weeks(b, weeks) {
+    if (!(window.S6 && S6.on())) return weeks;
+    var pen = function (x) { return Math.round(Number(x) * 100); }, money = function (p) { return (p / 100).toFixed(2); };
+    return weeks.map(function (w) {
+      if (!w.invoicedAt) return w;
+      w = JSON.parse(JSON.stringify(w));
+      var mark = S6.weekMark(b.id, w.weekStart), adj = S6.adjustments().filter(function (a) { return a.bookingId === b.id && a.weekStart === w.weekStart; });
+      w.status = adj.length ? 'Adjusted' : 'Invoiced';
+      if (mark) w.selfBill = mark;
+      adj.forEach(function (a) {
+        a.days.forEach(function (d) {
+          var y = w.days.filter(function (x) { return x.date === d.date; })[0]; if (!y) return;
+          var before = Number(y.hours || d.before.hours), after = Number(d.after.hours);
+          y.hours = d.after.hours; y.adjustment = { from: d.before.hours, to: d.after.hours, payDelta: d.payDelta, reason: a.reason, at: a.createdAt };
+          if (y.agencyCost != null && d.payDelta != null) {
+            var cost = pen(y.agencyCost), workerTotal = cost - pen(y.agencyNetMargin), wgp = Math.round(workerTotal / 1.3057);
+            var wgpAfter = Math.round(wgp * after / before), statAfter = STAT_BP.reduce(function (m, bp) { return m + Math.round(wgpAfter * bp / 10000); }, 0);
+            y.agencyCost = money(cost + d.payDelta); y.agencyNetMargin = money(cost + d.payDelta - (wgpAfter + statAfter)); y.paidHours = d.after.hours;
+          }
+        });
+      });
+      if (adj.length) {
+        w.agencyCost = money(w.days.reduce(function (m, y) { return m + (y.agencyCost ? pen(y.agencyCost) : 0); }, 0));
+        w.paidHours = money(w.days.reduce(function (m, y) { return m + (y.paidHours ? pen(y.paidHours) : 0); }, 0));
+        if (w.agencyNetMargin != null) w.agencyNetMargin = money(w.days.reduce(function (m, y) { return m + (y.agencyNetMargin != null ? pen(y.agencyNetMargin) : 0); }, 0));
+      }
+      return w;
+    });
+  }
   function weeksFor(b, state) {
     if (state === 'noweek') return [];
     var w = S5.agencyWeeks(b.id);
     if (state === 'notinvoiced') w = w.map(function (x) { x = JSON.parse(JSON.stringify(x)); x.invoicedAt = null; delete x.agencyCost; delete x.agencyNetMargin; x.days.forEach(function (y) { delete y.agencyPayRate; delete y.agencyCost; delete y.agencyNetMargin; }); return x; });
     if (state === 'large') { var base = w[w.length - 1]; for (var i = 1; i <= 6; i++) { var c = JSON.parse(JSON.stringify(base)); c.id = null; c.weekStart = addDays(base.weekStart, -7 * i); c.status = 'Approved'; c.invoicedAt = null; delete c.agencyCost; delete c.agencyNetMargin; c.days = c.days.map(function (y, k) { return { date: addDays(c.weekStart, k), dayStatus: k < 5 ? 'Worked' : 'Not Booked', hours: k < 5 ? '8.00' : null, shiftName: k < 5 ? b.shiftName : null, inRange: true, confirmationState: null }; }); w.push(c); } }
-    return w;
+    return s6Weeks(b, w);
   }
   // One row per day, two lines at every width: the day's facts (status, hours, Shift; pay on an invoiced week, right) and,
   // full width under them, the absence with its comment, the override marker, the confirmation, its reason and Justify.
@@ -849,13 +885,17 @@
         (y.absenceComment ? '<p class="text-xs text-gray-500">' + esc(y.absenceComment) + '</p>' : '') +
         (y.confirmationState === 'Justified' && y.confirmation && y.confirmation.justification ? '<p class="text-xs text-gray-700">Reason: “' + esc(y.confirmation.justification) + '”</p>' : '') + '</div>';
     }
+    if (y.adjustment && inv) line2 += '<div class="mt-2 sm:pl-[108px] space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap"><i class="fa-solid fa-pen-to-square text-[10px]"></i> Adjusted by Abstract</span>' +
+      '<span class="text-xs text-gray-700 font-mono whitespace-nowrap">' + y.adjustment.from + ' → ' + y.adjustment.to + ' h</span>' + (y.adjustment.payDelta != null ? '<span class="text-xs font-mono font-semibold whitespace-nowrap ' + (y.adjustment.payDelta < 0 ? 'text-danger' : 'text-gray-900') + '">' + S6.money(y.adjustment.payDelta, { signed: true }) + '</span>' : '') + '<span class="text-xs text-gray-500">' + S5.fmtDate(y.adjustment.at) + '</span></div>' +
+      '<p class="text-xs text-gray-700">Reason: “' + esc(y.adjustment.reason) + '”</p></div>';
     return '<div class="px-5 py-3 ' + (y.confirmationState === 'Requested (awaiting agency)' ? 'bg-amber-50/40' : '') + '">' + line1 + line2 + '</div>';
   }
   function weekBlock(w, b) {
     var inv = !!w.invoicedAt, total = w.days.reduce(function (m, y) { return m + (y.hours ? Number(y.hours) : 0); }, 0);
     return '<div class="border-t border-gray-200 first:border-t-0">' +
       '<div class="px-5 py-3 bg-gray-50 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><span class="text-sm font-semibold text-gray-900">Week of ' + S5.fmtDate(w.weekStart) + '</span>' + A5.badge(w.status, true) +
-      (inv ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-solid fa-file-invoice text-[10px]"></i> Invoiced ' + S5.fmtDate(w.invoicedAt) + '</span>' : '') + '</div>' +
+      (inv ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-solid fa-file-invoice text-[10px]"></i> Invoiced ' + S5.fmtDate(w.invoicedAt) + '</span>' : '') +
+      (inv && w.selfBill ? '<a href="agency.money.self-bill-detail.html?id=' + encodeURIComponent(w.selfBill.agencySelfBillId) + '" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:border-blue hover:text-blue"><i class="fa-solid fa-file-invoice-dollar text-[10px]"></i> Self-billed on <span class="font-mono">' + esc(w.selfBill.selfBillNumber) + '</span></a>' : '') + '</div>' +
       '<span class="text-xs text-gray-500">' + total.toFixed(2) + ' hours worked' +
         // what Abstract pays the agency is "Agency gross pay", never a bare "Pay" (R5-D10); it pays for the Worked hours and
         // the paid absences, so the paid hours are said beside the worked ones

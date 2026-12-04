@@ -612,6 +612,7 @@
 
 <script src="slice5-proto.js"></script>
 <script src="slice5-agency.js"></script>
+<script src="slice6-proto.js"></script>
 <script>
 /* Slice 5 C6 — Pay Statement (TSD 5.8 TV-8; §3.3.5 slice 4, §3.3.8 slice 5). ?id=<statement id> (default
    ps-ts-s5-1-v1, Kofi Mensah, week of 28 Sep — the invoiced week). Hours by day, Shift and job role; the agency pay rate,
@@ -619,6 +620,25 @@
    State notinvoiced draws the same statement as a week that is not yet invoiced. */
 (function () {
   var esc = A5.esc;
+  // Slice 6 (TSD §3.3.11 /agency/payroll/:id, 6.7 TV-4; §3.3.8 rule 2): in slice 6 mode and the full product an invoiced
+  // week's statement names the self-bill it was settled on; once Abstract adjusts the week the statement is versioned
+  // (version 2), its adjusted day at the new hours and amount, with Abstract's reason. Nothing of this draws in slice 5 mode.
+  function s6Statement(s) {
+    if (!s || !(window.S6 && S6.on()) || !s.invoicedAt) return s;
+    s = JSON.parse(JSON.stringify(s));
+    var mark = S6.weekMark(s.bookingId, s.weekStart), adj = S6.adjustments().filter(function (a) { return a.bookingId === s.bookingId && a.weekStart === s.weekStart; });
+    if (mark) s.selfBill = mark;
+    if (adj.length) {
+      s.version = 2; s.adjustedAt = adj[adj.length - 1].createdAt; s.generatedAt = s.adjustedAt; s.adjustments = [];
+      adj.forEach(function (a) { a.days.forEach(function (d) {
+        s.lines.forEach(function (l) { if (l.date === d.date && d.payDelta != null) { l.hours = d.after.hours; if (l.agencyAmount != null) l.agencyAmount = (Math.round(Number(l.agencyAmount) * 100 + d.payDelta) / 100).toFixed(2); l.adjusted = true; } });
+        s.adjustments.push({ date: d.date, from: d.before.hours, to: d.after.hours, payDelta: d.payDelta, reason: a.reason, at: a.createdAt });
+      }); });
+      s.totalHours = s.lines.reduce(function (m, l) { return m + Number(l.hours); }, 0).toFixed(2);
+      if (s.agencyGrossPay != null) s.agencyGrossPay = s.lines.reduce(function (m, l) { return m + Number(l.agencyAmount || 0); }, 0).toFixed(2);
+    }
+    return s;
+  }
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function dayName(d) { var p = d.split('-'); return DOW[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()] + ' ' + S5.fmtDate(d); }
   function kv(k, v) { return '<div><label class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">' + k + '</label><p class="text-sm text-gray-900">' + v + '</p></div>'; }
@@ -626,7 +646,7 @@
     if (!A5.live()) return;
     var slot = document.getElementById('ps-state'), pg = document.getElementById('ps-page');
     slot.hidden = true; pg.hidden = false;
-    var s = S5.agencyPayStatement(A5.q('id') || 'ps-ts-s5-1-v1');
+    var s = S5.agencyPayStatement(A5.q('id') || 'ps-ts-s5-1-v1'); if (state !== 'notinvoiced') s = s6Statement(s);
     if (state === 'error' || state === 'denied' || state === 'notfound' || (!s && state !== 'loading')) {
       slot.hidden = false; pg.hidden = true;
       slot.innerHTML = state === 'error' || state === 'denied' ? A5.stateCard(state) : A5.stateCard('notfound', { title: 'We can’t find that pay statement', body: 'It isn’t one of your workers’ statements, or it doesn’t exist.', action: '<a href="agency.timesheets.payroll.html" class="inline-flex items-center gap-2 mt-5 px-4 py-2 border border-gray-200 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-50"><i class="fa-solid fa-arrow-left text-xs"></i> Back to payroll</a>' });
@@ -640,11 +660,11 @@
     document.getElementById('ps-crumb').textContent = s.candidateName + ' · week of ' + S5.fmtDate(s.weekStart);
     document.title = 'Pay statement · ' + s.candidateName + ' - Abstractvms 2';
     document.getElementById('ps-head').innerHTML = '<div class="flex flex-wrap items-center gap-3 mb-1"><h1 class="text-2xl font-sora font-bold text-navy">Week of ' + S5.fmtDate(s.weekStart) + '</h1>' +
-      (inv ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-solid fa-file-invoice text-[10px]"></i> Invoiced ' + S5.fmtDate(s.invoicedAt) + '</span>' : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Not invoiced yet</span>') + '</div>' +
-      '<p class="text-sm text-gray-500">Pay statement for <span class="font-medium text-gray-900">' + esc(s.candidateName) + '</span> · version ' + s.version + (s.generatedAt ? ' · written ' + S5.fmtDateTime(s.generatedAt) + ' when the week was approved' : '') + '</p>';
+      (inv ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-solid fa-file-invoice text-[10px]"></i> Invoiced ' + S5.fmtDate(s.invoicedAt) + '</span>' : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">Not invoiced yet</span>') + (inv && s.selfBill ? '<a href="agency.money.self-bill-detail.html?id=' + encodeURIComponent(s.selfBill.agencySelfBillId) + '" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:border-blue hover:text-blue whitespace-nowrap"><i class="fa-solid fa-file-invoice-dollar text-[10px]"></i> Self-billed on <span class="font-mono">' + esc(s.selfBill.selfBillNumber) + '</span></a>' : '') + '</div>' +
+      '<p class="text-sm text-gray-500">Pay statement for <span class="font-medium text-gray-900">' + esc(s.candidateName) + '</span> · version ' + s.version + (s.generatedAt ? ' · written ' + S5.fmtDateTime(s.generatedAt) + (s.adjustedAt ? ' when Abstract adjusted the week' : ' when the week was approved') : '') + '</p>';
     document.getElementById('ps-total').innerHTML = '<label class="block text-xs font-bold text-blue uppercase tracking-wider mb-1">Agency gross pay</label>' +
       (inv ? '<p class="text-2xl font-mono font-bold text-navy">' + A5.money(s.agencyGrossPay) + '</p>' : '<p class="text-sm text-gray-500"><i class="fa-solid fa-lock mr-1"></i>Shown once the week is invoiced</p>') + '<p class="text-xs text-gray-500 mt-1">' + s.totalHours + ' hours</p>';
-    var gate = document.getElementById('ps-gate'); gate.hidden = inv; gate.innerHTML = inv ? '' : A5.alert('info', 'This week isn’t invoiced yet, so its pay figures aren’t shown. The hours by day are final once the week is approved; the pay rate and amounts appear here when the week is invoiced.');
+    var gate = document.getElementById('ps-gate'); gate.hidden = inv && !s.adjustments; gate.innerHTML = inv ? (s.adjustments ? A5.alert('info', s.adjustments.map(function (a) { return 'Abstract adjusted <strong>' + esc(dayName(a.date)) + '</strong> after the week was invoiced: ' + a.from + ' → ' + a.to + ' hours, <span class="font-mono font-semibold">' + S6.money(a.payDelta, { signed: true }) + '</span>. Reason: “' + esc(a.reason) + '”'; }).join('<br>') + (s.selfBill ? '<br>The change is settled on self-bill <a class="underline font-mono" href="agency.money.self-bill-detail.html?id=' + encodeURIComponent(s.selfBill.agencySelfBillId) + '">' + esc(s.selfBill.selfBillNumber) + '</a>; this is version 2 of the statement.' : '')) : '') : A5.alert('info', 'This week isn’t invoiced yet, so its pay figures aren’t shown. The hours by day are final once the week is approved; the pay rate and amounts appear here when the week is invoiced.');
     document.getElementById('ps-thead').innerHTML = '<tr>' + ['Day', 'Day status', 'Shift', 'Job role', 'Hours'].concat(inv ? ['Pay rate', 'Amount'] : []).map(function (h, i) { return '<th class="py-3 px-4 text-xs font-bold text-gray-500 uppercase tracking-wider border-b border-gray-200' + (i >= 4 ? ' text-right' : '') + '">' + h + '</th>'; }).join('') + '</tr>';
     document.getElementById('ps-rows').innerHTML = s.lines.map(function (l) {
       return '<tr class="hover:bg-gray-50"><td class="py-3 px-4 text-sm font-medium text-gray-900 whitespace-nowrap">' + dayName(l.date) + '</td><td class="py-3 px-4">' + A5.badge(l.dayStatus, true) + (l.overridden ? ' <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap"><i class="fa-solid fa-user-shield text-[10px]"></i> Overridden by Abstract</span>' : '') + '</td>' +
@@ -654,7 +674,7 @@
     var th = s.lines.reduce(function (m, l) { return m + Number(l.hours); }, 0).toFixed(2), gross = inv ? s.lines.reduce(function (m, l) { return m + Number(l.agencyAmount || 0); }, 0) : 0;
     document.getElementById('ps-foot').innerHTML = '<tr><td colspan="4" class="py-3 px-4 text-sm font-semibold text-gray-900">Total</td><td class="py-3 px-4 text-sm font-mono font-semibold text-gray-900 text-right">' + th + '</td>' + (inv ? '<td></td><td class="py-3 px-4 text-sm font-mono font-bold text-navy text-right">' + A5.money(gross) + '</td>' : '') + '</tr>';
     document.getElementById('ps-info').innerHTML = kv('Booking', '<a class="text-blue hover:underline font-mono" href="agency.bookings.booking-detail.html?id=' + encodeURIComponent(s.bookingId) + '">' + esc(s.bookingReference) + '</a>') + kv('Candidate', '<a class="text-blue hover:underline" href="agency.candidates.candidate-detail.html?id=' + encodeURIComponent(s.candidateId) + '">' + esc(s.candidateName) + '</a>') +
-      kv('Client', esc(s.clientName)) + kv('Business unit', esc(s.orgNodeName)) + kv('Job role', esc(s.jobRoleTitle)) + kv('Supplied by', esc(s.supplyingParty));
+      kv('Client', esc(s.clientName)) + kv('Business unit', esc(s.orgNodeName)) + kv('Job role', esc(s.jobRoleTitle)) + kv('Supplied by', esc(s.supplyingParty)) + (inv && s.selfBill ? kv('Self-billed on', '<a class="text-blue hover:underline font-mono" href="agency.money.self-bill-detail.html?id=' + encodeURIComponent(s.selfBill.agencySelfBillId) + '">' + esc(s.selfBill.selfBillNumber) + '</a>') : '');
   }
   A5.ready(paint);
 })();
