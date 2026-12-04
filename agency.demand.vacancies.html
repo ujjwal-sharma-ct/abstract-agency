@@ -156,7 +156,7 @@
 
             <div class="flex items-center gap-4">
                 <!-- global search and the branch switcher: full product only (not slice 5) -->
-                <div class="relative hidden sm:block" data-s5-later>
+                <div class="relative hidden sm:block" data-s7-later>
                     <a id="search-open" href="agency.shell.search-results.html" aria-label="Open search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue transition-colors"><i class="fa-solid fa-search text-gray-400 text-sm"></i></a>
                     <input type="text" onkeydown="if(event.key==='Enter'){window.location.href='agency.shell.search-results.html?q='+encodeURIComponent(this.value)}" aria-label="Search" placeholder="Search vacancies..." class="pl-9 pr-4 py-1.5 bg-lightbg border-transparent focus:bg-white focus:border-blue focus:ring-1 focus:ring-blue rounded-md text-sm w-64 transition-all outline-none">
                 </div>
@@ -164,8 +164,8 @@
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="bell-dot absolute top-0 right-0 w-2 h-2 bg-danger rounded-full border border-white"></span>
                 </button>
-                <div class="h-6 w-px bg-gray-200 mx-2" data-s5-later></div>
-                <div class="relative hidden sm:block" data-s5-later>
+                <div class="h-6 w-px bg-gray-200 mx-2" data-s7-later></div>
+                <div class="relative hidden sm:block" data-s7-later>
                     <select aria-label="Branch scope" class="appearance-none bg-transparent border border-gray-200 rounded-md pl-3 pr-8 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue cursor-pointer">
                         <option>All branches</option>
                         <option>London HQ</option>
@@ -193,7 +193,7 @@
                         </div>
                     </div>
                     <!-- the client filter is not a filter of GET /released-vacancies (TSD §3.1.2): full product only -->
-                    <div data-s5-later>
+                    <div data-s7-later>
                         <label class="block text-xs font-medium text-gray-500 mb-1.5">Client</label>
                         <div class="relative">
                             <select class="w-full appearance-none bg-lightbg border border-gray-200 text-gray-700 text-sm rounded-md pl-3 pr-8 py-2 focus:outline-none focus:ring-1 focus:ring-blue focus:bg-white">
@@ -208,7 +208,7 @@
                     </div>
 
                     <!-- the job-role filter is not a filter of GET /released-vacancies (ruled 2026-11-16, R5-D5): full product only -->
-                    <div data-s5-later>
+                    <div data-s7-later>
                         <label for="f-role" class="block text-xs font-medium text-gray-500 mb-1.5">Job Role</label>
                         <div class="relative">
                             <select id="f-role" class="w-full appearance-none bg-lightbg border border-gray-200 text-gray-700 text-sm rounded-md pl-3 pr-8 py-2 focus:outline-none focus:ring-1 focus:ring-blue focus:bg-white">
@@ -246,7 +246,7 @@
                         </div>
                         <div id="f-dates-err"></div>
                     </div>
-                    <div data-s5-later>
+                    <div data-s7-later>
                         <label class="block text-xs font-medium text-gray-500 mb-1.5">Date Range</label>
                         <div class="relative">
                             <i class="fa-regular fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
@@ -570,7 +570,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s5-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s7-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-blue/10 text-blue flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-right-left text-xs"></i>
@@ -589,7 +589,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s5-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s7-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-success/10 text-success flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-circle-check text-xs"></i>
@@ -608,7 +608,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s5-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s7-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-danger/10 text-danger flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-shield-halved text-xs"></i>
@@ -627,7 +627,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s5-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s7-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-blue/10 text-blue flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-calendar-check text-xs"></i>
@@ -646,7 +646,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s5-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s7-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-purple/10 text-purple flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-file-invoice-dollar text-xs"></i>

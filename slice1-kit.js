@@ -45,6 +45,11 @@ window.S1_CONFIG = {
   slice5NavOrder: ['agency.demand.vacancies.html', 'agency.demand.proposals.html', 'agency.candidates.candidates.html'],
   // the older pages' View as role control (pay_statement:view: administrator, finance — TSD §3.3.10)
   slice5RoleHides: { recruiter: ['agency.timesheets.payroll.html'] },
+  // slice 6 screens (docs/slices/6/design/DESIGN-BRIEF.md; TSD §3.3.11); slice 6 mode shows slices 1 + 2 + 5 + these. The menu
+  // gains *Self-bills* after *Payroll* (self_bill:view: administrator, finance — a recruiter has none).
+  slice6Hub: 'agency.design.slice-6-index.html',
+  slice6Screens: ['agency.money.self-bills.html', 'agency.money.self-bill-detail.html', 'agency.design.slice-6-index.html'],
+  slice6NavRename: { 'agency.money.self-bills.html': 'Self-bills' },
   // slice 1 raises no notification for agency users; the centre starts empty
   notifications: []
 };
@@ -75,11 +80,18 @@ window.S1_CONFIG = {
  *                                  data-s1-later = a slice 2+ part (hidden in s1); data-s2-later = a slice 3+ part (hidden in
  *                                  s1 and s2, shown in s5 and full); data-s3-later = a slice 4+ part (hidden in s1, s2; shown in
  *                                  s5 and full); data-s4-later = a slice 5 part (shown in s5 and the full product only);
- *                                  data-s5-later = a slice 6+ part (full product only). Script pages' later(n, h): n=3 shows in
+ *                                  data-s5-later = a slice 6 part (slice 6 mode and full); data-s7-later = a slice 7+ part (full only). Script pages' later(n, h): n=3 shows in
  *                                  s5 and full; n=4 in s5 and full; n=5 in full only — S1.later(n) answers whether to draw.
  *   ?embedded=1                    the page as a wizard step (slice 2 TSD §3.3.8): shell and Prototype menu
  *                                  hidden, states and actions kept; S1.stepEvent('dirty'|'saved', data)
  *                                  tells the framing wizard
+ *
+ *   S1.setMode('s6')               slices 1 to 6 (slice 6 design pass, 2026-12-04): stored as 's6'; S1.mode() answers 's5' so
+ *                                  every earlier page reads it as slice 5 mode; S1.rawMode() / S1.isSlice6Mode() name it.
+ *                                  It adds C.slice6Screens, hides C.slice6NavHide, renames per C.slice6NavRename, shows
+ *                                  data-s5-later (now a slice 6 part) and hides data-s7-later (slice 7+, full product only).
+ *                                  Script pages' later(5, h) keeps meaning full product only. ?s6=1 selects it; a page
+ *                                  marked data-s6-page selects it unless the full product is chosen.
  *
  * State switcher contract (declare on <body>):
  *   data-s1-states="default loading empty error validation denied large"
@@ -392,16 +404,19 @@ window.S1_CONFIG = {
     document.dispatchEvent(new CustomEvent('s1:state', { detail: { state: name } }));
   };
   function buildSwitcher(states) {
+    Object.assign(LABELS, window.S1_EXTRA_LABELS || {});   // a page or a slice script may name its own states (slice 6)
     var wrap = el('div', { 'class': 's1-sw' });
     var extra = (C.signIn ? '<button data-act="timeout"><i class="fa-solid fa-hourglass-half" style="width:14px"></i> Session timeout warning</button>' : '') +
       (C.hub ? '<a href="' + esc(C.hub) + '" style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;font:500 13px Inter,sans-serif;color:#334155;text-decoration:none"><i class="fa-solid fa-table-list" style="width:14px"></i> Slice 1 screen index</a>' : '') +
       (C.slice2Hub ? '<a href="' + esc(C.slice2Hub) + '" style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;font:500 13px Inter,sans-serif;color:#334155;text-decoration:none"><i class="fa-solid fa-table-list" style="width:14px"></i> Slice 2 screen index</a>' : '') +
-      (C.slice5Hub ? '<a href="' + esc(C.slice5Hub) + '" style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;font:500 13px Inter,sans-serif;color:#334155;text-decoration:none"><i class="fa-solid fa-table-list" style="width:14px"></i> Slice 5 screen index</a>' : '');
+      (C.slice5Hub ? '<a href="' + esc(C.slice5Hub) + '" style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;font:500 13px Inter,sans-serif;color:#334155;text-decoration:none"><i class="fa-solid fa-table-list" style="width:14px"></i> Slice 5 screen index</a>' : '') +
+      (C.slice6Hub ? '<a href="' + esc(C.slice6Hub) + '" style="display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;font:500 13px Inter,sans-serif;color:#334155;text-decoration:none"><i class="fa-solid fa-table-list" style="width:14px"></i> Slice 6 screen index</a>' : '');
     var modes = '<p>Navigation</p>' +
       '<button data-mode="full" aria-pressed="false"><i class="fa-solid fa-layer-group" style="width:14px"></i> Full product</button>' +
       '<button data-mode="s1" aria-pressed="false"><i class="fa-solid fa-filter" style="width:14px"></i> Slice 1 only</button>' +
       (C.slice2Screens ? '<button data-mode="s2" aria-pressed="false"><i class="fa-solid fa-filter" style="width:14px"></i> Slices 1 + 2</button>' : '') +
-      (C.slice5Screens ? '<button data-mode="s5" aria-pressed="false"><i class="fa-solid fa-filter" style="width:14px"></i> Slices 1 to 5</button>' : '');
+      (C.slice5Screens ? '<button data-mode="s5" aria-pressed="false"><i class="fa-solid fa-filter" style="width:14px"></i> Slices 1 to 5</button>' : '') +
+      (C.slice6Screens ? '<button data-mode="s6" aria-pressed="false"><i class="fa-solid fa-filter" style="width:14px"></i> Slices 1 to 6</button>' : '');
     wrap.innerHTML = '<div class="s1-sw-panel" role="menu">' +
       (states.length > 1 ? '<p>Screen state</p>' + states.map(function (s) { return '<button data-state="' + s + '" aria-pressed="false">' + (LABELS[s] || s) + '</button>'; }).join('') : '') +
       modes + '<p>Prototype</p>' + extra + '</div><button aria-haspopup="true" aria-label="Prototype controls"><i class="fa-solid fa-layer-group"></i> <span class="s1-sw-cur">Prototype</span></button>';
@@ -411,7 +426,7 @@ window.S1_CONFIG = {
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) wrap.classList.remove('open'); });
     wrap.querySelectorAll('[data-state]').forEach(function (b) { b.onclick = function () { S1.setState(b.dataset.state); wrap.querySelector('.s1-sw-cur').textContent = LABELS[b.dataset.state] || b.dataset.state; wrap.classList.remove('open'); }; });
     var t = wrap.querySelector('[data-act="timeout"]'); if (t) t.onclick = function () { wrap.classList.remove('open'); S1.sessionWarning(); };
-    function paintModes() { wrap.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S1.mode())); }); }
+    function paintModes() { wrap.querySelectorAll('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === S1.rawMode())); }); }
     wrap.querySelectorAll('[data-mode]').forEach(function (b) { b.onclick = function () { S1.setMode(b.dataset.mode); paintModes(); }; });
     document.addEventListener('s1:mode', paintModes);
     paintModes();
@@ -421,11 +436,16 @@ window.S1_CONFIG = {
   // Stored under one key: 'on' = slice 1 only (the slice 1 value, kept), 's2' = slices 1 + 2, 's5' = slices 1 to 5,
   // 'off' = full product. The key is shared with the other portals on one origin: their 's3'/'s4' read as full here.
   var MKEY = 's1-mode';
-  S1.mode = function () { var m = sget(MKEY); return m === 'on' ? 's1' : m === 's2' ? 's2' : m === 's5' ? 's5' : 'full'; };
+  S1.mode = function () { var m = sget(MKEY); return m === 's6' ? 's5' : m === 'on' ? 's1' : m === 's2' ? 's2' : m === 's5' ? 's5' : 'full'; };
+  // Slices 1 to 6 (slice 6 design pass, 2026-12-04): stored as 's6' and read by every earlier page as 's5', so the slice 5
+  // pages behave as they did; S1.rawMode() and S1.isSlice6Mode() tell a slice 6 part apart.
+  S1.rawMode = function () { return sget(MKEY) === 's6' ? 's6' : S1.mode(); };
+  S1.isSlice6Mode = function () { return sget(MKEY) === 's6'; };
+  S1.slice6Mode = function (on) { S1.setMode(on ? 's6' : 'full'); };
   S1.isSlice1Mode = function () { return S1.mode() === 's1'; };
   S1.isSlice2Mode = function () { return S1.mode() === 's2'; };
   S1.isSlice5Mode = function () { return S1.mode() === 's5'; };
-  S1.setMode = function (m) { sset(MKEY, m === 's1' ? 'on' : m === 's2' ? 's2' : m === 's5' ? 's5' : 'off'); applyMode(); };
+  S1.setMode = function (m) { sset(MKEY, m === 's6' ? 's6' : m === 's1' ? 'on' : m === 's2' ? 's2' : m === 's5' ? 's5' : 'off'); applyMode(); };
   S1.slice1Mode = function (on) { S1.setMode(on ? 's1' : 'full'); };
   S1.slice2Mode = function (on) { S1.setMode(on ? 's2' : 'full'); };
   S1.slice5Mode = function (on) { S1.setMode(on ? 's5' : 'full'); };
@@ -437,7 +457,9 @@ window.S1_CONFIG = {
     var keep = (C.slice1Screens || []).slice();
     if (mode === 's2' || mode === 's5') keep = keep.concat(C.slice2Screens || []);
     if (mode === 's5') keep = keep.concat(C.slice5Screens || []);
+    if (mode === 's5' && S1.isSlice6Mode()) keep = keep.concat(C.slice6Screens || []);
     var navHide = mode === 's2' || mode === 's5' ? (C.slice2NavHide || []) : [];
+    if (S1.isSlice6Mode()) navHide = navHide.concat(C.slice6NavHide || []);
     var nav = document.querySelectorAll(C.navSelector || '#sidebar-nav, aside nav');
     slice5Nav(nav, mode);
     nav.forEach(function (n) {
@@ -478,15 +500,21 @@ window.S1_CONFIG = {
     document.querySelectorAll('[data-s4-later]').forEach(function (e) {
       if (on && mode !== 's5') e.style.setProperty('display', 'none', 'important'); else e.style.removeProperty('display');
     });
-    // data-s5-later: a slice 6+ part — absent in every slice mode, present in the full product only.
+    // data-s5-later: a slice 6 part — absent in slice 1 to 5 modes, present in slice 6 mode and the full product.
     document.querySelectorAll('[data-s5-later]').forEach(function (e) {
-      if (on) e.style.setProperty('display', 'none', 'important'); else e.style.removeProperty('display');
+      if (on && !S1.isSlice6Mode()) e.style.setProperty('display', 'none', 'important'); else e.style.removeProperty('display');
     });
     document.querySelectorAll('[data-s1-home]').forEach(function (a) {
       if (!a.dataset.s1Orig) a.dataset.s1Orig = a.getAttribute('href');
       a.setAttribute('href', on && C.slice1Dashboard ? C.slice1Dashboard : a.dataset.s1Orig);
     });
-    document.documentElement.setAttribute('data-s1-mode', mode);
+    // data-s7-later (slice 6 design pass, 2026-12-04): a slice 7 or later part, or a part no contract carries — full product
+    // only. data-s5-later now marks a slice 6 part (shown in slice 6 mode and the full product), as each earlier marker did.
+    document.querySelectorAll('[data-s7-later]').forEach(function (e) {
+      if (on) e.style.setProperty('display', 'none', 'important'); else e.style.removeProperty('display');
+    });
+    slice6Nav(nav);
+    document.documentElement.setAttribute('data-s1-mode', S1.rawMode());
     document.dispatchEvent(new CustomEvent('s1:mode', { detail: { mode: mode } }));
   }
   // Slice 5's navigation (TSD §3.3.11): Payroll after Bookings in s5 and the full product, Proposals before Candidates in s5.
@@ -534,6 +562,36 @@ window.S1_CONFIG = {
     document.querySelectorAll('a[data-s5-nav]').forEach(function (a) { a.classList.toggle('hidden', hide.indexOf(a.getAttribute('data-s5-nav')) >= 0); });
   }
   S1.paintRoleNav = paintRoleNav;
+  // Slice 6 mode's navigation (TSD §3.3.11): a link's label renamed (C.slice6NavRename, href → label) and a link added
+  // after another (C.slice6NavInsert); both undone in every other mode.
+  function slice6Nav(navs) {
+    var six = S1.isSlice6Mode(), ren = C.slice6NavRename || {};
+    navs.forEach(function (n) {
+      n.querySelectorAll('a[href]').forEach(function (a) {
+        var f = base(a.dataset.s1Orig || a.getAttribute('href'));
+        if (!ren[f]) return;
+        // the label is the link's <span>, or (the agency's older sidebars) its last text node
+        var sp = a.querySelector('span') || Array.prototype.filter.call(a.childNodes, function (x) { return x.nodeType === 3 && x.textContent.trim(); }).pop();
+        if (!sp) return;
+        if (a.dataset.s6Label == null) a.dataset.s6Label = sp.textContent;
+        sp.textContent = six ? (sp.nodeType === 3 ? ' ' + ren[f] + ' ' : ren[f]) : a.dataset.s6Label;
+      });
+      (C.slice6NavInsert || []).forEach(function (ins) {
+        var have = n.querySelector('a[data-s6-insert="' + ins.href + '"]');
+        if (!six) { if (have) have.style.display = 'none'; return; }
+        if (!have) have = Array.prototype.filter.call(n.querySelectorAll('a[href]'), function (a) { return base(a.dataset.s1Orig || a.getAttribute('href')) === ins.href; })[0];   // a sidebar that has the link already keeps its own
+        if (!have) {
+          var after = Array.prototype.filter.call(n.querySelectorAll('a[href]'), function (a) { return base(a.dataset.s1Orig || a.getAttribute('href')) === ins.after; })[0];
+          if (!after) return;
+          have = after.cloneNode(true); have.setAttribute('href', ins.href); have.dataset.s1Orig = ins.href; have.setAttribute('data-s6-insert', ins.href); have.removeAttribute('id');
+          var ic = have.querySelector('i'); if (ic) ic.className = ic.className.replace(/fa-[a-z0-9-]+(?=\s|$)/g, function (c) { return /^fa-(solid|regular)$/.test(c) ? c : ''; }).trim() + ' ' + ins.icon;
+          var sp = have.querySelector('span'); if (sp) sp.textContent = ins.label;
+          after.parentNode.insertBefore(have, after.nextSibling);
+        }
+        have.style.display = '';
+      });
+    });
+  }
   S1.home = function () { return S1.mode() !== 'full' && C.slice1Dashboard ? C.slice1Dashboard : (C.dashboard || '#'); };
 
   // ---------- Embedded framing (slice 2 TSD §3.3.8: a wizard step is the page with `embedded` on) ----------
@@ -561,6 +619,9 @@ window.S1_CONFIG = {
     if (q.get('s1') === '0') sset(MKEY, 'off');
     if (q.get('s2') === '1') sset(MKEY, 's2');
     if (q.get('s5') === '1') sset(MKEY, 's5');
+    if (q.get('s6') === '1') sset(MKEY, 's6');
+    // a slice 6 page has no place in the earlier modes
+    if (document.body.hasAttribute('data-s6-page') && sget(MKEY) !== 's6' && sget(MKEY) !== 'off') sset(MKEY, 's6');
     // a slice 5 page opens in slices 1 to 5 when the stored mode is earlier (or none)
     if (document.body.hasAttribute('data-s5-page') && (sget(MKEY) == null || sget(MKEY) === 'on' || sget(MKEY) === 's2')) sset(MKEY, 's5');
     if (sget(MKEY) == null) {
