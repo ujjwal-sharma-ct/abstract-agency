@@ -128,6 +128,13 @@
       (PORTAL === 'abstract' ? 'The PDF did not render' + (o.error ? ': ' + esc(o.error) : '.') + (o.renderId ? ' <button type="button" data-s6-render="' + esc(o.renderId) + '" class="font-semibold text-blue-700 hover:underline">Render again</button>' : '') : 'The PDF is not available yet. Abstract has been told.') + '</span></span>';
     return '<button type="button" class="s6-doc" data-s6-download="' + esc(o.file || 'document.pdf') + '"><i class="fa-solid fa-file-pdf text-red-600" aria-hidden="true"></i>' + esc(o.label || 'Download PDF') + '</button>';
   };
+  // the agency shell's 403 page (agency.shell.error-pages.html), drawn where a page answers 403 (TSD §3.3.11; R4-P-15)
+  ui.forbidden = function () {
+    return '<section class="max-w-xl mx-auto mt-6 sm:mt-12"><div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 text-center"><div class="w-16 h-16 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-5"><i class="fa-solid fa-lock text-2xl" aria-hidden="true"></i></div>' +
+      '<h2 class="text-xl font-bold text-slate-900">You don\'t have access to this page</h2><p class="text-sm text-slate-600 mt-3 leading-relaxed">You don\'t have access to this page. Ask your administrator if you need it.</p>' +
+      '<div class="mt-7 flex flex-col sm:flex-row gap-2 justify-center"><a href="agency.shell.dashboard.html" data-s1-home class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-white min-h-[40px]" style="background: linear-gradient(135deg, #1D4ED8, #5B2E91);"><i class="fa-solid fa-house text-xs" aria-hidden="true"></i> Go to dashboard</a>' +
+      '<button type="button" onclick="history.back()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 min-h-[40px]"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Go back</button></div></div></section>';
+  };
   ui.pager = function (total, page, size) {
     var pages = Math.max(1, Math.ceil(total / size)), from = total ? (page - 1) * size + 1 : 0, to = Math.min(total, page * size), b = '';
     for (var i = 1; i <= pages && i <= 6; i++) b += '<button type="button" data-s6-page="' + i + '" class="w-7 h-7 rounded-lg border text-xs font-bold ' + (i === page ? 'border-blue-200 text-white" style="background:linear-gradient(135deg,#1D4ED8,#5B2E91)' : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100') + '" aria-label="Page ' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
@@ -139,6 +146,22 @@
     if (t && window.S1) S1.toast('Downloading <strong>' + esc(t.getAttribute('data-s6-download')) + '</strong>. The link lasts 15 minutes.', 'success');
   });
 
+  // ---------- a page drawn without its key (TSD §3.3.11): its item absent from the navigation, never disabled ----------
+  // S6.navGate(href, off): hides the sidebar link to href while off is true (the page's denied state answers the shell's 403),
+  // and hides it again after every mode change, since the kit's mode redraws the navigation (R4-P-15).
+  var gated = null;
+  function navLinks() { return typeof document === 'undefined' ? [] : document.querySelectorAll('#sidebar-nav a[href], aside a[href]'); }
+  function hrefOf(a) { return (a.getAttribute('data-s1-orig') || a.getAttribute('href') || '').split(/[?#]/)[0]; }
+  function paintGate(fresh) {
+    Array.prototype.forEach.call(navLinks(), function (a) {
+      var was = a.getAttribute('data-s6-gated');
+      if (was != null && (fresh || hrefOf(a) !== gated)) { if (!fresh) a.style.display = was; a.removeAttribute('data-s6-gated'); }
+      if (gated && hrefOf(a) === gated && a.getAttribute('data-s6-gated') == null) { a.setAttribute('data-s6-gated', a.style.display || ''); a.style.display = 'none'; }
+    });
+  }
+  S6.navGate = function (href, off) { gated = off ? href : null; paintGate(false); };
+  if (typeof document !== 'undefined') document.addEventListener('s1:mode', function () { if (gated) paintGate(true); });
+
   // ---------- reasons in words (K60: no requirement ID; why, in plain words) ----------
   S6.why = {
     sendNotReady: 'Send is available once the PDF has rendered.',
@@ -146,6 +169,7 @@
     disputeOpen: 'This invoice is already disputed. Abstract will contact you.',
     markPaidNotSent: 'Mark paid is available once the invoice has been sent.',
     ackNotSent: 'Acknowledge is available once Abstract has sent the self-bill.',
+    ackBranch: 'Acknowledge is available to a user who covers every branch on this self-bill.',
     sbPaidNotAck: 'Mark paid is available once the agency has acknowledged the self-bill.',
     noAgreement: 'Self-bills cannot be produced until a signed agreement is on file.'
   };
@@ -185,9 +209,12 @@
   // the self-billed marker on an invoiced week (TSD §3.3.11 — agency booking detail and pay statement)
   S6.weekMark = function (bookingId, weekStart) { if (!S6.on()) return null; return SEED.weeks.filter(function (w) { return w.bookingId === bookingId && w.weekStart === weekStart; })[0] || null; };
   S6.act = {
-    acknowledge: function (id) {
-      var s = S6.selfBill(id); if (!s) refuse('SELF_BILL_NOT_FOUND', 'The self-bill was not found.', 404);
-      if (s.status !== 'Sent') refuse('SELF_BILL_STATUS_INVALID', s.status === 'Generated' ? S6.why.ackNotSent : 'This self-bill has already been acknowledged.');
+    // o.branchScoped: the caller's subtree misses a section's branch (R4-D-4, ruled 2026-12-05: only a user covering every
+    // section's branch acknowledges; the others are refused 403)
+    acknowledge: function (id, o) {
+      var s = S6.selfBill(id); if (!s) refuse('AGENCY_SELF_BILL_NOT_FOUND', 'The self-bill was not found.', 404);
+      if (o && o.branchScoped) refuse('PERMISSION_DENIED', S6.why.ackBranch, 403);
+      if (s.status !== 'Sent') refuse('AGENCY_SELF_BILL_STATUS_INVALID', s.status === 'Generated' ? S6.why.ackNotSent : 'This self-bill has already been acknowledged.');
       push({ type: 'selfbill.acknowledged', id: s.id, by: 'u-daniel', byName: (window.S5 && S5.ME && S5.ME.userName) || 'Daniel Wright' }); return S6.selfBill(s.id);
     }
   };
@@ -214,6 +241,7 @@
     runconflict: 'Run refused: a run in progress (409)', running: 'A run in progress', unmatched: 'Match: a self-bill missing', noagreement: 'No signed agreement on file',
     branch: 'Viewed by a branch user', credited: 'Fully credited', exportready: 'Export ready', adjust: 'Adjust… dialog', adjustprice: 'Adjust…: a manual price asked',
     adjustnochange: 'Adjust…: no change (422)', moveseq: 'Next number: move up', moveseqlow: 'Next number: lower refused (422)', nopo: 'PO reference missing',
-    prior: 'With prior-period lines', nobreakdown: 'Without the breakdown grant', period: 'Period view', notfound: 'Not found (404)', viewer: 'Without the invoice key'
+    prior: 'With prior-period lines', nobreakdown: 'Without the breakdown grant', period: 'Period view', notfound: 'Not found (404)', viewer: 'Without the invoice key',
+    nomargin: 'Without the backing keys', unit: 'A unit-scoped manager', recruiter: 'A Recruiter: no self-bill key'
   });
 })();

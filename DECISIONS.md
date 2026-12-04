@@ -372,3 +372,20 @@ with the questions for the TSD, is project-docs `docs/slices/6/design/DELIVERY-N
 Markers from this pass: `data-s5-later` now marks a slice 6 part (shown in slice 6 mode and the full product);
 `data-s7-later` marks a slice 7+ part or one no contract carries (full product only). Every earlier `data-s5-later` was
 retagged `data-s7-later`, so no earlier mode shows anything new (checked: 429 slice 1–5 hub links read the same).
+
+## 2026-12-05 — Slice 6 TSD review R4: the page fixes and the rulings applied (ruled by Ujjwal Sharma)
+
+From the slice 6 TSD review R4, the post-design round (project-docs `review/slices/SLICE-6-TSD-REVIEW-R4-RECORD.md`,
+*Findings — the design pages* R4-P-1 to R4-P-17, and the six rulings of 2026-12-05, every one as recommended). The shared
+source `scripts/slice6-proto.src.js` and its builder changed for all three portals and every `slice6-proto.js` was rebuilt.
+
+1. **R4-D-4 — Acknowledge only by a user covering every branch on the self-bill.** On the self-bill detail the `branch` state
+   (a Leeds branch user, TFR-00007 drawn with a second, Birmingham section) shows no *Acknowledge* and says "Acknowledge is
+   available to a user who covers every branch on this self-bill"; the list does the same for a multi-branch self-bill in
+   that state; `S6.act.acknowledge` refuses such a caller with `PERMISSION_DENIED`. A user covering every section keeps it.
+2. **Denied and Recruiter (R4-P-15).** Without `self_bill:view` *Self-bills* is absent from the menu and both pages answer
+   the agency shell's 403 page (`S6.ui.forbidden`, the markup of `agency.shell.error-pages.html`); a new `recruiter` state
+   draws a Recruiter's menu and deep link.
+3. **Print** on the self-bill detail is `data-s7-later` in slice 6 mode (no contract carries it; R4-G-8, R4-P-17).
+4. **Files and codes.** `self-bill-<number>.pdf` (R4-P-4); refusals read `AGENCY_SELF_BILL_*` (R4-P-9). Hub links to
+   earlier pages (booking detail, payroll, pay statement) carry `s6=1` (R4-P-7).

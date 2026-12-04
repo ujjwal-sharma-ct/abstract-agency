@@ -40,7 +40,7 @@
         ::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="m-0 p-0 bg-lightbg min-h-screen text-gray-800 flex overflow-hidden" data-s6-page data-s1-states="default loading error denied large notfound rendering acknowledge acknowledged notsent branch conflict">
+<body class="m-0 p-0 bg-lightbg min-h-screen text-gray-800 flex overflow-hidden" data-s6-page data-s1-states="default loading error denied large notfound rendering acknowledge acknowledged notsent branch conflict recruiter">
 
     <!-- Sidebar (Verbatim from prior HTML) -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex-shrink-0 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto z-20">
@@ -744,7 +744,10 @@
    the export stays in the file for the full product. Sections per branch — a branch-scoped user sees the sections of
    their subtree and the document's totals (rule 3); lines (candidate, client, date, role, Shift, hour type, hours, pay
    rate, total); the Adjustments section with signed figures and the adjustment's reason (rule 5); the PDF; Acknowledge
-   behind the page's confirm, on a Sent self-bill only. No charge figure, no margin, no client invoice number. */
+   behind the page's confirm, on a Sent self-bill only, to a user covering every branch on it: a branch-scoped user sees why
+   instead (R4-D-4, ruled 2026-12-05 by Ujjwal Sharma). Print is full product only (no contract carries it; R4-G-8). Without
+   self_bill:view (denied; recruiter) Self-bills is absent from the menu and the page is the shell's 403. No charge figure,
+   no margin, no client invoice number. */
 (function () {
   var esc = A5.esc, page = 1, ORIG = {};
   var IDS = ['sbd-crumb', 'sbd-title', 'sbd-actions', 'sbd-info', 'sbd-note', 'sbd-lines-head', 'sbd-thead', 'sbd-rows', 'sbd-totals'];
@@ -822,7 +825,7 @@
       '<tfoot class="bg-gray-50 border-t border-gray-200"><tr><td colspan="4" class="py-3 px-5 text-sm font-semibold text-gray-700">Adjustments total</td><td class="py-3 px-5 text-right text-sm font-mono font-bold ' + (tot < 0 ? 'text-danger' : 'text-navy') + '">' + S6.money(tot, { signed: true }) + '</td></tr></tfoot></table></div></div>';
   }
   function pdfBtn(sb, cls) {
-    if (sb.documentState === 'ready') return '<button type="button" data-s6-download="' + esc(sb.selfBillNumber) + '.pdf" class="' + cls + ' px-4 py-2 bg-blue text-white rounded-md text-sm font-medium hover:bg-blue/90 transition-colors whitespace-nowrap"><i class="fa-solid fa-file-pdf mr-1.5"></i> Download PDF</button>';
+    if (sb.documentState === 'ready') return '<button type="button" data-s6-download="self-bill-' + esc(sb.selfBillNumber) + '.pdf" class="' + cls + ' px-4 py-2 bg-blue text-white rounded-md text-sm font-medium hover:bg-blue/90 transition-colors whitespace-nowrap"><i class="fa-solid fa-file-pdf mr-1.5"></i> Download PDF</button>';
     return S6.ui.doc({ state: sb.documentState, label: 'Download PDF' });
   }
   function acknowledge(sb) {
@@ -839,14 +842,16 @@
     $('sbd-banner').innerHTML = h.join(''); $('sbd-banner').hidden = !h.length;
   }
   function labels(six) { document.querySelectorAll('[data-s6-text]').forEach(function (e) { if (e.dataset.s6Orig == null) e.dataset.s6Orig = e.textContent; e.textContent = six ? e.getAttribute('data-s6-text') : e.dataset.s6Orig; }); }
+  function role(state) { document.querySelectorAll('[data-role-label]').forEach(function (e) { if (e.dataset.s6Role == null) e.dataset.s6Role = e.textContent; e.textContent = state === 'recruiter' ? 'Recruiter' : e.dataset.s6Role; }); }
   function paint(state) {
     labels(S6.six());
+    var off = S6.six() && (state === 'denied' || state === 'recruiter'); S6.navGate('agency.money.self-bills.html', off); role(S6.six() ? state : '');
     if (!S6.six()) { restore(); return; }
     keep();
     var slot = $('sbd-state'); slot.hidden = true; parts(true);
-    if (state === 'error' || state === 'denied') {
+    if (state === 'error' || off) {
       slot.hidden = false; parts(false); $('sbd-adj').hidden = true; $('sbd-banner').hidden = true;
-      slot.innerHTML = A5.stateCard(state, state === 'denied' ? { title: 'You don’t have access to self-bills', body: 'Self-bills are for administrators and finance users at your agency. Ask an administrator if you need them.' } : { body: 'We couldn’t load this self-bill. Nothing has changed on it.' });
+      slot.innerHTML = off ? S6.ui.forbidden() : A5.stateCard(state, { body: 'We couldn’t load this self-bill. Nothing has changed on it.' });
       $('sbd-crumb').textContent = 'Self-bill'; return;
     }
     if (state === 'loading') {
@@ -865,10 +870,13 @@
     $('sbd-crumb').textContent = sb.selfBillNumber;
     $('sbd-title').innerHTML = '<h1 class="text-3xl font-sora font-bold text-navy font-mono">' + esc(sb.selfBillNumber) + '</h1>' + S6.ui.selfBillBadge(sb.status) +
       (sb.status === 'Acknowledged' && sb.acknowledgedByName ? '<span class="text-sm text-gray-500">Acknowledged by <span class="font-medium text-gray-900">' + esc(sb.acknowledgedByName) + '</span> on ' + S6.dateTime(sb.acknowledgedAt) + '</span>' : '');
-    $('sbd-actions').innerHTML = (sb.status === 'Sent' ? '<button type="button" id="sbd-ack" class="flex-1 md:flex-none px-4 py-2 bg-warning text-white rounded-md text-sm font-medium hover:bg-warning/90 transition-colors whitespace-nowrap"><i class="fa-solid fa-check mr-1.5"></i> Acknowledge</button>' : '') +
-      '<button onclick="window.print()" class="flex-1 md:flex-none px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"><i class="fa-solid fa-print mr-1.5"></i> Print</button>' +
+    // Acknowledge only to a user covering every section's branch (R4-D-4): the branch state's Leeds user does not
+    var ackOk = sb.status === 'Sent' && state !== 'branch';
+    $('sbd-actions').innerHTML = (ackOk ? '<button type="button" id="sbd-ack" class="flex-1 md:flex-none px-4 py-2 bg-warning text-white rounded-md text-sm font-medium hover:bg-warning/90 transition-colors whitespace-nowrap"><i class="fa-solid fa-check mr-1.5"></i> Acknowledge</button>' : '') +
+      '<button data-s7-later style="display:none" onclick="window.print()" class="flex-1 md:flex-none px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"><i class="fa-solid fa-print mr-1.5"></i> Print</button>' +
       pdfBtn(sb, 'flex-1 md:flex-none') +
-      (sb.status === 'Generated' ? '<p class="w-full text-xs text-gray-500 md:text-right"><i class="fa-solid fa-circle-info text-blue mr-1"></i>' + esc(S6.why.ackNotSent) + '</p>' : '');
+      (sb.status === 'Generated' ? '<p class="w-full text-xs text-gray-500 md:text-right"><i class="fa-solid fa-circle-info text-blue mr-1"></i>' + esc(S6.why.ackNotSent) + '</p>' : '') +
+      (sb.status === 'Sent' && !ackOk ? '<p class="w-full text-xs text-gray-500 md:text-right"><i class="fa-solid fa-circle-info text-blue mr-1"></i>' + esc(S6.why.ackBranch) + '</p>' : '');
     var ack = $('sbd-ack'); if (ack) ack.onclick = function () { acknowledge(sb); };
     // a branch-scoped user sees the sections of their subtree and the document's totals (§3.3.2 rule 3)
     var secs = state === 'branch' ? sb.sections.filter(function (s) { return s.agencyOrgNodeId === 'tf-leeds'; }) : sb.sections;

@@ -40,7 +40,7 @@
         ::-webkit-scrollbar { display: none; }
     </style>
 </head>
-<body class="m-0 p-0 bg-lightbg min-h-screen text-gray-800 flex overflow-hidden" data-s6-page data-s1-states="default loading empty error validation denied large acknowledge notsent noagreement branch conflict">
+<body class="m-0 p-0 bg-lightbg min-h-screen text-gray-800 flex overflow-hidden" data-s6-page data-s1-states="default loading empty error validation denied large acknowledge notsent noagreement branch conflict recruiter">
 
     <!-- Sidebar -->
     <aside id="sidebar" class="w-64 bg-navy text-white flex-shrink-0 hidden md:flex flex-col h-screen sticky top-0 overflow-y-auto z-20">
@@ -869,7 +869,9 @@
    export's static rows stay in the file and show in the full product. Period, net, VAT, gross, due and the kernel's
    self-bill words (Generated, Sent, Acknowledged, Paid); Acknowledge on a Sent self-bill behind the page's own confirm.
    No charge figure, no margin, no client invoice number, no source (an agency page). Seen by Administrator and Finance
-   (self_bill:view); a Recruiter has no Self-bills item and a deep link answers the denied card. */
+   (self_bill:view); without it (denied; recruiter, a Recruiter) Self-bills is absent from the menu and a deep link answers
+   the shell's 403 page (R4-P-15). A branch-scoped user acknowledges only a self-bill whose every section is in their
+   subtree; on another, Acknowledge is absent and the row says why (R4-D-4, ruled 2026-12-05 by Ujjwal Sharma). */
 (function () {
   var esc = A5.esc, page = 1, ORIG = {};
   var IDS = ['sb-sub', 'sb-k1-l', 'sb-k1', 'sb-k1-n', 'sb-k2-l', 'sb-k2', 'sb-k2-n', 'sb-k3-l', 'sb-k3', 'sb-k3-n', 'sb-branch', 'sb-status', 'sb-thead', 'sb-rows', 'sb-notes', 'sb-pager'];
@@ -898,15 +900,18 @@
   }
   function href(s) { return s.id && s.id.indexOf('lsb-') !== 0 ? 'agency.money.self-bill-detail.html?id=' + encodeURIComponent(s.id) : 'agency.money.self-bill-detail.html?id=sb-7&state=large'; }
   function branches(s) { return s.branchCount === 1 ? '1 branch' : s.branchCount + ' branches'; }
+  // Acknowledge: a Sent self-bill, to a user covering every branch on it (R4-D-4); the branch state's user covers Leeds only
+  function canAck(s) { return s.status === 'Sent' && !(A5.state() === 'branch' && s.branchCount > 1); }
   function ackBtn(s) { return '<button type="button" data-ack="' + esc(s.id) + '" class="px-2.5 py-1 bg-warning/10 text-warning border border-warning/20 rounded text-[11px] font-semibold hover:bg-warning/20 transition-colors"><i class="fa-solid fa-check mr-1"></i> Acknowledge</button>'; }
   function pdf(s) {
-    return s.documentState === 'ready' ? '<button type="button" data-s6-download="' + esc(s.selfBillNumber) + '.pdf" onclick="event.stopPropagation()" aria-label="Download ' + esc(s.selfBillNumber) + ' PDF" class="p-1.5 text-gray-400 hover:text-blue transition-colors rounded hover:bg-blue/10"><i class="fa-solid fa-file-pdf"></i></button>'
+    return s.documentState === 'ready' ? '<button type="button" data-s6-download="self-bill-' + esc(s.selfBillNumber) + '.pdf" onclick="event.stopPropagation()" aria-label="Download ' + esc(s.selfBillNumber) + ' PDF" class="p-1.5 text-gray-400 hover:text-blue transition-colors rounded hover:bg-blue/10"><i class="fa-solid fa-file-pdf"></i></button>'
       : '<span class="p-1.5 text-gray-400" title="The PDF is being prepared"><i class="fa-solid fa-spinner fa-spin"></i><span class="sr-only">PDF rendering</span></span>';
   }
   function statusCell(s) {
     return S6.ui.selfBillBadge(s.status, true) +
       (s.status === 'Acknowledged' && s.acknowledgedByName ? '<div class="text-[11px] text-gray-500 mt-1">by ' + esc(s.acknowledgedByName) + ', ' + S6.date(s.acknowledgedAt) + '</div>' : '') +
-      (s.status === 'Generated' ? '<div class="text-[11px] text-gray-500 mt-1 whitespace-normal max-w-[11rem] mx-auto">' + esc(S6.why.ackNotSent) + '</div>' : '');
+      (s.status === 'Generated' ? '<div class="text-[11px] text-gray-500 mt-1 whitespace-normal max-w-[11rem] mx-auto">' + esc(S6.why.ackNotSent) + '</div>' : '') +
+      (s.status === 'Sent' && !canAck(s) ? '<div class="text-[11px] text-gray-500 mt-1 whitespace-normal max-w-[11rem] mx-auto">' + esc(S6.why.ackBranch) + '</div>' : '');
   }
   function row(s) {
     var h = href(s);
@@ -920,7 +925,7 @@
       '<td class="py-4 px-5 text-sm font-mono font-bold text-navy text-right">' + S6.money(s.grossTotal) + '</td>' +
       '<td class="py-4 px-5 text-sm text-gray-700">' + S6.date(s.dueDate) + '</td>' +
       '<td class="py-4 px-5 text-center">' + statusCell(s) + '</td>' +
-      '<td class="py-4 px-5 text-right"><div class="flex items-center justify-end gap-2" onclick="event.stopPropagation()">' + (s.status === 'Sent' ? ackBtn(s) : '') +
+      '<td class="py-4 px-5 text-right"><div class="flex items-center justify-end gap-2" onclick="event.stopPropagation()">' + (canAck(s) ? ackBtn(s) : '') +
         '<a href="' + h + '" class="p-1.5 inline-flex text-gray-400 hover:text-blue transition-colors rounded hover:bg-blue/10" aria-label="View ' + esc(s.selfBillNumber) + '"><i class="fa-regular fa-eye"></i></a>' + pdf(s) + '</div></td></tr>';
   }
   // below 1280 px each self-bill as a card in the same white card (A5.mirror, slice 5's agency lists)
@@ -930,7 +935,7 @@
       '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-sm font-mono font-medium text-blue">' + esc(s.selfBillNumber) + '</p><p class="text-xs text-gray-500">Issued ' + S6.date(s.issueDate) + ' · ' + branches(s) + '</p></div><div class="text-right">' + statusCell(s) + '</div></div>' +
       '<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-3">' + A5.fact('Period', S6.period(s.periodStart, s.periodEnd)) + A5.fact('Net', '<span class="font-mono">' + S6.money(s.netTotal) + '</span>') + A5.fact('VAT', '<span class="font-mono">' + S6.money(s.vatTotal) + '</span>') +
       A5.fact('Gross', '<span class="font-mono font-bold text-navy">' + S6.money(s.grossTotal) + '</span>') + A5.fact('Due', S6.date(s.dueDate)) + '</div>' +
-      '<div class="flex items-center gap-2 mt-3" onclick="event.stopPropagation()">' + (s.status === 'Sent' ? ackBtn(s) : '') + '<a href="' + h + '" class="p-1.5 inline-flex text-gray-400 hover:text-blue rounded" aria-label="View ' + esc(s.selfBillNumber) + '"><i class="fa-regular fa-eye"></i></a>' + pdf(s) + '</div></div>';
+      '<div class="flex items-center gap-2 mt-3" onclick="event.stopPropagation()">' + (canAck(s) ? ackBtn(s) : '') + '<a href="' + h + '" class="p-1.5 inline-flex text-gray-400 hover:text-blue rounded" aria-label="View ' + esc(s.selfBillNumber) + '"><i class="fa-regular fa-eye"></i></a>' + pdf(s) + '</div></div>';
   }
   function kpis(all, state) {
     $('sb-k1-l').textContent = 'Awaiting payment'; $('sb-k2-l').textContent = 'Paid this month'; $('sb-k3-l').textContent = 'Past its due date';
@@ -959,8 +964,11 @@
     }, 'Acknowledge ' + s.selfBillNumber + '?');
   }
   function labels(six) { document.querySelectorAll('[data-s6-text]').forEach(function (e) { if (e.dataset.s6Orig == null) e.dataset.s6Orig = e.textContent; e.textContent = six ? e.getAttribute('data-s6-text') : e.dataset.s6Orig; }); }
+  // a Recruiter (no self_bill:view): the header names the role while the state is drawn; the stored role comes back after
+  function role(state) { document.querySelectorAll('[data-role-label]').forEach(function (e) { if (e.dataset.s6Role == null) e.dataset.s6Role = e.textContent; e.textContent = state === 'recruiter' ? 'Recruiter' : e.dataset.s6Role; }); }
   function paint(state) {
     labels(S6.six());
+    var off = S6.six() && (state === 'denied' || state === 'recruiter'); S6.navGate('agency.money.self-bills.html', off); role(S6.six() ? state : '');
     if (!S6.six()) { restore(); return; }
     keep();
     var slot = $('sb-state'), cardEl = $('sb-card'), k = $('sb-kpis');
@@ -980,9 +988,10 @@
     $('sb-notes').innerHTML = '<span class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-blue mt-0.5"></i> Abstract’s weekly run produces a self-bill once the client invoice for the period is issued. The period is the weeks the self-bill pays for.</span>' +
       '<span class="flex items-start gap-2"><i class="fa-solid fa-sterling-sign text-gray-400 mt-0.5"></i> Figures are at your agency pay rates. A change Abstract makes to an invoiced week appears as an adjustment line on your next self-bill.</span>';
     banner(state);
-    if (state === 'error' || state === 'denied') {
+    if (off) { slot.hidden = false; cardEl.hidden = true; k.hidden = true; $('sb-banner').hidden = true; slot.innerHTML = S6.ui.forbidden(); return; }   // the shell's 403 page
+    if (state === 'error') {
       slot.hidden = false; cardEl.hidden = true; k.hidden = true;
-      slot.innerHTML = A5.stateCard(state, state === 'denied' ? { title: 'You don’t have access to self-bills', body: 'Self-bills are for administrators and finance users at your agency. Ask an administrator if you need them.' } : { body: 'We couldn’t load your self-bills. Nothing has changed on them.' });
+      slot.innerHTML = A5.stateCard(state, { body: 'We couldn’t load your self-bills. Nothing has changed on them.' });
       return;
     }
     var all = list(state);
