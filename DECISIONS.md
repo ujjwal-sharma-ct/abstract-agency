@@ -389,3 +389,15 @@ source `scripts/slice6-proto.src.js` and its builder changed for all three porta
 3. **Print** on the self-bill detail is `data-s7-later` in slice 6 mode (no contract carries it; R4-G-8, R4-P-17).
 4. **Files and codes.** `self-bill-<number>.pdf` (R4-P-4); refusals read `AGENCY_SELF_BILL_*` (R4-P-9). Hub links to
    earlier pages (booking detail, payroll, pay statement) carry `s6=1` (R4-P-7).
+
+## 2026-12-05 — Slice 6 TSD review R5: the page fixes (re-read of R4's pass)
+
+From the slice 6 TSD review R5, the re-read of R4's fix pass (project-docs `review/slices/SLICE-6-TSD-REVIEW-R5-RECORD.md`,
+*Findings — the design pages* R5-P-1 to R5-P-9). Restyled, never redrawn: no card, chart or background removed.
+
+1. **The list's `branch` state (R5-P-8)** stages TFR-00007 as the detail's `branch` state does — a second, Birmingham
+   section of eight lines, its figures worked out the same way — so the list and the detail agree that a Leeds branch user
+   is not offered *Acknowledge* on it.
+2. **Not changed (R5-P-1).** The large state numbers TFR-00090 down: TechForce's counter (next TFR-00008) allows only six
+   earlier numbers and the state needs 36 rows to page; it replaces the seed's list, so no two rows share a number or period.
+3. **Rebuilt.** `slice6-proto.js` rebuilt from the Abstract source (the Runs state-picker labels; no agency-visible change).

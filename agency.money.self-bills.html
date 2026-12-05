@@ -896,6 +896,11 @@
     var all = state === 'empty' ? [] : state === 'large' ? S6.large.selfBills() : S6.selfBills();
     if (state === 'notsent' || state === 'noagreement') all = all.map(function (s) { s = JSON.parse(JSON.stringify(s)); if (s.id === 'sb-7') { s.status = 'Generated'; s.sentAt = null; s.acknowledgedAt = null; s.acknowledgedByName = null; } return s; });
     if (state === 'acknowledge' || state === 'conflict') all = all.map(function (s) { if (s.id === 'sb-7') { s = JSON.parse(JSON.stringify(s)); s.status = 'Sent'; s.acknowledgedAt = null; s.acknowledgedByName = null; } return s; });
+    // branch: TFR-00007 as the detail's branch state stages it — a second section, Birmingham branch, of eight lines worked out
+    // as the detail's variant does — so the list and the detail agree that a Leeds-scoped user cannot acknowledge it (R5-P-8)
+    if (state === 'branch') all = all.map(function (s) { if (s.id !== 'sb-7') return s; s = JSON.parse(JSON.stringify(s)); var add = 0;
+      for (var i = 0; i < 8; i++) { var hrs = i % 7 === 6 ? 600 : 800, rate = i % 5 === 4 ? 1988 : 1590; add += Math.round(hrs * rate / 100); }
+      s.branchCount = 2; s.lineCount += 8; s.netTotal += add; s.vatTotal = Math.round(s.netTotal * 0.2); s.grossTotal = s.netTotal + s.vatTotal; return s; });
     return all;
   }
   function href(s) { return s.id && s.id.indexOf('lsb-') !== 0 ? 'agency.money.self-bill-detail.html?id=' + encodeURIComponent(s.id) : 'agency.money.self-bill-detail.html?id=sb-7&state=large'; }
