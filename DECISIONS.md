@@ -401,3 +401,20 @@ From the slice 6 TSD review R5, the re-read of R4's fix pass (project-docs `revi
 2. **Not changed (R5-P-1).** The large state numbers TFR-00090 down: TechForce's counter (next TFR-00008) allows only six
    earlier numbers and the state needs 36 rows to page; it replaces the seed's list, so no two rows share a number or period.
 3. **Rebuilt.** `slice6-proto.js` rebuilt from the Abstract source (the Runs state-picker labels; no agency-visible change).
+
+## 2026-12-24 — Slice 7 design pass: choices for review
+
+1. **`Booked` icon:** `fa-calendar-check` on the info blue; `Holiday` keeps `fa-umbrella-beach`.
+2. **Timesheets' look.** The export's page moves to the kernel look: Inter for Sora/Manrope, slate for gray, the kernel sidebar
+   and its account footer for the account menu and *View as role*. Shift backgrounds are the shared grid's (slice 4). The legend names each Shift look without its hours, since clients set
+   their own; a cell gives them on hover.
+3. **Hidden, not deleted (`data-s8-later`):** header search, branch select, client list, the grid's hint line and the *Justify absence*
+   dialog. The hourly pay line and the *Justify* link are drawn in the full product only.
+4. **The export's un-book dialog** is redrawn with the TSD's words and the kernel's dialog form.
+5. **Menu order** in slice 7 mode: Bookings, Timesheets, Payroll, Self-bills.
+6. **Words the TSD does not give:** the toasts *Request withdrawn. The day stays Booked.* and *Request <reference> withdrawn.*;
+   *Choose a job role.*, *Enter a reason.*, *Keep the reason to 500 characters.*; *No timesheet yet*; the Finance reader's form of the
+   booking detail's note.
+7. **Large grid:** the week status filter leaves bookings with no timesheet in place, as the read does.
+8. **Marks the TSD is silent on** stay hidden as `data-s8-later`: the proposal form's toolbar, the client vacancy industry line, the
+   export buttons and a self-bill's *Print*.
