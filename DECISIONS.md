@@ -429,3 +429,24 @@ From the slice 6 TSD review R5, the re-read of R4's fix pass (project-docs `revi
 4. **A request opens from its whole row or card**, not only its date; a chevron says so.
 5. **Kept as drawn, for a ruling:** a worked day's height (its *Booking:* line and two buttons), and *Un-book* beside *Book* on a day the
    client recorded Not Booked.
+
+## 2026-12-25 — Slice 7 Timesheets: redrawn, approved by Ujjwal Sharma
+
+He found the restyled week grid too cluttered and approved a new design from mock-ups, phone and desktop. This replaces *restyle, never
+redraw* for `agency.timesheets.timesheets.html` alone, and replaces points 1 to 3 and 5 of the entry above for that page.
+
+1. **Ordinary days stay quiet.** A worked day is its hours on the original Shift background. Only what differs is written, under the day:
+   a request, a correction, a covered role, a justification, a booking state that does not match. *Worked days are Booked unless marked.*
+2. **One place for a day's facts and actions:** its panel. It sits beside the grid from about 1750 px, is the portal's drawer below that,
+   and a bottom sheet on a phone. Nothing is selected on landing.
+3. **Open this week** lists every absence awaiting justification, pending correction and open un-book request, in date order.
+4. **The four figures** keep their cards, labels and icons (no icons on phones). The week reads *5 - 11 Oct 2026* and opens the week list.
+5. **Absence colours** are the shared ones: Sick Leave amber, Holiday blue, No-show red.
+6. **No sideways scrolling at any width.** Below about 1290 px the candidate stands above the week; on a phone each exception is a line.
+7. **Pay** stands under the week total once a week is invoiced. The line *Pay figures appear once this week is invoiced.* is no longer
+   repeated on every row: the note under the week says it once.
+8. **New words, approved with the mock-ups:** *Open this week*; *Select a day in the week, or an item here, to see its details and change
+   it.*; *Worked days are Booked unless marked.*; *You asked to un-book this day on <day>.*; *From <role> to <role>.*; on phones *Worked, but Not Booked* and
+   *Recorded Not Booked, still Booked*. Added while building, for review: *Nothing is waiting this week. Select a day to see its details
+   and change it.*
+9. **For review:** *Requests* keeps its earlier look (underlined tabs, grey ground), so its tab row no longer matches this page's.

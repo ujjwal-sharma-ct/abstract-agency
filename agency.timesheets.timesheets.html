@@ -15,6 +15,161 @@
     @media (hover: none) { .row-actions { opacity: 1; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
     
+        /* Timesheets, redrawn 2026-12-25 (approved by Ujjwal Sharma): the page lays itself out by its own width (#rx) */
+        #main { background: #fff; scroll-padding: 64px 0 130px; }
+        #rx { container-type: inline-size; color: #1e293b; font-size: 14px; line-height: 1.4; }
+        .rx a:focus-visible, .rx button:focus-visible, .rx .slot:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+        .bar { display: grid; gap: 18px; margin-bottom: 22px; }
+        .wk { display: flex; align-items: center; gap: 12px; }
+        .wk > button { width: 40px; height: 40px; flex: none; border-radius: 50%; background: #eef2f7; color: #334155; font-size: 12px; }
+        .wk > button:hover { background: #e2e8f0; }
+        .wkl { position: relative; display: inline-flex; align-items: center; gap: 10px; border-radius: 8px; }
+        .wkl h2 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; color: #0f172a; white-space: nowrap; }
+        .wkl i { font-size: 12px; color: #64748b; }
+        .wkl select { position: absolute; inset: -5px 0; width: 100%; height: calc(100% + 10px); opacity: 0; cursor: pointer; font-size: 14px; }
+        .wkl:focus-within { outline: 2px solid #1d4ed8; outline-offset: 4px; }
+        .sub { color: #475569; margin-top: 8px; max-width: 74ch; }
+        #nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        #nums > div { border: 1px solid #dfe6ee; border-radius: 14px; padding: 10px 12px; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+        #nums .nl { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 500; color: #475569; }
+        #nums .nl i { display: none; }
+        #nums .nv { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 7px; font-size: 12px; color: #475569; }
+        #nums b { font-size: 22px; font-weight: 700; letter-spacing: -.025em; color: #0f172a; font-variant-numeric: tabular-nums; line-height: 1.25; }
+        .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 16px; }
+        .tools nav { display: flex; gap: 4px; background: #eef2f7; border-radius: 10px; padding: 4px; width: 100%; }
+        .tools nav a { flex: 1; text-align: center; padding: 8px 16px; border-radius: 7px; font-weight: 600; color: #475569; white-space: nowrap; }
+        .tools nav a:hover { color: #0f172a; }
+        .tools nav a[aria-current] { background: #fff; color: #0f172a; box-shadow: 0 1px 2px rgba(15,23,42,.12); }
+        .fld { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 14px; border-radius: 10px; background: #f4f6f9; color: #475569; width: 100%; }
+        .fld:focus-within { outline: 2px solid #1d4ed8; background: #fff; }
+        .fld > i { font-size: 12px; }
+        .fld input, .fld select { background: transparent; outline: none; width: 100%; min-width: 0; height: 100%; color: #0f172a; font-size: 14px; }
+        .fld input::placeholder { color: #5b6b80; }
+        #openb { display: flex; align-items: center; gap: 8px; width: 100%; height: 48px; padding: 0 16px; border-radius: 12px; background: #ffefc9; color: #5c3205; font-weight: 600; margin-bottom: 14px; }
+        #openb:hover { background: #ffe8b0; }
+        #openb b { margin-right: auto; font-weight: 700; }
+        #openb i { font-size: 11px; }
+        .cols { display: block; }
+        #rail { display: none; }
+
+        /* the week: phone first, one block per booking, the seven days sharing the full width */
+        .hd, .rw { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+        .hd { position: sticky; top: -24px; z-index: 20; background: #fff; padding: 9px 0; border-bottom: 1px solid #dfe6ee; color: #475569; font-size: 12px; line-height: 1.3; text-align: center; }
+        .hd b { display: block; font-size: 15px; font-weight: 600; color: #0f172a; }
+        .hd .now, .hd .now b { color: #1d4ed8; font-weight: 600; }
+        .hd .hc, .hd .r, .hd .td { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .rw { position: relative; padding: 20px 0 14px; border-bottom: 1px solid #dfe6ee; row-gap: 12px; }
+        .who { grid-column: 1 / 6; grid-row: 1; min-width: 0; font-size: 13px; color: #475569; line-height: 1.45; overflow-wrap: anywhere; }
+        .who .nm { font-size: 16px; font-weight: 600; color: #0f172a; }
+        .who .rf { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+        .who a { color: #1d4ed8; font-weight: 600; min-height: 28px; display: inline-flex; align-items: center; border-radius: 4px; }
+        .who a:hover { text-decoration: underline; }
+        .sh { display: inline-flex; align-items: center; gap: 6px; }
+        .ic { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; border-radius: 5px; font-size: 10px; }
+        .cl { margin-top: 3px; font-weight: 500; color: #334155; }
+        .tot { grid-column: 6 / 8; grid-row: 1; text-align: right; font-size: 13px; color: #475569; }
+        .tot b { display: block; font-size: 18px; line-height: 1.35; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+        .tot span { display: block; margin-top: 2px; }
+        .tot .pay { color: #0f172a; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .tot .wt { font-size: 12px; line-height: 1.3; }
+        .day { min-width: 0; }
+        .slot { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; width: calc(100% - 3px); height: 52px; padding: 0 2px; border-radius: 9px; font-size: 12px; line-height: 1.2; border: 1px solid transparent; }
+        .slot b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+        .slot strong { font-weight: 600; }
+        .slot small { display: none; font-size: 12px; }
+        .b-morning { border: 1px solid #7dd3fc; color: #0f172a; } .b-afternoon { border: 1px solid #fcd34d; color: #0f172a; } .b-night { border: 1px solid #334155; color: #fff; }
+        .ic.b-morning { color: #0c4a6e; } .ic.b-afternoon { color: #78350f; }
+        .slot.SickLeave { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+        .slot.Holiday { border-color: #bfdbfe; background: #eff6ff; color: #1e40af; }
+        .slot.Noshow { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
+        .slot.off { color: #596579; }
+        .slot.off:hover { background: #f4f6f9; }
+        .slot.plan { width: 100%; border: 0; border-radius: 0; font-size: 11.5px; letter-spacing: -.02em; color: #475569; box-shadow: inset 0 1.5px #c3cedb, inset 0 -1.5px #c3cedb; }
+        .slot.plan:not(.jl) { border-radius: 9px 0 0 9px; box-shadow: inset 1.5px 0 #c3cedb, inset 0 1.5px #c3cedb, inset 0 -1.5px #c3cedb; }
+        .slot.plan:not(.jr) { width: calc(100% - 3px); border-radius: 0 9px 9px 0; box-shadow: inset -1.5px 0 #c3cedb, inset 0 1.5px #c3cedb, inset 0 -1.5px #c3cedb; }
+        .slot.plan:not(.jr):not(.jl) { border-radius: 9px; box-shadow: inset 0 0 0 1.5px #c3cedb; }
+        .slot.plan.jl::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: #cfd8e3; }
+        .slot.plan:hover { background: #f4f6f9; }
+        .slot[aria-pressed=true] { outline: 2.5px solid #1d4ed8; outline-offset: 2px; z-index: 2; border-radius: 9px; }
+        .out { height: 52px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px; font-size: 12px; line-height: 1.2; color: #596579; }
+        .fl { display: none; }
+        .wait { color: #9a4b00; } .good { color: #166534; } .grey { color: #475569; } .blue { color: #1d4ed8; } .cov { color: #5B2E91; }
+        .ex { grid-column: 1 / -1; }
+        .ex button { display: grid; grid-template-columns: 52px 1fr auto; gap: 4px; align-items: center; width: 100%; min-height: 36px; padding: 5px 2px; text-align: left; font-size: 13px; color: #475569; border-radius: 6px; }
+        .ex em { font-style: normal; font-weight: 500; display: block; }
+        .ex i { font-size: 10px; color: #64748b; }
+        .ft { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; color: #475569; font-size: 13px; }
+        .ft .k { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+        .ft .k > span { display: inline-flex; align-items: center; gap: 7px; }
+        .ft .bx { width: 22px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #c3cedb; }
+        .ft .cv { width: 12px; height: 12px; border-radius: 4px; background: #5B2E91; }
+
+        /* the selected day, and what is waiting: in the page beside the grid, or in the portal's drawer */
+        .dt .pd { color: #1d4ed8; font-weight: 600; font-size: 14px; }
+        .dt h2, .dt h3.dn { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.015em; color: #0f172a; margin-top: 2px; overflow-wrap: anywhere; }
+        .dt .pc { color: #475569; font-size: 14px; }
+        .ask { background: #ffefc9; color: #5c3205; border-radius: 10px; padding: 11px 14px; font-size: 14px; }
+        .ask .st { font-weight: 600; }
+        .dt dl { display: grid; gap: 9px; font-size: 14px; }
+        .dt dl div { display: grid; grid-template-columns: 86px 1fr; }
+        .dt dt { color: #475569; } .dt dd { font-weight: 500; color: #0f172a; overflow-wrap: anywhere; }
+        .dt .bd { display: grid; gap: 16px; }
+        .acts { display: grid; gap: 8px; }
+        .acts > * { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; background: #fff; font-size: 14px; font-weight: 600; color: #0f172a; box-shadow: inset 0 0 0 1px #cbd5e1; }
+        .acts > *:hover { box-shadow: inset 0 0 0 1px #1d4ed8; color: #1d4ed8; }
+        .acts > *:first-child { background: #1d4ed8; color: #fff; box-shadow: none; }
+        .acts > *:first-child:hover { background: #1e40af; }
+        .acts > *:focus-visible, .ol button:focus-visible, .dt .x:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+        .ol button { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; width: 100%; min-height: 52px; align-items: center; text-align: left; padding: 9px 0; border-top: 1px solid #e2e8f0; font-size: 14px; }
+        .ol li:first-child button { border-top: 0; }
+        .ol .od { color: #475569; } .ol .on { color: #475569; min-width: 0; } .ol .on b { display: block; font-weight: 600; color: #0f172a; }
+        .ol .os { color: #9a4b00; font-weight: 500; text-align: right; max-width: 112px; line-height: 1.3; }
+        .ol button:hover .on b, .ol button[aria-pressed=true] .on b { color: #1d4ed8; }
+
+        @container (max-width: 330px) { .slot, .slot.plan, .slot strong { font-size: 10.5px; letter-spacing: -.03em; padding: 0; } .slot b { font-size: 14px; } .wkl h2 { font-size: 18px !important; } }
+        @container (max-width: 639px) { .bar { gap: 14px; margin-bottom: 14px; } .wk { justify-content: space-between; gap: 6px; } .wkl h2 { font-size: 21px; } .sub { font-size: 13px; } }
+        @container (max-width: 639px) {
+            .rx { display: flex; flex-direction: column; } .tools { display: contents; }
+            .tools nav { order: -1; margin-bottom: 18px; } .bar { order: 0; } #ts-banner { order: 1; } #openb { order: 2; margin-bottom: 10px; } .fld { order: 3; margin-bottom: 8px; } .cols, #ts-none { order: 4; } .cols { margin-top: 8px; }
+        }
+        /* tablet: the same block, with each day's exceptions under the day */
+        @container (min-width: 640px) {
+            #nums { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } #nums > div { padding: 13px 16px 12px; } #nums .nl, #nums .nv { font-size: 13px; } #nums b { font-size: 27px; }
+            #nums .nl i { width: 28px; height: 28px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+            .c1 i, .c4 i { background: #eff6ff; color: #1d4ed8; } .c2 i { background: #faf5ff; color: #7e22ce; } .c3 i { background: #fffbeb; color: #b45309; }
+            .tools nav { width: auto; margin-right: auto; } .fld { width: auto; } .fld.q { flex: 1 1 250px; max-width: 340px; }
+            .ex { display: none; } .fl { display: flex; flex-direction: column; gap: 2px; padding: 6px 6px 0 4px; font-size: 12.5px; line-height: 1.3; font-weight: 500; }
+            .slot { width: calc(100% - 6px); height: 50px; font-size: 13px; border-radius: 10px; } .slot b { font-size: 18px; } .slot small { display: block; } .slot.plan { font-size: 13px; letter-spacing: 0; } .slot.plan:not(.jr) { width: calc(100% - 6px); }
+            .out { height: 50px; font-size: 13px; }
+            .who { grid-column: 1 / 7; } .who .mt { display: flex; flex-wrap: wrap; column-gap: 14px; align-items: center; } .tot { grid-column: 6 / 8; } .who { grid-column: 1 / 6; }
+            .ft { flex-direction: row; justify-content: space-between; gap: 32px; }
+        }
+        /* laptop and wider: the candidate, the week and the total on one line */
+        @container (min-width: 940px) {
+            .hd, .rw { grid-template-columns: 212px repeat(7, minmax(0, 1fr)) 108px; }
+            .hd { padding: 0 0 10px; padding-top: 10px; text-align: left; font-size: 13px; } .hd > div { padding-left: 11px; } .hd b { display: inline; font-size: 13px; }
+            .hd .hc, .hd .r, .hd .td { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; } .hd .hc { padding: 0; } .hd .r { text-align: right; padding: 0; }
+            .rw { padding: 15px 0 13px; row-gap: 0; min-height: 108px; border-color: #e8edf3; }
+            .who, .tot { grid-column: auto; grid-row: auto; } .who { padding-right: 16px; } .who .nm { font-size: 15px; } .who .mt { display: block; }
+            .tot b { height: 50px; line-height: 50px; } .tot span { margin-top: 0; padding-top: 4px; }
+            .slot { align-items: flex-start; text-align: left; padding: 0 10px; } .slot.plan { padding: 0 11px; } .fl { padding-left: 11px; }
+            .out { justify-content: flex-start; padding: 0 11px; gap: 12px; } .out::after { content: ""; flex: 1; height: 1px; background: #dde4ec; margin-right: 14px; }
+        }
+        @container (min-width: 1260px) { .bar { grid-template-columns: minmax(0, 600px) minmax(0, 840px); justify-content: space-between; align-items: start; gap: 32px; } .wk { padding-top: 2px; } }
+        /* room for the panel beside the grid */
+        @container (min-width: 1400px) {
+            .cols { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 32px; align-items: start; } #openb { display: none; }
+            #rail { display: block; position: sticky; top: 0; max-height: calc(100vh - 130px); overflow-y: auto; margin: -4px; padding: 4px; }
+            #rail .bx1 { background: #f4f6f9; border-radius: 16px; padding: 22px; } #rail .bx2 { margin-top: 26px; padding: 0 2px; }
+            #rail .ol h3 { font-size: 15px; font-weight: 600; color: #0f172a; margin-bottom: 6px; } #rail .bx1.ol h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 4px; } #rail .ol h3 span { color: #475569; font-weight: 500; margin-left: 4px; }
+            #rail .ol button { font-size: 13px; align-items: start; min-height: 0; } #rail .ol li:first-child button { border-top: 1px solid #e2e8f0; } #rail .bx1.ol button { padding: 11px 0; border-color: #dfe5ed; }
+            #rail .hint { color: #475569; margin-bottom: 14px; max-width: 34ch; } #rail .dt { position: relative; } #rail .dt .top { padding-right: 40px; } #rail .dt .bd { margin-top: 16px; }
+            #rail .x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: #e6ebf2; color: #334155; }
+        }
+        @container (min-width: 940px) and (max-width: 1040px), (min-width: 1400px) and (max-width: 1499px) { .slot, .slot.plan, .out { padding: 0 7px; } .fl, .hd > div { padding-left: 8px; } .hd .hc { padding: 0; } }
+        @container (min-width: 1500px) { .hd, .rw { grid-template-columns: 248px repeat(7, minmax(0, 1fr)) 112px; } .slot { padding: 0 14px; } .slot.plan, .out { padding: 0 14px; } .fl, .hd > div { padding-left: 14px; } .hd .hc { padding: 0; } }
+        /* the drawer on a phone is as tall as what it holds */
+        @media (max-width: 639px) { .a7-panel:has(.a7-fit) { height: auto; max-height: 86vh; } }
     </style>
     <script>
         tailwind.config = {
@@ -30,9 +185,10 @@
         }
     </script>
 </head>
-<body class="font-inter bg-slate-100 overflow-hidden text-slate-600" data-s7-page data-s1-states="default loading empty nomatch error denied past waiting future viewer noschedule nocorrection unbook unbooklong unbookopen unbookrange unbookclosed unbookinactive withdrawchange correct correctloading correctempty correctvalidation correctlong correctcutoff correcterased correctinactive correctinactivesend correctpending correctnotworked correctlarge withdrawcorrection stale large">
-<!-- Slice 7 (project-docs docs/slices/7/design/DESIGN-BRIEF.md 4.1; TSD §3.3.12, 5.4): the old export's week grid on the kernel look.
-     data-s8-later: parts of the export that slice 7 does not carry (header search, branch select, client list, grid hint,
+<body class="font-inter bg-slate-100 overflow-hidden text-slate-600" data-s7-page data-s1-states="default dayselected openlist nothingwaiting loading empty nomatch error denied past waiting future viewer noschedule nocorrection unbook unbooklong unbookopen unbookrange unbookclosed unbookinactive withdrawchange correct correctloading correctempty correctvalidation correctlong correctcutoff correcterased correctinactive correctinactivesend correctpending correctnotworked correctlarge withdrawcorrection stale large">
+<!-- Slice 7 (project-docs docs/slices/7/design/DESIGN-BRIEF.md 4.1; TSD §3.3.12, 5.4): the agency's week, redrawn 2026-12-25 with
+     Ujjwal Sharma's approval; every fact and action of the old export's grid is kept.
+     data-s8-later: parts of the export that slice 7 does not carry (header search, branch select, client list,
      hourly pay line, Justify dialog). -->
 <div id="app-root" class="flex w-full" style="height: 100vh;">
     <aside id="sidebar" class="hidden lg:flex flex-col w-64 xl:w-72 flex-shrink-0 overflow-y-auto" style="background: linear-gradient(180deg, #0f1a3e 0%, #172554 42%, #1e1a4a 100%);">
@@ -77,60 +233,43 @@
                 <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">You don't have access to this page. Ask your administrator if you need it.</p>
             </div>
             <div data-s1-hide="denied" class="flex flex-col gap-5">
-            <nav aria-label="Timesheets" class="flex items-center gap-6 border-b border-slate-200 overflow-x-auto whitespace-nowrap"><a href="agency.timesheets.timesheets.html" aria-current="page" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-blue-700 font-semibold text-blue-700 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-table-cells text-xs" aria-hidden="true"></i>Week grid</a><a href="agency.timesheets.requests.html" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-transparent font-medium text-slate-600 hover:text-slate-900 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-right-left text-xs" aria-hidden="true"></i>Requests</a></nav>
 
-            <div data-s1-hide="error" class="flex flex-col gap-5">
-            <!-- Week bar -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center gap-3">
-                <div class="flex items-center gap-2 w-full sm:w-auto">
-                    <button type="button" id="wk-prev" aria-label="Previous week" class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-600 flex items-center justify-center hover:border-blue-300 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></button>
-                    <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-0"><i class="hidden sm:inline fa-regular fa-calendar text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Change week</span><select id="wk" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none w-full min-w-0"></select></label>
-                    <button type="button" id="wk-next" aria-label="Next week" class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-600 flex items-center justify-center hover:border-blue-300 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i></button>
+            <div data-s1-hide="error" id="rx"><div class="rx">
+            <div class="bar">
+                <div>
+                    <div class="wk">
+                        <button type="button" id="wk-prev" aria-label="Previous week"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <div class="wkl"><h2 id="wk-t"></h2><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><select id="wk" aria-label="Change week"></select></div>
+                        <button type="button" id="wk-next" aria-label="Next week"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                    <p class="sub"><span id="wk-n"></span> Hours are entered by the client as workers attend, so you can't edit them. You choose which days your candidates are booked, and you see pay once a week is invoiced.</p>
                 </div>
-                <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20" data-s8-later><span class="sr-only">Client</span><select class="bg-transparent text-xs font-medium text-slate-700 outline-none"><option>All clients</option><option>Acme Logistics</option><option>Northgate Foods</option><option>Pennine Distribution</option></select></label>
-                <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-full sm:min-w-[310px] 2xl:max-w-xl"><i class="fa-solid fa-magnifying-glass text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Search candidate, booking reference or client</span><input id="f-q" type="search" placeholder="Search candidate, booking or client" class="bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-500 outline-none w-full min-w-0"/></label>
-                <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 w-full sm:w-auto"><i class="fa-solid fa-filter text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Week status</span><select id="f-st" class="bg-transparent text-xs font-medium text-slate-700 outline-none w-full"></select></label>
-            </div>
-
-            <div class="bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5 flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-info text-blue-600 mt-0.5" aria-hidden="true"></i>
-                <p class="text-sm text-blue-800"><span class="font-semibold">Hours are entered by the client</span> as workers attend, so you can't edit them. You choose <span class="font-semibold">which days your candidates are booked</span>, and you see pay once a week is invoiced.</p>
-            </div>
-            <div id="ts-banner" hidden></div>
-
-            <!-- Summary tiles -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 xl:gap-4" id="tiles">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile ">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">On assignment</p><i class="fa-solid fa-user-check text-blue-700 bg-blue-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
-                    <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-cands">0</p><span class="text-sm text-slate-500 mb-0.5">candidates</span></div>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile ">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">Worked hours</p><i class="fa-solid fa-stopwatch text-purple-700 bg-purple-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
-                    <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-hours">0</p><span class="text-sm text-slate-500 mb-0.5">this week</span></div>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile border-l-4 !border-l-amber-500">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">Awaiting justification</p><i class="fa-solid fa-notes-medical text-amber-600 bg-amber-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
-                    <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-justify">0</p><span class="text-sm text-slate-500 mb-0.5">absences</span></div>
-                </div>
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile border-l-4 !border-l-blue-700">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">Un-book requests</p><i class="fa-solid fa-calendar-xmark text-blue-700 bg-blue-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
-                    <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-pending">0</p><span class="text-sm text-slate-500 mb-0.5">pending client</span></div>
+                <div id="nums">
+                    <div class="c1"><p class="nl">On assignment<i class="fa-solid fa-user-check" aria-hidden="true"></i></p><p class="nv"><b id="stat-cands">0</b><span>candidates</span></p></div>
+                    <div class="c2"><p class="nl">Worked hours<i class="fa-solid fa-stopwatch" aria-hidden="true"></i></p><p class="nv"><b id="stat-hours">0</b><span>this week</span></p></div>
+                    <div class="c3"><p class="nl">Awaiting justification<i class="fa-solid fa-notes-medical" aria-hidden="true"></i></p><p class="nv"><b id="stat-justify">0</b><span>absences</span></p></div>
+                    <div class="c4"><p class="nl">Un-book requests<i class="fa-solid fa-calendar-xmark" aria-hidden="true"></i></p><p class="nv"><b id="stat-pending">0</b><span>pending client</span></p></div>
                 </div>
             </div>
-
-            <!-- Grid -->
-            <div id="ts-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="px-4 py-3.5 border-b border-slate-200 bg-slate-50">
-                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-table-cells text-blue-700" aria-hidden="true"></i> Weekly attendance — your booked candidates</h2>
-                    <p class="text-xs text-slate-500 mt-0.5" data-s8-later>Click a <span class="font-semibold text-blue-700">Booked</span> future day to request an un-book, or <span class="font-semibold text-amber-700">Justify</span> a client-recorded absence.</p>
+            <div class="tools">
+                <nav aria-label="Timesheets"><a href="agency.timesheets.timesheets.html" aria-current="page">Week grid</a><a href="agency.timesheets.requests.html">Requests</a></nav>
+                <label class="fld" data-s8-later><span class="sr-only">Client</span><select><option>All clients</option><option>Acme Logistics</option><option>Northgate Foods</option><option>Pennine Distribution</option></select></label>
+                <label class="fld q"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search candidate, booking reference or client</span><input id="f-q" type="search" placeholder="Search candidate, booking or client"/></label>
+                <label class="fld"><i class="fa-solid fa-filter" aria-hidden="true"></i><span class="sr-only">Week status</span><select id="f-st"></select></label>
+            </div>
+            <div id="ts-banner" class="mb-4" hidden></div>
+            <button type="button" id="openb" hidden><span>Open this week</span><b id="openn"></b><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <div class="cols" id="ts-card">
+                <div class="min-w-0">
+                    <div id="board" role="table"></div>
+                    <div id="ts-foot"></div>
+                    <div class="ft"><div class="k" id="ts-legend"><span><i class="ic a7-morning b-morning fa-solid fa-sun" aria-hidden="true"></i>Morning or Days</span><span><i class="ic a7-afternoon b-afternoon fa-solid fa-cloud-sun" aria-hidden="true"></i>Afternoon or Lates</span><span><i class="ic a7-night b-night fa-solid fa-moon" aria-hidden="true"></i>Night</span><span><i class="bx" aria-hidden="true"></i>Booked, nothing recorded yet</span><span><i class="cv" aria-hidden="true"></i>Covered a different role</span></div><p>Worked days are Booked unless marked.</p></div>
                 </div>
-                <details id="ts-key" class="border-b border-slate-200 bg-white"><summary class="md:hidden px-4 py-2.5 min-h-[40px] text-xs font-semibold text-slate-600 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">Legend</summary><div id="ts-legend" class="px-4 py-3"></div></details>
-                <div class="relative"><div class="a7-frame relative overflow-x-auto" id="ts-frame" role="region" aria-label="Week grid" tabindex="0"></div><span class="a7-more" aria-hidden="true"></span><span class="a7-more l" aria-hidden="true"></span></div>
-                <div id="ts-foot"></div>
+                <aside id="rail" aria-label="Selected day and open items"></aside>
             </div>
             <div id="ts-none"></div>
             <p id="live" role="status" class="sr-only"></p>
-            </div>
+            </div></div>
             <div data-s1-show="error" id="ts-error"></div>
             </div>
         </main>
@@ -428,131 +567,174 @@
 (function () {
   'use strict';
   var esc = A7.esc, C = A7.C, $ = function (id) { return document.getElementById(id); };
-  var ws, q, stf, page, can, mode, rowsAll, at, PER = 50;
+  var ws, q, stf, page, can, mode, rowsAll = [], sel = [], PER = 50, AWAIT = 'Requested (awaiting agency)';
   var ICON = { morning: 'fa-sun', afternoon: 'fa-cloud-sun', night: 'fa-moon' };
-  var SUB = { morning: 'text-sky-900', afternoon: 'text-amber-900', night: 'text-slate-100' }, EDGE = { morning: 'border-sky-300', afternoon: 'border-amber-300', night: 'border-slate-700' };
-  var ABS = { 'Sick Leave': 'border-amber-200 bg-amber-50 text-amber-800', 'Holiday': 'border-blue-200 bg-blue-50 text-blue-800', 'No-show': 'border-red-200 bg-red-50 text-red-800' }, ABSI = { 'Sick Leave': 'fa-notes-medical', 'Holiday': 'fa-umbrella-beach', 'No-show': 'fa-user-xmark' };
+  var LONGDAY = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
   var full = function () { return window.S1 && S1.mode() === 'full'; };
+  var wide = function () { return $('rx').clientWidth >= 1400; };        // room for the panel beside the grid (timesheets.page.css)
+  var key = function (r) { return r.synthetic ? r.booking.candidateId : r.booking.id; };
+  var short = function (d) { return S7.day(d).split(' ').slice(0, 2).join(' '); };
 
   // ---------- the week bar ----------
-  // a phone's list names the dates alone, so the year still fits
-  function weeks() {
-    var keep = $('wk').value, o = '', w = '2026-07-13', short = function (x) { var d = S7.day(x).split(' '); return d[1] + ' ' + d[2]; };
-    for (; w <= '2026-12-21'; w = S7.add(w, 7)) o += '<option value="' + w + '">' + (window.innerWidth < 640 ? short(w) + ' – ' + S7.date(S7.add(w, 6)) : S7.weekLabel(w)) + '</option>';
-    $('wk').innerHTML = o; if (keep) $('wk').value = keep;
-  }
+  function range(w) { var a = S7.day(w).split(' '), z = S7.date(S7.add(w, 6)).split(' '), y = w.slice(0, 4); return a[1] + (a[2] === z[1] ? '' : ' ' + a[2]) + (y === z[2] ? '' : ' ' + y) + ' - ' + z.join(' '); }
+  function weekNo(w) { return (S7.weekLabel(w).match(/week\s*(\d+)/i) || [])[1]; }
   (function () {
-    weeks();
+    var o = '', w = '2026-07-13';
+    for (; w <= '2026-12-21'; w = S7.add(w, 7)) o += '<option value="' + w + '">Week ' + weekNo(w) + ', ' + range(w) + '</option>';
+    $('wk').innerHTML = o;
     $('f-st').innerHTML = '<option value="">All week statuses</option>' + S7.STATUSES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
-    $('wk').onchange = function () { ws = this.value; page = 1; draw(); };
+    function go(t) { ws = t; page = 1; sel = []; draw(); }
+    $('wk').onchange = function () { go(this.value); };
     $('wk-prev').onclick = function () { step(-7); }; $('wk-next').onclick = function () { step(7); };
     $('f-q').oninput = function () { q = this.value; page = 1; draw(); };
     $('f-st').onchange = function () { stf = this.value; page = 1; draw(); };
-    function step(n) { var t = S7.add(ws, n); if ($('wk').querySelector('option[value="' + t + '"]')) { ws = t; page = 1; draw(); } }
+    function step(n) { var t = S7.add(ws, n); if ($('wk').querySelector('option[value="' + t + '"]')) go(t); }
   })();
 
-  // ---------- the legend ----------
-  function chip(inner) { return '<span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">' + inner + '</span>'; }
-  function sw(cls, icon, word) { return chip('<span class="inline-flex w-5 h-5 items-center justify-center rounded border ' + cls + '"><i class="fa-solid ' + icon + ' text-[10px]" aria-hidden="true"></i></span>' + word); }
-  $('ts-legend').innerHTML = '<div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="hidden md:inline text-xs font-semibold text-slate-500 uppercase tracking-wider">Legend</span>' +
-    sw('bg-emerald-50 text-emerald-700 border-emerald-200', 'fa-check', 'Worked') + sw(ABS['Sick Leave'], ABSI['Sick Leave'], 'Sick Leave') + sw(ABS.Holiday, ABSI.Holiday, 'Holiday') + sw(ABS['No-show'], ABSI['No-show'], 'No-show') +
-    sw('a7-morning border-sky-300 text-sky-900', 'fa-sun', 'Morning or Days') + sw('a7-afternoon border-amber-300 text-amber-900', 'fa-cloud-sun', 'Afternoon or Lates') + sw('a7-night border-slate-700 text-white', 'fa-moon', 'Night') +
-    chip('<span class="w-4 h-4 rounded bg-white ring-2 ring-[#5B2E91]"></span>Covered a different role') + '</div>' +
-    '<div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-2.5"><span class="text-xs font-semibold text-slate-500">Booking</span>' + ['Booked', 'Not Booked', 'Pending client approval', 'To be discussed', 'Correction requested'].map(function (s) { return A7.badge(s, true); }).join('') + '</div>';
-
   // ---------- one day ----------
-  function act(kind, r, y, label) { return '<button type="button" data-act="' + kind + '" data-b="' + r.booking.id + '" data-d="' + y.date + '" aria-label="' + esc(label + ', ' + r.booking.candidateName + ', ' + S7.day(y.date)) + '" class="w-full inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-700 text-[11px] font-semibold leading-tight px-1 py-1 a7-act hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">' + label + '</button>'; }
-  function entryBox(r, y) {
-    var b = r.booking, e = y.entry, k = S7.shiftKey(b.shiftName);
-    if (!e) return '<div class="w-full h-14 rounded-lg border border-dashed border-slate-300 flex items-center justify-center text-sm text-slate-500"><span aria-hidden="true">—</span><span class="sr-only">Nothing recorded yet</span></div>';
-    if (e.st === 'Worked') {
-      var cov = e.role && e.role !== b.jobRoleTitle;
-      return '<div class="relative"><div class="a7-' + k + ' w-full min-h-[56px] rounded-lg border ' + EDGE[k] + (cov ? ' ring-2 ring-[#5B2E91] ring-offset-1' : '') + ' flex flex-col items-center justify-center px-1 py-1" title="Worked, ' + esc(b.shiftName) + ' ' + S7.shiftTimes[b.shiftName] + '"><span class="sr-only">Worked </span><span class="text-sm font-bold tnum ' + (k === 'night' ? 'text-white' : 'text-slate-900') + '">' + e.h + '</span><span class="text-[11px] font-semibold ' + SUB[k] + '"><i class="fa-solid ' + ICON[k] + ' text-[9px] mr-0.5" aria-hidden="true"></i>' + esc(b.shiftName) + '</span>' +
-        (cov ? '<span class="text-[11px] font-semibold leading-tight text-center ' + SUB[k] + '"><span class="sr-only">Covered as </span>' + esc(e.role) + '</span>' : '') + '</div>' + (cov ? '<span class="absolute -top-1.5 -right-1 w-5 h-5 rounded-full bg-[#5B2E91] text-white flex items-center justify-center text-[9px] ring-2 ring-white" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>' : '') + '</div>';
-    }
-    if (e.st === 'Not Booked') return '<div class="a7-hatch w-full h-14 rounded-lg border border-slate-200 bg-slate-50 flex flex-col items-center justify-center text-[11px] font-semibold text-slate-600"><i class="fa-solid fa-minus text-[10px]" aria-hidden="true"></i>Not Booked</div>';
-    return '<div class="w-full min-h-[56px] rounded-lg border ' + ABS[e.st] + ' flex flex-col items-center justify-center text-center px-1 py-1"><span class="text-[11px] font-semibold leading-tight"><i class="fa-solid ' + ABSI[e.st] + ' text-[10px] mr-0.5" aria-hidden="true"></i>' + e.st + '</span>' + (e.pay ? '<span class="text-[11px] font-medium">' + e.pay + '</span>' : '') + '</div>';
+  function kind(r, y) { var e = y.entry; if (!y.inRange) return 'out'; if (!e) return y.booked.state === 'Not Booked' ? 'off' : 'plan'; return e.st === 'Worked' ? 'work' : e.st === 'Not Booked' ? 'off' : 'abs'; }
+  function covered(r, y) { var e = y.entry; return e && e.st === 'Worked' && e.role && e.role !== r.booking.jobRoleTitle ? e.role : ''; }
+  // what differs from the ordinary. A recorded day is Booked, and in the booking's own role, unless one of these says otherwise: [tone, under the day, in full]
+  function flags(r, y) {
+    var e = y.entry, k = kind(r, y), f = [], cov = covered(r, y); if (k === 'out') return f;
+    if (k === 'abs') f.push(['only', '', e.st + (e.pay ? ', ' + e.pay : '')]);
+    if ((k === 'work' || k === 'abs') && y.booked.state === 'Not Booked') f.push(['grey', 'Not Booked', k === 'work' ? 'Worked, but Not Booked' : 'Not Booked']);
+    if (k === 'off' && e && y.booked.state === 'Booked') f.push(['blue', 'Booked', 'Recorded Not Booked, still Booked']);
+    if (cov) f.push(['cov', cov, 'Covered as ' + cov]);
+    if (e && e.conf) f.push(e.conf === 'Justified' ? ['good', 'Justified', 'Justified'] : ['wait', 'Awaiting agency', 'Awaiting agency']);
+    if (y.correction) f.push(['wait', 'Correction requested', 'Correction requested: ' + y.correction.to]);
+    if (y.request) f.push(['wait', y.request.status, y.request.status + (y.request.passed ? ', day has passed' : '')]);
+    if (y.request && y.request.passed) f.push(['grey', 'Day has passed', '']);
+    if (e && e.overridden) f.push(['grey', 'Overridden by Abstract', 'Overridden by Abstract']);
+    return f;
   }
-  function cell(r, y) {
-    if (!y.inRange) return '<div class="a7-hatch w-full h-14 rounded-lg border border-slate-200 bg-slate-100 flex flex-col items-center justify-center text-center text-[11px] font-medium leading-tight text-slate-600"><i class="fa-solid fa-lock text-[10px] mb-0.5" aria-hidden="true"></i>Outside booking</div>';
-    var o = S7.offers(r, y), e = y.entry, h = r.timesheet ? entryBox(r, y) : '';
-    if (e && e.conf) h += '<div class="mt-1">' + A7.cellBadge(e.conf === 'Justified' ? 'Justified' : 'Awaiting agency') + '</div>';
-    if (e && e.overridden) h += '<div class="mt-1">' + A7.cellBadge('Overridden by Abstract') + '</div>';
-    if (e && e.conf === 'Requested (awaiting agency)') h += full() ? '<button type="button" data-justify data-b="' + r.booking.id + '" data-d="' + y.date + '" class="text-[11px] mt-1 ' + C.link + '">Justify</button>' : '<a href="agency.bookings.booking-detail.html?id=' + r.booking.id + '&amp;week=' + r.weekStart + '" class="inline-flex items-center min-h-[36px] text-[11px] ' + C.link + '">Open booking</a>';
-    h += '<div class="a7-bk"><p class="text-[11px] font-medium text-slate-600">Booking:</p>' + A7.cellBadge(y.booked.state) + '</div>';
-    if (y.request) h += '<div class="mt-1">' + A7.cellBadge(y.request.status) + '</div>' + (y.request.passed ? '<div class="mt-1">' + A7.cellBadge('Day has passed') + '</div>' : '');
-    if (y.correction) h += '<div class="mt-1">' + A7.cellBadge('Correction requested', 'Correction requested: ' + y.correction.to) + '</div>';
-    if (r.synthetic) return h;
-    var a = '';
-    if (can.schedule && o.unbook) a += act('unbook', r, y, 'Un-book');
-    if (can.schedule && o.book) a += act('book', r, y, 'Book');
-    if (can.schedule && o.withdrawRequest) a += act('withdrawRequest', r, y, 'Withdraw request');
-    if (can.correct && o.correct) a += act('correct', r, y, 'Request role correction');
-    if (can.correct && o.withdrawCorrection) a += act('withdrawCorrection', r, y, 'Withdraw correction');
-    return h + (a ? '<div class="a7-acts">' + a + '</div>' : '');
+  function recorded(y) { var e = y.entry; return !e ? 'Nothing recorded yet' : e.st === 'Worked' ? 'Worked, ' + e.h + ' hours' : e.st + (e.pay ? ', ' + e.pay : ''); }
+  function day(r, y, k, join) {
+    var b = r.booking, e = y.entry, f = flags(r, y), sh = S7.shiftKey(b.shiftName), on = sel[0] === key(r) && sel[1] === y.date;
+    var word = k === 'work' ? '<b>' + e.h + '</b>' : k === 'plan' ? 'Booked' : k === 'off' ? 'Not Booked' : '<strong>' + e.st + '</strong>' + (e.pay ? '<small>' + e.pay + '</small>' : '');
+    var said = [b.candidateName + ', ' + S7.day(y.date), k === 'plan' ? 'Booked' : k === 'off' ? 'Not Booked' : recorded(y)].concat(f.filter(function (x) { return x[2] && x[0] !== 'only'; }).map(function (x) { return x[2]; })).join('. ');
+    return '<div class="day" role="cell" data-cell="' + key(r) + '|' + y.date + '"><button type="button" data-b="' + key(r) + '" data-d="' + y.date + '" aria-pressed="' + on + '" aria-label="' + esc(said) + '"' + (k === 'work' ? ' title="' + esc(b.shiftName + ' ' + S7.shiftTimes[b.shiftName]) + '"' : '') + ' class="slot ' + k + (k === 'work' ? ' a7-' + sh + ' b-' + sh : '') + (k === 'abs' ? ' ' + e.st.replace(/\W/g, '') : '') + join + '">' + word + '</button><div class="fl" aria-hidden="true">' + f.map(function (x) { return x[1] ? '<span class="' + x[0] + '">' + esc(x[1]) + '</span>' : ''; }).join('') + '</div></div>';
+  }
+  function lane(r) {
+    var out = '', D = r.days;
+    for (var i = 0; i < 7; i++) {
+      var k = kind(r, D[i]), n = 1;
+      if (k === 'out') { while (i + n < 7 && kind(r, D[i + n]) === 'out') n++; out += '<div class="out" role="cell" aria-colspan="' + n + '" style="grid-column:span ' + n + '"><span>Outside booking</span></div>'; i += n - 1; continue; }
+      out += day(r, D[i], k, k === 'plan' ? (D[i - 1] && kind(r, D[i - 1]) === k ? ' jl' : '') + (D[i + 1] && kind(r, D[i + 1]) === k ? ' jr' : '') : '');
+    }
+    return out;
+  }
+  // a phone names every exception in full under the week, so nothing depends on the narrow days
+  function notes(r) {
+    var L = r.days.map(function (y) { var t = flags(r, y).filter(function (x) { return x[2]; }); return t.length ? '<li><button type="button" data-b="' + key(r) + '" data-d="' + y.date + '"><span>' + short(y.date) + '</span><span>' + t.map(function (x) { return '<em class="' + x[0] + '">' + esc(x[2]) + '</em>'; }).join('') + '</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></li>' : ''; }).join('');
+    return L ? '<div class="ex" role="cell"><ul>' + L + '</ul></div>' : '';
   }
 
   // ---------- one booking ----------
   function money(p) { return '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  // pay shows once the week is invoiced; until then the note under the week says so once
   function pay(r) {
     var t = r.timesheet;
-    if (t && t.invoiced && t.payPence != null) return '<span class="text-sm font-bold text-slate-900 tnum">' + money(t.payPence) + '</span>';
-    if (t && t.invoiced) return '<span class="block text-xs leading-snug text-slate-600">Pay appears once Abstract prices ' + S7.days(r.waitingDays) + '.</span>';
-    var x = full() && S5.agencyBooking(r.booking.id);
-    return '<span class="block text-xs leading-snug text-slate-600">Pay figures appear once this week is invoiced.</span>' + (x && x.payRate ? '<span class="block text-[10px] text-slate-500 mt-1">Pay rate £' + x.payRate + '/hr</span>' : '');
+    if (t && t.invoiced && t.payPence != null) return '<span class="pay">Pay ' + money(t.payPence) + '</span>';
+    if (t && t.invoiced) return '<span class="wt">Pay appears once Abstract prices ' + S7.days(r.waitingDays) + '.</span>';
+    var x = full() && S5.agencyBooking(r.booking.id); return x && x.payRate ? '<span class="wt">Pay rate £' + x.payRate + '/hr</span>' : '';
   }
+  function closed(b) { return ['Completed', 'Cancelled'].indexOf(b.status) >= 0 ? 'This booking is ' + b.status + ': its days can no longer be changed' : ''; }
+  function detail(r) { return 'agency.bookings.booking-detail.html?id=' + r.booking.id + '&amp;week=' + r.weekStart; }
   function row(r) {
-    var b = r.booking, ini = b.candidateName.split(' ').map(function (p) { return p[0]; }).join(''), closed = ['Completed', 'Cancelled'].indexOf(b.status) >= 0;
-    var ref = r.synthetic ? '<span class="font-semibold text-slate-700">' + b.reference + '</span>' : '<a class="inline-flex items-center min-h-[36px] -my-2 ' + C.link + '" href="agency.bookings.booking-detail.html?id=' + b.id + '&amp;week=' + r.weekStart + '">' + b.reference + '</a>';
-    return '<tr class="align-top"><th scope="row" class="sticky left-0 z-10 bg-white text-left font-normal px-2 sm:px-4 py-3 border-b border-r border-slate-200"><div class="flex items-start gap-3"><span class="hidden 2xl:flex w-8 h-8 rounded-full bg-blue-50 text-blue-700 items-center justify-center text-xs font-bold flex-shrink-0" aria-hidden="true">' + esc(ini) + '</span><div class="min-w-0 text-xs text-slate-600 break-words"><p class="text-sm font-semibold text-slate-900">' + esc(b.candidateName) + '</p><p>' + ref + '</p><p>' + esc(b.jobRoleTitle) + '</p><p>' + esc(b.clientName) + '</p><p>' + esc(b.orgNodeName) + '</p><div class="mt-1.5">' + (r.timesheet ? A7.badge(r.timesheet.status, true) : '<span class="text-[11px] text-slate-500">No timesheet yet</span>') + '</div>' + (closed ? '<p class="mt-1.5 text-[11px] font-medium text-slate-700">This booking is ' + b.status + ': its days can no longer be changed</p>' : '') + '</div></div></th>' +
-      r.days.map(function (y, i) { return '<td data-cell="' + b.id + '|' + y.date + '" class="p-1.5 border-b border-slate-200' + (i > 4 ? ' bg-slate-50' : '') + '"><div class="a7-cell"><p class="md:hidden text-[11px] font-semibold text-slate-600 mb-1" aria-hidden="true">' + S7.day(y.date) + '</p>' + cell(r, y) + '</div></td>'; }).join('') +
-      '<td class="px-2 py-3 border-b border-slate-200 text-center text-base font-bold text-slate-900 tnum">' + (r.timesheet ? r.workedHours.toFixed(2) : '—') + '</td><td class="px-3 py-3 border-b border-slate-200 text-right">' + pay(r) + '</td></tr>';
+    var b = r.booking, t = r.timesheet, sh = S7.shiftKey(b.shiftName);
+    return '<div class="rw" role="row"><div class="who" role="rowheader"><p class="nm">' + esc(b.candidateName) + '</p><div class="mt"><p>' + esc(b.jobRoleTitle) + '</p><p>' + esc(b.clientName) + ', ' + esc(b.orgNodeName) + '</p><p class="rf">' + (r.synthetic ? '<span class="font-semibold">' + b.reference + '</span>' : '<a href="' + detail(r) + '">' + b.reference + '</a>') + '<span class="sh"><i class="ic a7-' + sh + ' b-' + sh + ' fa-solid ' + ICON[sh] + '" aria-hidden="true"></i>' + esc(b.shiftName) + '</span></p></div>' + (closed(b) ? '<p class="cl">' + closed(b) + '</p>' : '') + '</div>' +
+      lane(r) + '<div class="tot" role="cell"><b>' + (t ? r.workedHours.toFixed(2) : '—') + '</b><span>' + (t ? t.status : 'No timesheet yet') + '</span>' + pay(r) + '</div>' + notes(r) + '</div>';
   }
-  function head() {
-    var th = 'px-2 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200 bg-slate-50';
-    return '<thead><tr><th scope="col" class="sticky left-0 z-20 text-left sm:px-4 border-r ' + th + '">Candidate</th>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { var x = S7.day(S7.add(ws, i)).split(' '), t = S7.add(ws, i) === S7.TODAY; return '<th scope="col" class="text-center ' + th + (t ? ' !text-blue-700' : '') + '">' + x[0] + '<span class="block text-[11px] font-normal normal-case">' + x[1] + ' ' + x[2] + (t ? ' · Today' : '') + '</span></th>'; }).join('') + '<th scope="col" class="text-center ' + th + '">Week total</th><th scope="col" class="text-right ' + th + '">Pay<span class="block whitespace-nowrap">(self-bill)</span></th></tr></thead>';
+  function head() { return '<div class="hd" role="row"><div role="columnheader" class="hc">Candidate</div>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = S7.add(ws, i), p = S7.day(d).split(' '), t = d === S7.TODAY; return '<div role="columnheader"' + (t ? ' class="now"' : '') + '>' + (t ? '<span class="td">Today, </span>' : '') + p[0] + ' <b>' + p[1] + '</b></div>'; }).join('') + '<div role="columnheader" class="r">Week total</div></div>'; }
+
+  // ---------- the selected day, and what is waiting this week ----------
+  function pick() { var r = rowsAll.filter(function (x) { return key(x) === sel[0]; })[0], y = r && r.days.filter(function (x) { return x.date === sel[1]; })[0]; return y && y.inRange ? { r: r, y: y } : null; }
+  function act(k, r, y, label) { return '<button type="button" data-act="' + k + '" data-ab="' + r.booking.id + '" data-ad="' + y.date + '">' + label + '</button>'; }
+  function actions(r, y) {
+    if (r.synthetic) return '';
+    var o = S7.offers(r, y), e = y.entry, a = '';
+    if (can.schedule && o.withdrawRequest) a += act('withdrawRequest', r, y, 'Withdraw request');
+    if (can.schedule && o.unbook) a += act('unbook', r, y, 'Un-book');
+    if (can.schedule && o.book) a += act('book', r, y, 'Book');
+    if (can.correct && o.withdrawCorrection) a += act('withdrawCorrection', r, y, 'Withdraw correction');
+    if (can.correct && o.correct) a += act('correct', r, y, 'Request role correction');
+    if (e && e.conf === AWAIT) a += full() ? '<button type="button" data-justify data-ab="' + r.booking.id + '" data-ad="' + y.date + '">Justify</button>' : '<a href="' + detail(r) + '">Open booking</a>';
+    return a;
   }
-  function table(body) { return '<table class="a7-grid border-separate border-spacing-0"><caption class="sr-only">' + S7.weekLabel(ws) + '</caption><colgroup><col class="c-who">' + '<col>'.repeat(7) + '<col class="c-tot"><col class="c-pay"></colgroup>' + head() + '<tbody>' + body + '</tbody></table>'; }
+  function dayTop(p) { var b = p.r.booking, n = S7.day(p.y.date).split(' '); return { date: LONGDAY[n[0]] + ' ' + n[1] + ' ' + n[2], name: b.candidateName, at: b.clientName + ', ' + b.orgNodeName }; }
+  function dayBody(p) {
+    var r = p.r, y = p.y, b = r.booking, e = y.entry, c = y.correction, g = y.request, n = '', a = actions(r, y);
+    var L = [['Recorded', recorded(y)], ['Shift', b.shiftName + ', ' + S7.shiftTimes[b.shiftName]], ['Role', (e && e.role) || b.jobRoleTitle], ['Booking', y.booked.state]];
+    if (covered(r, y)) L[2][1] += ' (covered)';
+    if (e && e.conf) L.push(['Absence', e.conf === 'Justified' ? 'Justified' : 'Awaiting agency']);
+    if (e && e.overridden) L.push(['Changed', 'Overridden by Abstract']);
+    if (g) n += '<div class="ask"><p class="st">' + esc(g.status) + '</p><p>You asked to un-book this day on ' + S7.day(g.requestedAt.slice(0, 10)) + '.' + (g.passed ? ' Day has passed.' : '') + '</p></div>';
+    if (c) n += '<div class="ask"><p class="st">Correction requested: ' + esc(c.to) + '</p><p>From ' + esc(c.from) + ' to ' + esc(c.to) + '.</p></div>';
+    return '<div class="bd">' + n + '<dl>' + L.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' + (closed(b) ? '<p class="pc">' + closed(b) + '</p>' : '') + (a ? '<div class="acts">' + a + '</div>' : '') + '</div>';
+  }
+  function waiting() {
+    var L = [];
+    rowsAll.forEach(function (r) { r.days.forEach(function (y) { var e = y.entry, a = function (s, x) { L.push({ r: r, d: y.date, s: s, x: x }); }; if (e && e.conf === AWAIT) a('Awaiting agency', e.st); if (y.correction) a('Correction requested', y.correction.to); if (y.request) a(y.request.status, y.request.passed ? 'Day has passed' : 'Un-book'); }); });
+    return L.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  }
+  function items(L) { return '<ul>' + L.map(function (x) { return '<li><button type="button" data-b="' + key(x.r) + '" data-d="' + x.d + '" aria-pressed="' + (sel[0] === key(x.r) && sel[1] === x.d) + '"><span class="od">' + short(x.d) + '</span><span class="on"><b>' + esc(x.r.booking.candidateName) + '</b>' + esc(x.x) + '</span><span class="os">' + esc(x.s) + '</span></button></li>'; }).join('') + '</ul>'; }
+  function rail(L) {
+    var p = pick(), t = p && dayTop(p), verb = can.schedule || can.correct ? ' and change it' : '';
+    $('openb').hidden = !L.length; $('openn').textContent = L.length;
+    $('rail').innerHTML = (p ? '<section class="bx1 dt" aria-labelledby="day-t"><button type="button" class="x" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="top"><p class="pd">' + t.date + '</p><h3 class="dn" id="day-t">' + esc(t.name) + '</h3><p class="pc">' + esc(t.at) + '</p></div>' + dayBody(p) + '</section>' : '') +
+      '<section class="' + (p ? 'bx2' : 'bx1') + ' ol"><h3>Open this week <span>' + L.length + '</span></h3>' + (p ? '' : '<p class="hint">' + (L.length ? 'Select a day in the week, or an item here, to see its details' : 'Nothing is waiting this week. Select a day to see its details') + verb + '.</p>') + items(L) + '</section>';
+  }
+  var sheet = null;                                                          // the drawer, where the page has no room for the panel
+  function shut(quiet) { var s = sheet; sheet = null; if (s) s.close(quiet); }
+  function openDay(b, d) {
+    shut(true); sel = [b, d]; var p = pick(); if (!p) { sel = []; return; }
+    var i = rowsAll.filter(function (r) { return r.timesheet; }).indexOf(p.r); if (i >= 0 && Math.floor(i / PER) + 1 !== page) page = Math.floor(i / PER) + 1;
+    draw(); if (wide()) { $('rail').scrollTop = 0; $('live').textContent = dayTop(p).name + ', ' + dayTop(p).date; return; }
+    var t = dayTop(p); slot(b, d);
+    sheet = A7.drawer({ title: t.name, sub: t.date + '. ' + esc(t.at), body: '<div class="dt a7-fit">' + dayBody(p) + '</div>', onClose: function () { sheet = null; sel = []; draw(); slot(b, d); } });
+  }
+  function openList() { sheet = A7.drawer({ title: 'Open this week', sub: range(ws), body: '<div class="ol a7-fit">' + items(waiting()) + '</div>', onClose: function () { sheet = null; } }); }
+  function slot(b, d) { var c = document.querySelector('[data-cell="' + b + '|' + d + '"] button'); if (c) c.focus({ preventScroll: false }); }
 
   // ---------- the page ----------
   function tiles(s) { [['stat-cands', s.candidates], ['stat-hours', s.hours.toFixed(2)], ['stat-justify', s.absences], ['stat-pending', s.requests]].forEach(function (x) { $(x[0]).textContent = x[1]; }); }
   function banner(tone, text) { $('ts-banner').hidden = !text; $('ts-banner').innerHTML = text ? A7.banner(tone, esc(text)) : ''; }
-  // the current week opens with today in view, when the frame is too narrow for all seven days
-  function today() { var fr = $('ts-frame'), h = fr.querySelector('th.\\!text-blue-700'); if (!h) return; var w = h.offsetWidth, x = h.offsetLeft + w - fr.clientWidth; fr.scrollLeft = x > 0 ? Math.ceil(x / w) * w : 0; }
   function draw() {
-    $('wk').value = ws; $('f-q').value = q; $('f-st').value = stf;
-    $('ts-card').hidden = false; $('ts-none').innerHTML = ''; $('ts-foot').innerHTML = '';
+    $('wk').value = ws; $('f-q').value = q; $('f-st').value = stf; $('wk-t').textContent = range(ws); $('wk-n').textContent = 'Week ' + weekNo(ws) + '.';
+    $('ts-card').hidden = false; $('ts-none').innerHTML = ''; $('ts-foot').innerHTML = ''; $('board').setAttribute('aria-label', 'Your booked candidates, week ' + weekNo(ws));
     if (mode === 'loading') {
-      ['stat-cands', 'stat-hours', 'stat-justify', 'stat-pending'].forEach(function (i) { $(i).innerHTML = A7.skel('40px', 28); });
-      $('ts-frame').setAttribute('aria-busy', 'true');
-      $('ts-frame').innerHTML = table([1, 2, 3, 4].map(function () { return '<tr class="align-top"><td class="sticky left-0 z-10 bg-white px-2 sm:px-4 py-3 border-b border-slate-200"><div class="flex flex-col gap-2">' + A7.skel('80%', 14) + A7.skel('55%') + A7.skel('70%') + '</div></td>' + ('<td class="p-1.5 border-b border-slate-200">' + A7.skel('100%', 56) + '<div class="mt-2">' + A7.skel('70%', 18) + '</div></td>').repeat(7) + '<td class="px-2 py-3 border-b border-slate-200">' + A7.skel('100%', 16) + '</td><td class="px-3 py-3 border-b border-slate-200">' + A7.skel('100%', 16) + '</td></tr>'; }).join(''));
+      ['stat-cands', 'stat-hours', 'stat-justify', 'stat-pending'].forEach(function (i) { $(i).innerHTML = A7.skel('40px', 24); });
+      $('board').setAttribute('aria-busy', 'true'); $('openb').hidden = true;
+      $('board').innerHTML = head() + [1, 2, 3, 4].map(function () { return '<div class="rw" role="row"><div class="who" role="cell"><div class="flex flex-col gap-2">' + A7.skel('70%', 14) + A7.skel('55%') + A7.skel('80%') + '</div></div>' + ('<div class="day" role="cell">' + A7.skel('calc(100% - 6px)', 50) + '</div>').repeat(7) + '<div class="tot" role="cell"><div class="flex justify-end pt-3">' + A7.skel('52px', 18) + '</div></div></div>'; }).join('');
+      $('rail').innerHTML = '<section class="bx1"><div class="flex flex-col gap-4">' + A7.skel('60%', 20) + A7.skel('90%') + A7.skel('100%', 34) + A7.skel('100%', 34) + A7.skel('100%', 34) + '</div></section>';
       return;
     }
-    $('ts-frame').removeAttribute('aria-busy');
+    $('board').removeAttribute('aria-busy');
     var w = S7.week(ws, { q: q, status: stf }), rows = w.rows, sum = w.summary;
     if (mode === 'large') { rows = S7.large.rows(ws, 64).concat(rows.filter(function (r) { return !r.timesheet; })); sum = S7.summary(rows); }
-    rowsAll = rows; tiles(sum);
+    rowsAll = rows; tiles(sum); if (sel[0] && !pick()) sel = [];
     if (!rows.length) {
-      $('ts-card').hidden = true; var f = q || stf;
+      $('ts-card').hidden = true; $('openb').hidden = true; var f = q || stf;
       $('ts-none').innerHTML = f ? A7.empty('fa-magnifying-glass', 'No bookings match', '<button type="button" id="ts-clear" class="' + C.sec + '">Clear filters</button>') : A7.empty('fa-calendar', 'No bookings for this week', '<button type="button" id="ts-change" class="' + C.sec + '"><i class="fa-regular fa-calendar" aria-hidden="true"></i> Change week</button>');
       if (f) $('ts-clear').onclick = function () { q = ''; stf = ''; draw(); $('f-q').focus(); }; else $('ts-change').onclick = function () { $('wk').focus(); if ($('wk').showPicker) try { $('wk').showPicker(); } catch (e) { /* the list needs a click */ } };
       return;
     }
     var sheets = rows.filter(function (r) { return r.timesheet; }), none = rows.filter(function (r) { return !r.timesheet; }), pages = Math.max(1, Math.ceil(sheets.length / PER)); page = Math.min(page, pages);
-    var fr = $('ts-frame'), sl = fr.scrollLeft, st = fr.scrollTop;
-    fr.innerHTML = table(sheets.slice((page - 1) * PER, page * PER).concat(none).map(row).join('')); 
-    if (at !== ws + '|' + page) { at = ws + '|' + page; fr.scrollTop = 0; fr.scrollLeft = 0; today(); } else { fr.scrollLeft = sl; fr.scrollTop = st; }
-    A7.more(fr); $('live').textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings');
-    if (pages > 1) A7.pager($('ts-foot'), sheets.length, page, PER, function (p) { page = p; draw(); A7.paged($('ts-card')); });
+    $('board').innerHTML = head() + sheets.slice((page - 1) * PER, page * PER).concat(none).map(row).join('');
+    rail(waiting()); $('live').textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings');
+    if (pages > 1) A7.pager($('ts-foot'), sheets.length, page, PER, function (p) { page = p; sel = []; draw(); A7.paged($('ts-card')); });
   }
 
   // ---------- the actions ----------
   function find(b, d) { var r = S7.rowFor(b, S7.monday(d)); return { r: r, y: r.days.filter(function (y) { return y.date === d; })[0] }; }
-  function redraw(b, d) { draw(); var c = document.querySelector('[data-cell="' + b + '|' + d + '"] button'); if (c) c.focus(); }
-  function done(b, d, msg) { redraw(b, d); S1.toast(msg, 'success'); }
+  // the answer: the day redrawn and focused; beside the grid its panel stays open, a drawer closes
+  function done(b, d, msg) { shut(true); if (!wide()) sel = []; draw(); slot(b, d); S1.toast(msg, 'success'); }
   function onlyClose(dl) { dl.q('[data-foot]').innerHTML = A7.btn('Close', '', 'data-x'); dl.wire(); dl.q('[data-foot] button').focus(); }
 
+  function beside(b, d) { if (wide() && !(sel[0] === b && sel[1] === d) && S7.monday(d) === ws) openDay(b, d); }        // the panel shows the day a dialog is about
   function askUnbook(bid, date, sim) {
+    beside(bid, date);
     var b = S7.booking(bid);
     var dl = A7.dialog({ title: 'Ask to un-book ' + S7.day(date) + '?', body: '<p>' + esc(b.clientName) + ' must approve this. ' + esc(b.candidateName) + ' stays booked until they do.</p>' + A7.textarea('ub-r', 'Reason (optional)', 'Do not include personal details.'), foot: A7.btn('Cancel', '', 'data-x') + A7.btn('Send request', 'pri', 'data-ok') });
     var box = dl.q('[data-field=ub-r]'), t = dl.q('#ub-r'); t.focus();
@@ -567,6 +749,7 @@
   }
 
   function askCorrection(bid, date, o) {
+    beside(bid, date);
     o = o || {}; var b = S7.booking(bid), title = 'Request a role correction for ' + S7.day(date), close = A7.btn('Close', '', 'data-x'), dl;
     var stop = o.erased ? 'This candidate’s details have been erased' : b.clientStatus !== 'Active' ? b.clientName + ' is not active, so nobody there can approve a correction' : null;
     if (stop) { dl = A7.dialog({ title: title, body: '', foot: close }); dl.banner('warning', stop); dl.q('[data-body]').hidden = true; return dl; }
@@ -606,11 +789,15 @@
   }
 
   document.addEventListener('click', function (e) {
-    var j = e.target.closest('[data-justify]'); if (j) { openJustify(j.dataset.b, j.dataset.d); return; }
-    var x = e.target.closest('[data-act]'); if (!x) return;
-    var b = x.dataset.b, d = x.dataset.d, k = x.dataset.act, f = find(b, d);
+    var t = e.target.closest('[data-act],[data-justify],[data-close],[data-d],#openb'); if (!t) return;
+    var b = t.dataset.ab, d = t.dataset.ad, k = t.dataset.act;
+    if (t.id === 'openb') { openList(); return; }
+    if (t.dataset.d) { if (wide() && t.closest('.slot') && sel[0] === t.dataset.b && sel[1] === t.dataset.d) { sel = []; draw(); slot(t.dataset.b, t.dataset.d); } else { openDay(t.dataset.b, t.dataset.d); if (wide()) slot(t.dataset.b, t.dataset.d); } return; }
+    if ('close' in t.dataset) { var s = sel; sel = []; draw(); slot(s[0], s[1]); return; }
+    if ('justify' in t.dataset) { openJustify(b, d); return; }
+    var f = find(b, d);
     if (k === 'unbook' && S7.offers(f.r, f.y).unbook === 'ask') askUnbook(b, d);
-    else if (k === 'unbook' || k === 'book') { var s = k === 'book' ? 'Booked' : 'Not Booked'; S7.act.setDay(b, d, s); done(b, d, S7.day(d) + ' is now ' + s + '.'); }
+    else if (k === 'unbook' || k === 'book') { var n = k === 'book' ? 'Booked' : 'Not Booked'; S7.act.setDay(b, d, n); done(b, d, S7.day(d) + ' is now ' + n + '.'); }
     else if (k === 'withdrawRequest') A7.withdrawChange(f.y.request, function () { done(b, d, 'Request withdrawn. The day stays Booked.'); });
     else if (k === 'correct') askCorrection(b, d);
     else if (k === 'withdrawCorrection') A7.withdrawCorrection(f.y.correction, function () { done(b, d, 'Request ' + f.y.correction.reference + ' withdrawn.'); });
@@ -625,6 +812,8 @@
   var LONG = 'The reach truck was off the road for the day, so he worked in goods-in instead. '.repeat(7), WHY = 'The reach truck was off the road, so he worked in goods-in.', WO = 'Warehouse Operative';
   var NEXT = S7.add(S7.CURRENT, 7);
   var ST = {
+    dayselected: function () { return function () { openDay('b2212', '2026-10-08'); }; }, nothingwaiting: function () { q = 'Owen'; },
+    openlist: function () { return function () { if (!wide()) openList(); }; },
     past: function () { ws = '2026-09-21'; }, waiting: function () { ws = '2026-09-21'; q = 'Grace'; }, future: function () { ws = NEXT; }, empty: function () { ws = '2026-07-13'; }, nomatch: function () { q = 'Ashworth'; },
     viewer: function () { can = {}; }, noschedule: function () { can.schedule = false; }, nocorrection: function () { can.correct = false; },
     unbook: function () { ws = NEXT; return function () { askUnbook('b2212', '2026-10-15'); }; },
@@ -649,7 +838,7 @@
     withdrawcorrection: function () { return function () { A7.withdrawCorrection(find('b2210', '2026-10-06').y.correction || S7.corrections()[0], function () { done('b2210', '2026-10-06', 'Request CR-1048 withdrawn.'); }); }; }
   };
   A7.ready(function (s) {
-    A7.closeAll(); at = ''; mode = s; q = s === 'default' && A7.q('q') || ''; stf = ''; page = 1; can = { schedule: true, correct: true };
+    A7.closeAll(); sheet = null; sel = []; mode = s; q = s === 'default' && A7.q('q') || ''; stf = ''; page = 1; can = { schedule: true, correct: true };
     var w = A7.q('week'); ws = s === 'default' && w && $('wk').querySelector('option[value="' + S7.monday(w) + '"]') ? S7.monday(w) : S7.CURRENT;
     $('ts-error').innerHTML = s === 'error' ? A7.error('the timesheets') : '';
     if (s === 'denied' || s === 'error') return;
@@ -657,8 +846,8 @@
     draw(); if (typeof then === 'function') then();
   });
   document.addEventListener('s1:mode', function () { if (ws && mode !== 'error' && mode !== 'denied') draw(); });
-  var md = window.matchMedia('(min-width:768px)'), key = function () { $('ts-key').open = md.matches; }; key(); md.addEventListener('change', key);
-  var wide = window.innerWidth < 640; window.addEventListener('resize', function () { var n = window.innerWidth < 640; if (n !== wide) { wide = n; weeks(); if (ws) draw(); } });
+  // when the panel's place changes (beside the grid, or a drawer) the selection closes
+  var was = wide(); new ResizeObserver(function () { var n = wide(); if (n === was) return; was = n; if (sel[0]) { shut(true); sel = []; if (ws && mode !== 'loading') draw(); } }).observe($('rx'));
 })();
 </script>
 <script src="slice1-kit.js"></script>
