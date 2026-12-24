@@ -159,7 +159,7 @@
             </div>
             
             <div class="flex items-center gap-4">
-                <div class="relative hidden sm:block" data-s7-later>
+                <div class="relative hidden sm:block" data-s8-later>
                     <a id="search-open" href="agency.shell.search-results.html" aria-label="Open search" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue transition-colors"><i class="fa-solid fa-search text-gray-400 text-sm"></i></a>
                     <input type="text" onkeydown="if(event.key==='Enter'){window.location.href='agency.shell.search-results.html?q='+encodeURIComponent(this.value)}" aria-label="Search" placeholder="Search vacancies, candidates..." class="pl-9 pr-4 py-1.5 bg-lightbg border-transparent focus:bg-white focus:border-blue focus:ring-1 focus:ring-blue rounded-md text-sm w-64 transition-all outline-none">
                 </div>
@@ -167,8 +167,8 @@
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="bell-dot absolute top-0 right-0 w-2 h-2 bg-danger rounded-full border border-white"></span>
                 </button>
-                <div class="h-6 w-px bg-gray-200 mx-2" data-s7-later></div>
-                <div class="relative hidden sm:block" data-s7-later>
+                <div class="h-6 w-px bg-gray-200 mx-2" data-s8-later></div>
+                <div class="relative hidden sm:block" data-s8-later>
                     <select aria-label="Branch scope" class="appearance-none bg-transparent border border-gray-200 rounded-md pl-3 pr-8 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue cursor-pointer">
                         <option>All branches</option>
                         <option>London HQ</option>
@@ -200,11 +200,11 @@
                     </div>
                     <div class="flex items-center gap-3">
                         <!-- Print and the timesheet grid link: full product only (no agency Timesheets grid before slice 7) -->
-                        <button data-s7-later onclick="window.print()" class="px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors">
+                        <button data-s8-later onclick="window.print()" class="px-4 py-2 border border-gray-300 rounded-md bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors">
                             <i class="fa-solid fa-print mr-1.5"></i> Print Summary
                         </button>
-                        <a data-s7-later href="agency.timesheets.timesheets.html" class="px-4 py-2 bg-blue text-white rounded-md text-sm font-medium hover:bg-blue/90 transition-colors">
-                            Manage days on timesheet</a>
+                        <a data-s7-later id="bd-timesheets" href="agency.timesheets.timesheets.html" class="px-4 py-2 bg-blue text-white rounded-md text-sm font-medium hover:bg-blue/90 transition-colors">
+                            View timesheets</a>
                     </div>
                 </div>
 
@@ -254,12 +254,12 @@
                         <!-- AgencyBookingWeeks (TSD §3.3.11, owner 5.8): each week's days, read-only; pay figures only on an invoiced week -->
                         <div id="bd-weeks" data-s4-later class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden"></div>
                         <!-- Timesheets Section (the export's weeks list and its un-book note): full product only -->
-                        <div data-s7-later class="flex items-start gap-3 bg-blue/5 border border-blue/20 rounded-lg p-4">
+                        <div data-s8-later class="flex items-start gap-3 bg-blue/5 border border-blue/20 rounded-lg p-4">
                     <i class="fa-solid fa-circle-info text-blue mt-0.5"></i>
                     <p class="text-sm text-gray-600">Booking dates, shift pattern and cancellation are managed by Abstract. What you control is <span class="font-medium text-gray-900">which days</span> your candidate is booked within this range &mdash; un-booking a future day raises a request the client approves.</p>
                 </div>
 
-                <div data-s7-later class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div data-s8-later class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                             <div class="p-5 border-b border-gray-200 flex justify-between items-center">
                                 <h3 class="font-sora font-semibold text-gray-900"><i class="fa-solid fa-clock text-gray-400 mr-2"></i>Timesheets</h3>
                                 <span class="text-xs text-gray-500 italic">Visible after invoice cycle</span>
@@ -441,7 +441,7 @@
                         </div>
 
                         <!-- AWR Status Card: not slice 5 — full product only -->
-                        <div data-s7-later class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div data-s8-later class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                             <div class="p-5 border-b border-gray-200 bg-gray-50">
                                 <h3 class="font-sora font-semibold text-gray-900"><i class="fa-solid fa-scale-balanced text-gray-400 mr-2"></i>AWR Tracker</h3>
                             </div>
@@ -535,6 +535,25 @@
                         </div>
                     </div>
                 </div>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s7-later>
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-success/10 text-success flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-circle-check text-xs"></i>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="text-sm font-medium text-gray-900 leading-snug">Un-booking approved</p>
+                                <span class="notif-dot w-2 h-2 rounded-full bg-blue flex-shrink-0 mt-1.5 "></span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-0.5">8 Oct</p>
+                            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Callum Fraser, booking BK-2214: Fri 9 Oct is now Not Booked.</p>
+                            <div class="flex items-center gap-3 mt-2">
+                                <a href="agency.timesheets.requests.html?kind=booking-changes&amp;id=bc-6" class="text-xs font-medium text-blue hover:underline">View request <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+                                <button onclick="markNotifRead(this)" class="notif-read text-xs text-gray-400 hover:text-gray-600 ">Mark as read</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s4-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-warning/10 text-warning flex items-center justify-center flex-shrink-0">
@@ -592,7 +611,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s7-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s8-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-blue/10 text-blue flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-right-left text-xs"></i>
@@ -611,26 +630,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors is-unread" data-unread="1" data-s7-later>
-                    <div class="flex gap-3">
-                        <div class="w-8 h-8 rounded-full bg-success/10 text-success flex items-center justify-center flex-shrink-0">
-                            <i class="fa-solid fa-circle-check text-xs"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-start justify-between gap-2">
-                                <p class="text-sm font-medium text-gray-900 leading-snug">Un-book request approved</p>
-                                <span class="notif-dot w-2 h-2 rounded-full bg-blue flex-shrink-0 mt-1.5 "></span>
-                            </div>
-                            <p class="text-xs text-gray-500 mt-0.5">35m ago</p>
-                            <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Barratt Developments approved un-booking Callum Fraser on Fri 20 Jun. The day is now released.</p>
-                            <div class="flex items-center gap-3 mt-2">
-                                <a href="agency.timesheets.timesheets.html" class="text-xs font-medium text-blue hover:underline">View on timesheet <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
-                                <button onclick="markNotifRead(this)" class="notif-read text-xs text-gray-400 hover:text-gray-600 ">Mark as read</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s7-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s8-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-danger/10 text-danger flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-shield-halved text-xs"></i>
@@ -649,7 +649,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s7-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s8-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-blue/10 text-blue flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-calendar-check text-xs"></i>
@@ -668,7 +668,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s7-later>
+                <div class="notif-item px-5 py-4 border-b border-gray-100 hover:bg-gray-50/70 transition-colors " data-unread="0" data-s8-later>
                     <div class="flex gap-3">
                         <div class="w-8 h-8 rounded-full bg-purple/10 text-purple flex items-center justify-center flex-shrink-0">
                             <i class="fa-solid fa-file-invoice-dollar text-xs"></i>
@@ -807,6 +807,7 @@
 <script src="slice5-proto.js"></script>
 <script src="slice5-agency.js"></script>
 <script src="slice6-proto.js"></script>
+<script src="slice7-proto.js"></script>
 <script>
 /* Slice 5 C5 — Booking Detail with AgencyBookingWeeks (TSD 5.8 TV-5, TV-6, TV-7; §3.3.4 rule 2; §3.3.6; §3.3.7).
    ?id=<booking id> (default b2210, BK-2210). The agency reads reference, candidate, job role, client, business unit,
@@ -835,7 +836,7 @@
       if (!w.invoicedAt) return w;
       w = JSON.parse(JSON.stringify(w));
       var mark = S6.weekMark(b.id, w.weekStart), adj = S6.adjustments().filter(function (a) { return a.bookingId === b.id && a.weekStart === w.weekStart; });
-      w.status = adj.length ? 'Adjusted' : 'Invoiced';
+      w.status = adj.length || w.status === 'Adjusted' ? 'Adjusted' : 'Invoiced';
       if (mark) w.selfBill = mark;
       adj.forEach(function (a) {
         a.days.forEach(function (d) {
@@ -892,7 +893,7 @@
   }
   function weekBlock(w, b) {
     var inv = !!w.invoicedAt, total = w.days.reduce(function (m, y) { return m + (y.hours ? Number(y.hours) : 0); }, 0);
-    return '<div class="border-t border-gray-200 first:border-t-0">' +
+    return '<div data-week="' + w.weekStart + '" class="border-t border-gray-200 first:border-t-0">' +
       '<div class="px-5 py-3 bg-gray-50 flex flex-wrap items-center justify-between gap-2"><div class="flex flex-wrap items-center gap-2"><span class="text-sm font-semibold text-gray-900">Week of ' + S5.fmtDate(w.weekStart) + '</span>' + A5.badge(w.status, true) +
       (inv ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200"><i class="fa-solid fa-file-invoice text-[10px]"></i> Invoiced ' + S5.fmtDate(w.invoicedAt) + '</span>' : '') +
       (inv && w.selfBill ? '<a href="agency.money.self-bill-detail.html?id=' + encodeURIComponent(w.selfBill.agencySelfBillId) + '" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:border-blue hover:text-blue"><i class="fa-solid fa-file-invoice-dollar text-[10px]"></i> Self-billed on <span class="font-mono">' + esc(w.selfBill.selfBillNumber) + '</span></a>' : '') + '</div>' +
@@ -946,7 +947,9 @@
     if (state === 'finance' && role() !== 'finance') { var rs = document.getElementById('role-switch'); if (rs) rs.value = 'finance'; if (window.applyRole) applyRole('finance'); if (window.S1 && S1.paintRoleNav) S1.paintRoleNav(); }
     fin = state === 'finance' || role() === 'finance';
     // the note says who justifies: a Finance user can't (R5-G6)
-    var note = document.getElementById('bd-note'); if (note) { if (!note.dataset.orig) note.dataset.orig = note.innerHTML; note.innerHTML = fin ? 'Booking dates, Shift and cancellation are managed by Abstract, and the client enters the hours. You see each day as recorded, read-only. A recruiter or administrator at your agency <span class="font-medium text-gray-900">justifies an absence</span> when the client or Abstract asks.' : note.dataset.orig; }
+    var note = document.getElementById('bd-note'); if (note) { if (!note.dataset.orig) note.dataset.orig = note.innerHTML; note.innerHTML = fin ? 'Booking dates, Shift and cancellation are managed by Abstract, and the client enters the hours. You see each day as recorded, read-only. A recruiter or administrator at your agency <span class="font-medium text-gray-900">justifies an absence</span> when the client or Abstract asks.' : note.dataset.orig;
+      // slice 7 (TSD §3.3.12): who chooses the days; a Finance user can't, so the sentence names who does
+      if (window.S7 && S7.on()) note.innerHTML += fin ? ' A recruiter or administrator at your agency chooses which days your candidate is booked. Un-booking a future day needs the client’s approval once the booking has started.' : ' You choose which days your candidate is booked. Un-booking a future day needs the client’s approval once the booking has started.'; }
     var slot = document.getElementById('bd-state'), pg = document.getElementById('bd-page');
     slot.hidden = true; pg.hidden = false;
     var b = S5.agencyBooking(bid());
@@ -963,7 +966,8 @@
     document.getElementById('bd-info').innerHTML = info('Client', esc(b.clientName)) + info('Business Unit', esc(b.orgNodeName)) + info('Job Role', esc(b.jobRoleTitle)) +
       info('Shift', esc(b.shiftName) + (b.workingTimes ? '<span class="block text-xs text-gray-500 font-normal mt-0.5">' + esc(b.workingTimes) + '</span>' : '')) + info('Dates', S5.fmtDate(b.startDate) + ' – ' + S5.fmtDate(b.endDate)) +
       info('Pay Rate', '<p class="text-lg font-mono font-bold text-navy">' + (b.payRate ? A5.money(b.payRate) : '—') + ' <span class="text-sm text-gray-500 font-manrope font-normal">/hr</span></p>', true);
-    var weeks = weeksFor(b, state);
+    var weeks = weeksFor(b, state), tl = document.getElementById('bd-timesheets'), known = window.S7 && S7.booking(b.id);
+    if (tl) tl.href = 'agency.timesheets.timesheets.html' + (known ? '?week=' + S7.nearestWeek(known) : '');   // the current week, else the booking's nearest
     var fl = document.getElementById('bd-flash'); fl.hidden = !banner; fl.innerHTML = banner ? A5.alert('warning', esc(banner)) : '';
     wk.innerHTML = '<div class="p-5 border-b border-gray-200 flex flex-wrap justify-between items-center gap-2"><h3 class="font-sora font-semibold text-gray-900"><i class="fa-solid fa-clock text-gray-400 mr-2"></i>Timesheet weeks</h3><span class="text-xs text-gray-500"><i class="fa-solid fa-lock mr-1"></i>Read-only · entered by the client</span></div>' +
       (weeks.length ? weeks.map(function (w) { return weekBlock(w, b); }).join('') : '<div class="px-5 py-12 text-center"><div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-3"><i class="fa-regular fa-calendar text-gray-400"></i></div><p class="text-sm font-medium text-gray-900">No timesheet entered yet</p><p class="text-xs text-gray-500 mt-1">The client enters each week’s days; they appear here as soon as a week is started.</p></div>');
@@ -985,6 +989,8 @@
         '</div><div class="flex flex-wrap gap-1.5 mt-3">' + c.licences.map(S5.ui.licenceChip).join('') + '</div></div></div>';
     }
     banner = null;
+    // *Open booking* on the week grid names the week it came from
+    var from = state === 'default' && A5.q('week') ? wk.querySelector('[data-week="' + A5.q('week').replace(/[^0-9-]/g, '') + '"]') : null; if (from) from.scrollIntoView({ block: 'start' });
     if (state === 'invoiced' || state === 'notinvoiced') { var t = wk.querySelector('.border-t'); if (t) t.scrollIntoView({ block: 'start' }); }
   }
   document.addEventListener('click', function (e) {
@@ -1001,6 +1007,7 @@
     }
   });
   A5.ready(paint);
+  document.addEventListener('s1:mode', function () { paint(A5.state()); });
   // a change of role on the View as role control redraws the page (R5-G6)
   var rsw = document.getElementById('role-switch'); if (rsw) rsw.addEventListener('change', function () { setTimeout(function () { openDay = null; paint(A5.state()); }, 0); });
 })();
