@@ -70,25 +70,25 @@
                 <a href="agency.identity-access.profile.html" aria-label="My account (Daniel Wright)" class="flex items-center gap-2 pl-3 border-l border-slate-200 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><span class="w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center" style="background: linear-gradient(135deg, #1D4ED8, #5B2E91);" aria-hidden="true">DW</span><span class="hidden xl:block"><span class="block text-xs font-semibold text-slate-700">Daniel Wright</span><span class="block text-xs text-slate-400">TechForce Recruitment</span></span></a>
             </div>
         </header>
-        <main id="main" class="flex-1 overflow-y-auto px-4 sm:px-6 xl:px-8 py-6 bg-slate-100">
+        <main id="main" class="relative flex-1 overflow-y-auto px-4 sm:px-6 xl:px-8 py-6 bg-slate-100">
             <div data-s1-show="denied" class="bg-white rounded-2xl border border-slate-200 shadow-sm px-6 py-14 text-center">
                 <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-lock text-xl" aria-hidden="true"></i></div>
                 <h2 class="text-base font-bold text-slate-900">You don't have access to this page</h2>
                 <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">You don't have access to this page. Ask your administrator if you need it.</p>
             </div>
             <div data-s1-hide="denied" class="flex flex-col gap-5">
-            <nav aria-label="Timesheets" class="flex items-center gap-6 border-b border-slate-200 overflow-x-auto whitespace-nowrap"><a href="agency.timesheets.timesheets.html" aria-current="page" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-blue-700 font-semibold text-blue-700 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-table-cells text-xs" aria-hidden="true"></i>Week grid</a><a href="agency.timesheets.requests.html" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-800 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-right-left text-xs" aria-hidden="true"></i>Requests</a></nav>
+            <nav aria-label="Timesheets" class="flex items-center gap-6 border-b border-slate-200 overflow-x-auto whitespace-nowrap"><a href="agency.timesheets.timesheets.html" aria-current="page" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-blue-700 font-semibold text-blue-700 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-table-cells text-xs" aria-hidden="true"></i>Week grid</a><a href="agency.timesheets.requests.html" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-transparent font-medium text-slate-600 hover:text-slate-900 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-right-left text-xs" aria-hidden="true"></i>Requests</a></nav>
 
             <div data-s1-hide="error" class="flex flex-col gap-5">
             <!-- Week bar -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center gap-3">
                 <div class="flex items-center gap-2 w-full sm:w-auto">
                     <button type="button" id="wk-prev" aria-label="Previous week" class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-600 flex items-center justify-center hover:border-blue-300 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i></button>
-                    <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-0"><i class="fa-regular fa-calendar text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Change week</span><select id="wk" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none w-full min-w-0"></select></label>
+                    <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-0"><i class="hidden sm:inline fa-regular fa-calendar text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Change week</span><select id="wk" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-900 outline-none w-full min-w-0"></select></label>
                     <button type="button" id="wk-next" aria-label="Next week" class="w-9 h-9 rounded-lg border border-slate-200 bg-white text-slate-600 flex items-center justify-center hover:border-blue-300 flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i></button>
                 </div>
                 <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20" data-s8-later><span class="sr-only">Client</span><select class="bg-transparent text-xs font-medium text-slate-700 outline-none"><option>All clients</option><option>Acme Logistics</option><option>Northgate Foods</option><option>Pennine Distribution</option></select></label>
-                <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-[270px]"><i class="fa-solid fa-magnifying-glass text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Search candidate, booking reference or client</span><input id="f-q" type="search" placeholder="Search candidate, booking or client" class="bg-transparent text-sm text-slate-800 placeholder-slate-500 outline-none w-full min-w-0"/></label>
+                <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-full sm:min-w-[310px] 2xl:max-w-xl"><i class="fa-solid fa-magnifying-glass text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Search candidate, booking reference or client</span><input id="f-q" type="search" placeholder="Search candidate, booking or client" class="bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-500 outline-none w-full min-w-0"/></label>
                 <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 w-full sm:w-auto"><i class="fa-solid fa-filter text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Week status</span><select id="f-st" class="bg-transparent text-xs font-medium text-slate-700 outline-none w-full"></select></label>
             </div>
 
@@ -100,20 +100,20 @@
 
             <!-- Summary tiles -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 xl:gap-4" id="tiles">
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 xl:p-5 ">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">On assignment</p><i class="fa-solid fa-user-check text-blue-700 bg-blue-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile ">
+                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">On assignment</p><i class="fa-solid fa-user-check text-blue-700 bg-blue-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
                     <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-cands">0</p><span class="text-sm text-slate-500 mb-0.5">candidates</span></div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 xl:p-5 ">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Worked hours</p><i class="fa-solid fa-stopwatch text-purple-700 bg-purple-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile ">
+                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">Worked hours</p><i class="fa-solid fa-stopwatch text-purple-700 bg-purple-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
                     <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-hours">0</p><span class="text-sm text-slate-500 mb-0.5">this week</span></div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 xl:p-5 border-l-4 !border-l-amber-500">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Awaiting justification</p><i class="fa-solid fa-notes-medical text-amber-600 bg-amber-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile border-l-4 !border-l-amber-500">
+                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">Awaiting justification</p><i class="fa-solid fa-notes-medical text-amber-600 bg-amber-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
                     <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-justify">0</p><span class="text-sm text-slate-500 mb-0.5">absences</span></div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 xl:p-5 border-l-4 !border-l-blue-700">
-                    <div class="flex justify-between items-start gap-2 mb-2"><p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Un-book requests</p><i class="fa-solid fa-calendar-xmark text-blue-700 bg-blue-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 xl:p-5 a7-tile border-l-4 !border-l-blue-700">
+                    <div class="flex justify-between items-start gap-2 mb-2"><p class="min-w-0 text-[11px] sm:text-xs font-semibold text-slate-500 uppercase tracking-normal sm:tracking-wider">Un-book requests</p><i class="fa-solid fa-calendar-xmark text-blue-700 bg-blue-50 p-2 rounded-lg text-sm" aria-hidden="true"></i></div>
                     <div class="flex flex-wrap items-end gap-x-2"><p class="text-2xl xl:text-3xl font-bold text-slate-900 tnum" id="stat-pending">0</p><span class="text-sm text-slate-500 mb-0.5">pending client</span></div>
                 </div>
             </div>
@@ -124,11 +124,12 @@
                     <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-table-cells text-blue-700" aria-hidden="true"></i> Weekly attendance — your booked candidates</h2>
                     <p class="text-xs text-slate-500 mt-0.5" data-s8-later>Click a <span class="font-semibold text-blue-700">Booked</span> future day to request an un-book, or <span class="font-semibold text-amber-700">Justify</span> a client-recorded absence.</p>
                 </div>
-                <div id="ts-legend" class="px-4 py-3 border-b border-slate-200 bg-white"></div>
-                <div class="relative overflow-x-auto" id="ts-frame" role="region" aria-label="Week grid" tabindex="0"></div>
+                <details id="ts-key" class="border-b border-slate-200 bg-white"><summary class="md:hidden px-4 py-2.5 min-h-[40px] text-xs font-semibold text-slate-600 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1">Legend</summary><div id="ts-legend" class="px-4 py-3"></div></details>
+                <div class="relative"><div class="a7-frame relative overflow-x-auto" id="ts-frame" role="region" aria-label="Week grid" tabindex="0"></div><span class="a7-more" aria-hidden="true"></span><span class="a7-more l" aria-hidden="true"></span></div>
                 <div id="ts-foot"></div>
             </div>
             <div id="ts-none"></div>
+            <p id="live" role="status" class="sr-only"></p>
             </div>
             <div data-s1-show="error" id="ts-error"></div>
             </div>
@@ -427,16 +428,21 @@
 (function () {
   'use strict';
   var esc = A7.esc, C = A7.C, $ = function (id) { return document.getElementById(id); };
-  var ws, q, stf, page, can, mode, rowsAll, PER = 50;
+  var ws, q, stf, page, can, mode, rowsAll, at, PER = 50;
   var ICON = { morning: 'fa-sun', afternoon: 'fa-cloud-sun', night: 'fa-moon' };
   var SUB = { morning: 'text-sky-900', afternoon: 'text-amber-900', night: 'text-slate-100' }, EDGE = { morning: 'border-sky-300', afternoon: 'border-amber-300', night: 'border-slate-700' };
   var ABS = { 'Sick Leave': 'border-amber-200 bg-amber-50 text-amber-800', 'Holiday': 'border-blue-200 bg-blue-50 text-blue-800', 'No-show': 'border-red-200 bg-red-50 text-red-800' }, ABSI = { 'Sick Leave': 'fa-notes-medical', 'Holiday': 'fa-umbrella-beach', 'No-show': 'fa-user-xmark' };
   var full = function () { return window.S1 && S1.mode() === 'full'; };
 
   // ---------- the week bar ----------
+  // a phone's list names the dates alone, so the year still fits
+  function weeks() {
+    var keep = $('wk').value, o = '', w = '2026-07-13', short = function (x) { var d = S7.day(x).split(' '); return d[1] + ' ' + d[2]; };
+    for (; w <= '2026-12-21'; w = S7.add(w, 7)) o += '<option value="' + w + '">' + (window.innerWidth < 640 ? short(w) + ' – ' + S7.date(S7.add(w, 6)) : S7.weekLabel(w)) + '</option>';
+    $('wk').innerHTML = o; if (keep) $('wk').value = keep;
+  }
   (function () {
-    var o = '', w = '2026-07-13'; for (; w <= '2026-12-21'; w = S7.add(w, 7)) o += '<option value="' + w + '">' + S7.weekLabel(w) + '</option>';
-    $('wk').innerHTML = o;
+    weeks();
     $('f-st').innerHTML = '<option value="">All week statuses</option>' + S7.STATUSES.map(function (s) { return '<option>' + s + '</option>'; }).join('');
     $('wk').onchange = function () { ws = this.value; page = 1; draw(); };
     $('wk-prev').onclick = function () { step(-7); }; $('wk-next').onclick = function () { step(7); };
@@ -448,41 +454,42 @@
   // ---------- the legend ----------
   function chip(inner) { return '<span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700">' + inner + '</span>'; }
   function sw(cls, icon, word) { return chip('<span class="inline-flex w-5 h-5 items-center justify-center rounded border ' + cls + '"><i class="fa-solid ' + icon + ' text-[10px]" aria-hidden="true"></i></span>' + word); }
-  $('ts-legend').innerHTML = '<div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Legend</span>' +
+  $('ts-legend').innerHTML = '<div class="flex flex-wrap items-center gap-x-4 gap-y-2"><span class="hidden md:inline text-xs font-semibold text-slate-500 uppercase tracking-wider">Legend</span>' +
     sw('bg-emerald-50 text-emerald-700 border-emerald-200', 'fa-check', 'Worked') + sw(ABS['Sick Leave'], ABSI['Sick Leave'], 'Sick Leave') + sw(ABS.Holiday, ABSI.Holiday, 'Holiday') + sw(ABS['No-show'], ABSI['No-show'], 'No-show') +
     sw('a7-morning border-sky-300 text-sky-900', 'fa-sun', 'Morning or Days') + sw('a7-afternoon border-amber-300 text-amber-900', 'fa-cloud-sun', 'Afternoon or Lates') + sw('a7-night border-slate-700 text-white', 'fa-moon', 'Night') +
     chip('<span class="w-4 h-4 rounded bg-white ring-2 ring-[#5B2E91]"></span>Covered a different role') + '</div>' +
     '<div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-2.5"><span class="text-xs font-semibold text-slate-500">Booking</span>' + ['Booked', 'Not Booked', 'Pending client approval', 'To be discussed', 'Correction requested'].map(function (s) { return A7.badge(s, true); }).join('') + '</div>';
 
   // ---------- one day ----------
-  function act(kind, r, y, label) { return '<button type="button" data-act="' + kind + '" data-b="' + r.booking.id + '" data-d="' + y.date + '" aria-label="' + esc(label + ', ' + r.booking.candidateName + ', ' + S7.day(y.date)) + '" class="w-full inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-700 text-[11px] font-semibold leading-tight px-1 py-1.5 min-h-[30px] mt-1 hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">' + label + '</button>'; }
+  function act(kind, r, y, label) { return '<button type="button" data-act="' + kind + '" data-b="' + r.booking.id + '" data-d="' + y.date + '" aria-label="' + esc(label + ', ' + r.booking.candidateName + ', ' + S7.day(y.date)) + '" class="w-full inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-700 text-[11px] font-semibold leading-tight px-1 py-1 a7-act hover:border-blue-300 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">' + label + '</button>'; }
   function entryBox(r, y) {
     var b = r.booking, e = y.entry, k = S7.shiftKey(b.shiftName);
     if (!e) return '<div class="w-full h-14 rounded-lg border border-dashed border-slate-300 flex items-center justify-center text-sm text-slate-500"><span aria-hidden="true">—</span><span class="sr-only">Nothing recorded yet</span></div>';
     if (e.st === 'Worked') {
       var cov = e.role && e.role !== b.jobRoleTitle;
-      return '<div class="relative"><div class="a7-' + k + ' w-full min-h-[56px] rounded-lg border ' + EDGE[k] + (cov ? ' ring-2 ring-[#5B2E91] ring-offset-1' : '') + ' flex flex-col items-center justify-center px-1 py-1" title="Worked, ' + esc(b.shiftName) + ' ' + S7.shiftTimes[b.shiftName] + '"><span class="sr-only">Worked </span><span class="text-sm font-bold tnum ' + (k === 'night' ? 'text-white' : 'text-slate-900') + '">' + e.h + '</span><span class="text-[10px] font-semibold ' + SUB[k] + '"><i class="fa-solid ' + ICON[k] + ' text-[9px] mr-0.5" aria-hidden="true"></i>' + esc(b.shiftName) + '</span>' +
-        (cov ? '<span class="text-[10px] font-semibold leading-tight text-center ' + SUB[k] + '"><span class="sr-only">Covered as </span>' + esc(e.role) + '</span>' : '') + '</div>' + (cov ? '<span class="absolute -top-1.5 -right-1 w-5 h-5 rounded-full bg-[#5B2E91] text-white flex items-center justify-center text-[9px] ring-2 ring-white" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>' : '') + '</div>';
+      return '<div class="relative"><div class="a7-' + k + ' w-full min-h-[56px] rounded-lg border ' + EDGE[k] + (cov ? ' ring-2 ring-[#5B2E91] ring-offset-1' : '') + ' flex flex-col items-center justify-center px-1 py-1" title="Worked, ' + esc(b.shiftName) + ' ' + S7.shiftTimes[b.shiftName] + '"><span class="sr-only">Worked </span><span class="text-sm font-bold tnum ' + (k === 'night' ? 'text-white' : 'text-slate-900') + '">' + e.h + '</span><span class="text-[11px] font-semibold ' + SUB[k] + '"><i class="fa-solid ' + ICON[k] + ' text-[9px] mr-0.5" aria-hidden="true"></i>' + esc(b.shiftName) + '</span>' +
+        (cov ? '<span class="text-[11px] font-semibold leading-tight text-center ' + SUB[k] + '"><span class="sr-only">Covered as </span>' + esc(e.role) + '</span>' : '') + '</div>' + (cov ? '<span class="absolute -top-1.5 -right-1 w-5 h-5 rounded-full bg-[#5B2E91] text-white flex items-center justify-center text-[9px] ring-2 ring-white" aria-hidden="true"><i class="fa-solid fa-right-left"></i></span>' : '') + '</div>';
     }
     if (e.st === 'Not Booked') return '<div class="a7-hatch w-full h-14 rounded-lg border border-slate-200 bg-slate-50 flex flex-col items-center justify-center text-[11px] font-semibold text-slate-600"><i class="fa-solid fa-minus text-[10px]" aria-hidden="true"></i>Not Booked</div>';
-    return '<div class="w-full min-h-[56px] rounded-lg border ' + ABS[e.st] + ' flex flex-col items-center justify-center text-center px-1 py-1"><span class="text-[11px] font-semibold leading-tight"><i class="fa-solid ' + ABSI[e.st] + ' text-[10px] mr-0.5" aria-hidden="true"></i>' + e.st + '</span>' + (e.pay ? '<span class="text-[10px] font-medium">' + e.pay + '</span>' : '') + '</div>';
+    return '<div class="w-full min-h-[56px] rounded-lg border ' + ABS[e.st] + ' flex flex-col items-center justify-center text-center px-1 py-1"><span class="text-[11px] font-semibold leading-tight"><i class="fa-solid ' + ABSI[e.st] + ' text-[10px] mr-0.5" aria-hidden="true"></i>' + e.st + '</span>' + (e.pay ? '<span class="text-[11px] font-medium">' + e.pay + '</span>' : '') + '</div>';
   }
   function cell(r, y) {
-    if (!y.inRange) return '<div class="a7-hatch w-full h-14 rounded-lg border border-slate-200 bg-slate-100 flex flex-col items-center justify-center text-center text-[10px] font-medium leading-tight text-slate-600"><i class="fa-solid fa-lock text-[10px] mb-0.5" aria-hidden="true"></i>Outside booking</div>';
+    if (!y.inRange) return '<div class="a7-hatch w-full h-14 rounded-lg border border-slate-200 bg-slate-100 flex flex-col items-center justify-center text-center text-[11px] font-medium leading-tight text-slate-600"><i class="fa-solid fa-lock text-[10px] mb-0.5" aria-hidden="true"></i>Outside booking</div>';
     var o = S7.offers(r, y), e = y.entry, h = r.timesheet ? entryBox(r, y) : '';
     if (e && e.conf) h += '<div class="mt-1">' + A7.cellBadge(e.conf === 'Justified' ? 'Justified' : 'Awaiting agency') + '</div>';
     if (e && e.overridden) h += '<div class="mt-1">' + A7.cellBadge('Overridden by Abstract') + '</div>';
-    if (e && e.conf === 'Requested (awaiting agency)') h += full() ? '<button type="button" data-justify data-b="' + r.booking.id + '" data-d="' + y.date + '" class="text-[11px] mt-1 ' + C.link + '">Justify</button>' : '<a href="agency.bookings.booking-detail.html?id=' + r.booking.id + '&amp;week=' + r.weekStart + '" class="inline-block text-[11px] mt-1 ' + C.link + '">Open booking</a>';
-    h += '<p class="text-[10px] font-medium text-slate-600 mt-1.5 mb-0.5">Booking:</p>' + A7.cellBadge(y.booked.state);
+    if (e && e.conf === 'Requested (awaiting agency)') h += full() ? '<button type="button" data-justify data-b="' + r.booking.id + '" data-d="' + y.date + '" class="text-[11px] mt-1 ' + C.link + '">Justify</button>' : '<a href="agency.bookings.booking-detail.html?id=' + r.booking.id + '&amp;week=' + r.weekStart + '" class="inline-flex items-center min-h-[36px] text-[11px] ' + C.link + '">Open booking</a>';
+    h += '<div class="a7-bk"><p class="text-[11px] font-medium text-slate-600">Booking:</p>' + A7.cellBadge(y.booked.state) + '</div>';
     if (y.request) h += '<div class="mt-1">' + A7.cellBadge(y.request.status) + '</div>' + (y.request.passed ? '<div class="mt-1">' + A7.cellBadge('Day has passed') + '</div>' : '');
     if (y.correction) h += '<div class="mt-1">' + A7.cellBadge('Correction requested', 'Correction requested: ' + y.correction.to) + '</div>';
     if (r.synthetic) return h;
-    if (can.schedule && o.unbook) h += act('unbook', r, y, 'Un-book');
-    if (can.schedule && o.book) h += act('book', r, y, 'Book');
-    if (can.schedule && o.withdrawRequest) h += act('withdrawRequest', r, y, 'Withdraw request');
-    if (can.correct && o.correct) h += act('correct', r, y, 'Request role correction');
-    if (can.correct && o.withdrawCorrection) h += act('withdrawCorrection', r, y, 'Withdraw correction');
-    return h;
+    var a = '';
+    if (can.schedule && o.unbook) a += act('unbook', r, y, 'Un-book');
+    if (can.schedule && o.book) a += act('book', r, y, 'Book');
+    if (can.schedule && o.withdrawRequest) a += act('withdrawRequest', r, y, 'Withdraw request');
+    if (can.correct && o.correct) a += act('correct', r, y, 'Request role correction');
+    if (can.correct && o.withdrawCorrection) a += act('withdrawCorrection', r, y, 'Withdraw correction');
+    return h + (a ? '<div class="a7-acts">' + a + '</div>' : '');
   }
 
   // ---------- one booking ----------
@@ -496,25 +503,27 @@
   }
   function row(r) {
     var b = r.booking, ini = b.candidateName.split(' ').map(function (p) { return p[0]; }).join(''), closed = ['Completed', 'Cancelled'].indexOf(b.status) >= 0;
-    var ref = r.synthetic ? '<span class="font-semibold text-slate-700">' + b.reference + '</span>' : '<a class="' + C.link + '" href="agency.bookings.booking-detail.html?id=' + b.id + '&amp;week=' + r.weekStart + '">' + b.reference + '</a>';
-    return '<tr class="align-top"><th scope="row" class="sticky left-0 z-10 bg-white text-left font-normal px-2 sm:px-4 py-3 border-b border-r border-slate-200"><div class="flex items-start gap-3"><span class="hidden sm:flex w-8 h-8 rounded-full bg-blue-50 text-blue-700 items-center justify-center text-xs font-bold flex-shrink-0" aria-hidden="true">' + esc(ini) + '</span><div class="min-w-0 text-xs text-slate-600 break-words"><p class="text-sm font-semibold text-slate-900">' + esc(b.candidateName) + '</p><p>' + ref + '</p><p>' + esc(b.jobRoleTitle) + '</p><p>' + esc(b.clientName) + '</p><p>' + esc(b.orgNodeName) + '</p><div class="mt-1.5">' + (r.timesheet ? A7.badge(r.timesheet.status, true) : '<span class="text-[11px] text-slate-500">No timesheet yet</span>') + '</div>' + (closed ? '<p class="mt-1.5 text-[11px] font-medium text-slate-700">This booking is ' + b.status + ': its days can no longer be changed</p>' : '') + '</div></div></th>' +
-      r.days.map(function (y, i) { return '<td data-cell="' + b.id + '|' + y.date + '" class="p-1.5 border-b border-slate-200' + (i > 4 ? ' bg-slate-50' : '') + '">' + cell(r, y) + '</td>'; }).join('') +
+    var ref = r.synthetic ? '<span class="font-semibold text-slate-700">' + b.reference + '</span>' : '<a class="inline-flex items-center min-h-[36px] -my-2 ' + C.link + '" href="agency.bookings.booking-detail.html?id=' + b.id + '&amp;week=' + r.weekStart + '">' + b.reference + '</a>';
+    return '<tr class="align-top"><th scope="row" class="sticky left-0 z-10 bg-white text-left font-normal px-2 sm:px-4 py-3 border-b border-r border-slate-200"><div class="flex items-start gap-3"><span class="hidden 2xl:flex w-8 h-8 rounded-full bg-blue-50 text-blue-700 items-center justify-center text-xs font-bold flex-shrink-0" aria-hidden="true">' + esc(ini) + '</span><div class="min-w-0 text-xs text-slate-600 break-words"><p class="text-sm font-semibold text-slate-900">' + esc(b.candidateName) + '</p><p>' + ref + '</p><p>' + esc(b.jobRoleTitle) + '</p><p>' + esc(b.clientName) + '</p><p>' + esc(b.orgNodeName) + '</p><div class="mt-1.5">' + (r.timesheet ? A7.badge(r.timesheet.status, true) : '<span class="text-[11px] text-slate-500">No timesheet yet</span>') + '</div>' + (closed ? '<p class="mt-1.5 text-[11px] font-medium text-slate-700">This booking is ' + b.status + ': its days can no longer be changed</p>' : '') + '</div></div></th>' +
+      r.days.map(function (y, i) { return '<td data-cell="' + b.id + '|' + y.date + '" class="p-1.5 border-b border-slate-200' + (i > 4 ? ' bg-slate-50' : '') + '"><div class="a7-cell"><p class="md:hidden text-[11px] font-semibold text-slate-600 mb-1" aria-hidden="true">' + S7.day(y.date) + '</p>' + cell(r, y) + '</div></td>'; }).join('') +
       '<td class="px-2 py-3 border-b border-slate-200 text-center text-base font-bold text-slate-900 tnum">' + (r.timesheet ? r.workedHours.toFixed(2) : '—') + '</td><td class="px-3 py-3 border-b border-slate-200 text-right">' + pay(r) + '</td></tr>';
   }
   function head() {
     var th = 'px-2 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200 bg-slate-50';
-    return '<thead><tr><th scope="col" class="sticky left-0 z-20 text-left sm:px-4 border-r ' + th + '">Candidate</th>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { var x = S7.day(S7.add(ws, i)).split(' '), t = S7.add(ws, i) === S7.TODAY; return '<th scope="col" class="text-center ' + th + (t ? ' !text-blue-700' : '') + '">' + x[0] + '<span class="block text-[11px] font-normal normal-case">' + x[1] + ' ' + x[2] + (t ? ' · Today' : '') + '</span></th>'; }).join('') + '<th scope="col" class="text-center ' + th + '">Week total</th><th scope="col" class="text-right ' + th + '">Pay (self-bill)</th></tr></thead>';
+    return '<thead><tr><th scope="col" class="sticky left-0 z-20 text-left sm:px-4 border-r ' + th + '">Candidate</th>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { var x = S7.day(S7.add(ws, i)).split(' '), t = S7.add(ws, i) === S7.TODAY; return '<th scope="col" class="text-center ' + th + (t ? ' !text-blue-700' : '') + '">' + x[0] + '<span class="block text-[11px] font-normal normal-case">' + x[1] + ' ' + x[2] + (t ? ' · Today' : '') + '</span></th>'; }).join('') + '<th scope="col" class="text-center ' + th + '">Week total</th><th scope="col" class="text-right ' + th + '">Pay<span class="block whitespace-nowrap">(self-bill)</span></th></tr></thead>';
   }
-  function table(body) { return '<table class="w-full border-separate border-spacing-0 table-fixed" style="min-width:' + (window.innerWidth < 640 ? 1000 : 1130) + 'px"><caption class="sr-only">' + S7.weekLabel(ws) + '</caption><colgroup><col style="width:' + (window.innerWidth < 640 ? 124 : 240) + 'px">' + '<col style="width:96px">'.repeat(7) + '<col style="width:80px"><col></colgroup>' + head() + '<tbody>' + body + '</tbody></table>'; }
+  function table(body) { return '<table class="a7-grid border-separate border-spacing-0"><caption class="sr-only">' + S7.weekLabel(ws) + '</caption><colgroup><col class="c-who">' + '<col>'.repeat(7) + '<col class="c-tot"><col class="c-pay"></colgroup>' + head() + '<tbody>' + body + '</tbody></table>'; }
 
   // ---------- the page ----------
   function tiles(s) { [['stat-cands', s.candidates], ['stat-hours', s.hours.toFixed(2)], ['stat-justify', s.absences], ['stat-pending', s.requests]].forEach(function (x) { $(x[0]).textContent = x[1]; }); }
   function banner(tone, text) { $('ts-banner').hidden = !text; $('ts-banner').innerHTML = text ? A7.banner(tone, esc(text)) : ''; }
+  // the current week opens with today in view, when the frame is too narrow for all seven days
+  function today() { var fr = $('ts-frame'), h = fr.querySelector('th.\\!text-blue-700'); if (!h) return; var w = h.offsetWidth, x = h.offsetLeft + w - fr.clientWidth; fr.scrollLeft = x > 0 ? Math.ceil(x / w) * w : 0; }
   function draw() {
     $('wk').value = ws; $('f-q').value = q; $('f-st').value = stf;
     $('ts-card').hidden = false; $('ts-none').innerHTML = ''; $('ts-foot').innerHTML = '';
     if (mode === 'loading') {
-      ['stat-cands', 'stat-hours', 'stat-justify', 'stat-pending'].forEach(function (i) { $(i).innerHTML = A7.skel('56px', 28); });
+      ['stat-cands', 'stat-hours', 'stat-justify', 'stat-pending'].forEach(function (i) { $(i).innerHTML = A7.skel('40px', 28); });
       $('ts-frame').setAttribute('aria-busy', 'true');
       $('ts-frame').innerHTML = table([1, 2, 3, 4].map(function () { return '<tr class="align-top"><td class="sticky left-0 z-10 bg-white px-2 sm:px-4 py-3 border-b border-slate-200"><div class="flex flex-col gap-2">' + A7.skel('80%', 14) + A7.skel('55%') + A7.skel('70%') + '</div></td>' + ('<td class="p-1.5 border-b border-slate-200">' + A7.skel('100%', 56) + '<div class="mt-2">' + A7.skel('70%', 18) + '</div></td>').repeat(7) + '<td class="px-2 py-3 border-b border-slate-200">' + A7.skel('100%', 16) + '</td><td class="px-3 py-3 border-b border-slate-200">' + A7.skel('100%', 16) + '</td></tr>'; }).join(''));
       return;
@@ -530,8 +539,11 @@
       return;
     }
     var sheets = rows.filter(function (r) { return r.timesheet; }), none = rows.filter(function (r) { return !r.timesheet; }), pages = Math.max(1, Math.ceil(sheets.length / PER)); page = Math.min(page, pages);
-    $('ts-frame').innerHTML = table(sheets.slice((page - 1) * PER, page * PER).concat(none).map(row).join(''));
-    if (pages > 1) A7.pager($('ts-foot'), sheets.length, page, PER, function (p) { page = p; draw(); $('ts-card').scrollIntoView(); });
+    var fr = $('ts-frame'), sl = fr.scrollLeft, st = fr.scrollTop;
+    fr.innerHTML = table(sheets.slice((page - 1) * PER, page * PER).concat(none).map(row).join('')); 
+    if (at !== ws + '|' + page) { at = ws + '|' + page; fr.scrollTop = 0; fr.scrollLeft = 0; today(); } else { fr.scrollLeft = sl; fr.scrollTop = st; }
+    A7.more(fr); $('live').textContent = rows.length + (rows.length === 1 ? ' booking' : ' bookings');
+    if (pages > 1) A7.pager($('ts-foot'), sheets.length, page, PER, function (p) { page = p; draw(); A7.paged($('ts-card')); });
   }
 
   // ---------- the actions ----------
@@ -564,11 +576,21 @@
     if (!roles.length) return A7.dialog({ title: title, body: now + A7.banner('info', 'No other role has a rate for this Shift on this date'), foot: close });
     var many = roles.length > 10, chosen = '';
     var pick = many
-      ? '<div data-field="cr-role"><label for="cr-role" class="' + C.label + '">Role worked</label><input id="cr-role" type="text" role="combobox" autocomplete="off" aria-expanded="true" aria-controls="cr-list" placeholder="Search job roles" class="' + C.input + '"><ul id="cr-list" role="listbox" aria-label="Role worked" class="mt-1 border border-slate-200 rounded-lg max-h-44 overflow-y-auto divide-y divide-slate-100"></ul><p data-err role="alert" class="text-xs font-medium text-red-700 mt-1" style="display:none"></p></div>'
-      : '<div data-field="cr-role"><label for="cr-role" class="' + C.label + '">Role worked</label><select id="cr-role" class="' + C.input + '"><option value="">Choose a job role</option>' + roles.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select><p data-err role="alert" class="text-xs font-medium text-red-700 mt-1" style="display:none"></p></div>';
+      ? '<div data-field="cr-role"><label for="cr-role" class="' + C.label + '">Role worked</label><input id="cr-role" type="text" role="combobox" autocomplete="off" aria-autocomplete="list" aria-required="true" aria-expanded="true" aria-controls="cr-list" placeholder="Search job roles" class="' + C.input + '"><ul id="cr-list" role="listbox" aria-label="Role worked" class="a7-opts mt-1 border border-slate-200 rounded-lg max-h-44 overflow-y-auto divide-y divide-slate-100"></ul><p data-err role="alert" class="text-xs font-medium text-red-700 mt-1" style="display:none"></p></div>'
+      : '<div data-field="cr-role"><label for="cr-role" class="' + C.label + '">Role worked</label><select id="cr-role" aria-required="true" class="' + C.input + '"><option value="">Choose a job role</option>' + roles.map(function (r) { return '<option>' + esc(r) + '</option>'; }).join('') + '</select><p data-err role="alert" class="text-xs font-medium text-red-700 mt-1" style="display:none"></p></div>';
     dl = A7.dialog({ title: title, body: now + pick + A7.textarea('cr-r', 'Reason', 'Shown to ' + b.clientName + ' and Abstract.'), foot: A7.btn('Cancel', '', 'data-x') + A7.btn('Send request', 'pri', 'data-ok') });
-    var rb = dl.q('[data-field=cr-role]'), tb = dl.q('[data-field=cr-r]'), role = dl.q('#cr-role'), t = dl.q('#cr-r');
-    function list() { var f = role.value.toLowerCase(), l = roles.filter(function (r) { return !f || r === chosen || r.toLowerCase().indexOf(f) >= 0; }); dl.q('#cr-list').innerHTML = l.map(function (r) { return '<li role="option" aria-selected="' + (r === chosen) + '"><button type="button" class="w-full text-left px-3 py-2 text-sm text-slate-800 hover:bg-blue-50 focus:bg-blue-50 outline-none' + (r === chosen ? ' font-semibold bg-blue-50' : '') + '">' + esc(r) + '</button></li>'; }).join('') || '<li class="px-3 py-2 text-sm text-slate-500">No roles match</li>'; dl.el.querySelectorAll('#cr-list button').forEach(function (x) { x.onclick = function () { chosen = role.value = x.textContent; A7.setErr(rb, ''); list(); t.focus(); }; }); }
+    var rb = dl.q('[data-field=cr-role]'), tb = dl.q('[data-field=cr-r]'), role = dl.q('#cr-role'), t = dl.q('#cr-r'), cur = -1, l = []; t.setAttribute('aria-required', 'true');
+    function mark() { l.forEach(function (r, i) { var x = dl.q('#cr-o' + i); x.classList.toggle('on', i === cur); if (i === cur) x.scrollIntoView({ block: 'nearest' }); }); if (cur >= 0) role.setAttribute('aria-activedescendant', 'cr-o' + cur); else role.removeAttribute('aria-activedescendant'); }
+    function list() {
+      var f = chosen ? '' : role.value.trim().toLowerCase(); l = roles.filter(function (r) { return !f || r.toLowerCase().indexOf(f) >= 0; }); cur = -1;
+      dl.q('#cr-list').innerHTML = l.map(function (r, i) { return '<li role="option" id="cr-o' + i + '" aria-selected="' + (r === chosen) + '" class="a7-opt px-3 py-2 min-h-[36px] text-sm text-slate-800 cursor-pointer hover:bg-blue-50">' + esc(r) + '</li>'; }).join('') || '<li class="px-3 py-2 text-sm text-slate-500" role="option" aria-disabled="true" aria-selected="false">No roles match</li>';
+      l.forEach(function (r, i) { dl.q('#cr-o' + i).onclick = function () { take(i); }; }); mark();
+    }
+    function take(i) { chosen = role.value = l[i]; A7.setErr(rb, ''); list(); cur = l.indexOf(chosen); mark(); role.focus(); }
+    if (many) role.onkeydown = function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (l.length) { cur = e.key === 'ArrowDown' ? (cur + 1) % l.length : (cur <= 0 ? l.length : cur) - 1; mark(); } }
+      else if (e.key === 'Enter' && cur >= 0) { e.preventDefault(); take(cur); }
+    };
     if (many) { list(); role.oninput = function () { chosen = ''; A7.setErr(rb, ''); list(); }; } else role.onchange = function () { chosen = role.value; A7.setErr(rb, ''); };
     t.oninput = function () { A7.setErr(tb, ''); };
     dl.fill = function (r, x) { chosen = role.value = r; t.value = x; if (many) list(); };
@@ -627,7 +649,7 @@
     withdrawcorrection: function () { return function () { A7.withdrawCorrection(find('b2210', '2026-10-06').y.correction || S7.corrections()[0], function () { done('b2210', '2026-10-06', 'Request CR-1048 withdrawn.'); }); }; }
   };
   A7.ready(function (s) {
-    A7.closeAll(); mode = s; q = s === 'default' && A7.q('q') || ''; stf = ''; page = 1; can = { schedule: true, correct: true };
+    A7.closeAll(); at = ''; mode = s; q = s === 'default' && A7.q('q') || ''; stf = ''; page = 1; can = { schedule: true, correct: true };
     var w = A7.q('week'); ws = s === 'default' && w && $('wk').querySelector('option[value="' + S7.monday(w) + '"]') ? S7.monday(w) : S7.CURRENT;
     $('ts-error').innerHTML = s === 'error' ? A7.error('the timesheets') : '';
     if (s === 'denied' || s === 'error') return;
@@ -635,7 +657,8 @@
     draw(); if (typeof then === 'function') then();
   });
   document.addEventListener('s1:mode', function () { if (ws && mode !== 'error' && mode !== 'denied') draw(); });
-  var wide = window.innerWidth < 640; window.addEventListener('resize', function () { var n = window.innerWidth < 640; if (n !== wide) { wide = n; if (ws) draw(); } });
+  var md = window.matchMedia('(min-width:768px)'), key = function () { $('ts-key').open = md.matches; }; key(); md.addEventListener('change', key);
+  var wide = window.innerWidth < 640; window.addEventListener('resize', function () { var n = window.innerWidth < 640; if (n !== wide) { wide = n; weeks(); if (ws) draw(); } });
 })();
 </script>
 <script src="slice1-kit.js"></script>

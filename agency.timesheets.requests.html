@@ -68,14 +68,14 @@
                 <a href="agency.identity-access.profile.html" aria-label="My account (Daniel Wright)" class="flex items-center gap-2 pl-3 border-l border-slate-200 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><span class="w-8 h-8 rounded-full text-white text-xs font-bold flex items-center justify-center" style="background: linear-gradient(135deg, #1D4ED8, #5B2E91);" aria-hidden="true">DW</span><span class="hidden xl:block"><span class="block text-xs font-semibold text-slate-700">Daniel Wright</span><span class="block text-xs text-slate-400">TechForce Recruitment</span></span></a>
             </div>
         </header>
-        <main id="main" class="flex-1 overflow-y-auto px-4 sm:px-6 xl:px-8 py-6 bg-slate-100">
+        <main id="main" class="relative flex-1 overflow-y-auto px-4 sm:px-6 xl:px-8 py-6 bg-slate-100">
             <div data-s1-show="denied" class="bg-white rounded-2xl border border-slate-200 shadow-sm px-6 py-14 text-center">
                 <div class="w-14 h-14 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-lock text-xl" aria-hidden="true"></i></div>
                 <h2 class="text-base font-bold text-slate-900">You don't have access to this page</h2>
                 <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">You don't have access to this page. Ask your administrator if you need it.</p>
             </div>
             <div data-s1-hide="denied" class="flex flex-col gap-5">
-            <nav aria-label="Timesheets" class="flex items-center gap-6 border-b border-slate-200 overflow-x-auto whitespace-nowrap"><a href="agency.timesheets.timesheets.html" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-transparent font-medium text-slate-500 hover:text-slate-800 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-table-cells text-xs" aria-hidden="true"></i>Week grid</a><a href="agency.timesheets.requests.html" aria-current="page" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-blue-700 font-semibold text-blue-700 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-right-left text-xs" aria-hidden="true"></i>Requests</a></nav>
+            <nav aria-label="Timesheets" class="flex items-center gap-6 border-b border-slate-200 overflow-x-auto whitespace-nowrap"><a href="agency.timesheets.timesheets.html" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-transparent font-medium text-slate-600 hover:text-slate-900 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-table-cells text-xs" aria-hidden="true"></i>Week grid</a><a href="agency.timesheets.requests.html" aria-current="page" class="inline-flex items-center gap-2 px-1 pb-3 border-b-2 border-blue-700 font-semibold text-blue-700 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1"><i class="fa-solid fa-right-left text-xs" aria-hidden="true"></i>Requests</a></nav>
 
             <div role="tablist" aria-label="Requests" class="flex gap-1 bg-white border border-slate-200 rounded-xl p-1 w-full sm:w-fit" id="kinds">
                 <button type="button" role="tab" id="k-changes" data-kind="booking-changes" aria-controls="rq-panel" class="px-4 py-2 rounded-lg text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 flex-1 sm:flex-none">Booking changes</button>
@@ -83,13 +83,14 @@
             </div>
             <div id="rq-panel" role="tabpanel" class="flex flex-col gap-4">
                 <div data-s1-hide="error" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 sm:p-4 flex flex-wrap items-center gap-3">
-                    <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-[200px]"><i class="fa-solid fa-magnifying-glass text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Search</span><input id="f-q" type="search" placeholder="Search candidate, booking or client" class="bg-transparent text-sm text-slate-800 placeholder-slate-500 outline-none w-full min-w-0"/></label>
+                    <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 flex-1 min-w-full sm:min-w-[310px] 2xl:max-w-xl"><i class="fa-solid fa-magnifying-glass text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Search</span><input id="f-q" type="search" placeholder="Search candidate, booking or client" class="bg-transparent text-xs sm:text-sm text-slate-800 placeholder-slate-500 outline-none w-full min-w-0"/></label>
                     <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 min-h-[38px] focus-within:border-blue-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-600/20 w-full sm:w-auto"><i class="fa-solid fa-filter text-slate-400 text-xs" aria-hidden="true"></i><span class="sr-only">Status</span><select id="f-st" class="bg-transparent text-xs font-medium text-slate-700 outline-none w-full"></select></label>
-                    <div class="flex items-center gap-2 text-xs font-medium text-slate-600 w-full sm:w-auto" role="group" aria-label="Date range"><label class="flex items-center gap-2 flex-1 min-w-0"><span>From</span><input id="f-from" type="date" class="bg-slate-50 border border-slate-200 rounded-lg px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs text-slate-700 min-h-[38px] w-full min-w-0"/></label><label class="flex items-center gap-2 flex-1 min-w-0"><span>to</span><input id="f-to" type="date" class="bg-slate-50 border border-slate-200 rounded-lg px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs text-slate-700 min-h-[38px] w-full min-w-0"/></label></div>
+                    <div class="grid grid-cols-1 min-[360px]:flex items-center gap-2 text-xs font-medium text-slate-600 w-full sm:w-auto" role="group" aria-label="Date range"><label class="flex items-center gap-2 flex-1 min-w-0"><span>From</span><input id="f-from" type="date" class="bg-slate-50 border border-slate-200 rounded-lg px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs text-slate-700 min-h-[38px] w-full min-w-0"/></label><label class="flex items-center gap-2 flex-1 min-w-0"><span>to</span><input id="f-to" type="date" class="bg-slate-50 border border-slate-200 rounded-lg px-1.5 sm:px-2 py-2 text-[11px] sm:text-xs text-slate-700 min-h-[38px] w-full min-w-0"/></label></div>
                     <p id="f-err" role="alert" class="w-full text-xs font-medium text-red-700" hidden></p>
                 </div>
                 <div id="rq-banner" hidden></div>
                 <div id="rq-list"></div>
+                <p id="live" role="status" class="sr-only"></p>
             </div>
             </div>
         </main>
@@ -379,7 +380,7 @@
   var isC = function () { return kind === 'role-corrections'; };
 
   function status(c) { return '<div class="flex flex-wrap items-center gap-1.5">' + A7.badge(c.status, true) + (!isC() && S7.isOpen(c) && c.passed ? A7.badge('Day has passed', true) : '') + '</div>' + (CAUSE[c.withdrawnCause] ? '<p class="text-xs text-slate-600 mt-1">' + CAUSE[c.withdrawnCause] + '</p>' : ''); }
-  function open(c) { return '<button type="button" data-open="' + c.id + '" aria-label="' + esc('Open request: ' + c.candidateName + ', ' + S7.day(c.date)) + '" class="' + C.link + ' text-left whitespace-nowrap">' + S7.date(c.date) + '</button>'; }
+  function open(c) { return '<button type="button" data-open="' + c.id + '" aria-label="' + esc('Open request: ' + c.candidateName + ', ' + S7.day(c.date)) + '" class="' + C.link + ' inline-flex items-center min-h-[36px] -my-2 text-left whitespace-nowrap">' + S7.date(c.date) + '</button>'; }
   function roles(c) { return '<span class="text-slate-600">' + esc(c.from) + '</span><span class="block font-medium text-slate-900"><i class="fa-solid fa-arrow-right text-[10px] text-slate-400 mr-1" aria-hidden="true"></i><span class="sr-only">to </span>' + esc(c.to) + '</span>'; }
   function cols() {
     return isC() ? [['Worked date', open], ['Candidate', function (c) { return esc(c.candidateName); }], ['Booking', function (c) { return c.bookingReference; }], ['Role from and to', roles], ['Status', status], ['Raised on', function (c) { return S7.date(c.raisedAt); }]]
@@ -390,7 +391,7 @@
     $('f-q').value = q; $('f-st').innerHTML = '<option value="">All statuses</option>' + STS[kind].map(function (s) { return '<option>' + s + '</option>'; }).join(''); $('f-st').value = stf; $('f-from').value = from; $('f-to').value = to;
     var L = $('rq-list'), hd = cols(), bad = from && to && to < from;
     $('f-err').hidden = !bad; $('f-err').textContent = bad ? 'The end date can’t be before the start date.' : ''; $('f-to').classList.toggle('border-red-400', !!bad); if (bad) $('f-to').setAttribute('aria-invalid', 'true'); else $('f-to').removeAttribute('aria-invalid');
-    if (mode === 'loading') { L.innerHTML = '<div aria-busy="true" class="' + C.card + ' overflow-hidden">' + [1, 2, 3, 4, 5, 6].map(function () { return '<div class="flex gap-4 px-4 py-4 border-b border-slate-100">' + A7.skel('22%', 14) + A7.skel('28%', 14) + A7.skel('18%', 14) + A7.skel('24%', 14) + '</div>'; }).join('') + '</div>'; return; }
+    if (mode === 'loading') { L.innerHTML = '<div aria-busy="true" class="' + C.card + ' overflow-hidden">' + [1, 2, 3, 4, 5, 6].map(function () { return '<div class="md:hidden flex flex-col gap-3 p-4 border-b border-slate-100"><div class="flex justify-between">' + A7.skel('45%', 14) + A7.skel('25%', 14) + '</div>' + A7.skel('50%', 20) + A7.skel('80%', 14) + '</div><div class="hidden md:flex gap-4 px-4 py-4 border-b border-slate-100">' + A7.skel('22%', 14) + A7.skel('28%', 14) + A7.skel('18%', 14) + A7.skel('24%', 14) + '</div>'; }).join('') + '</div>'; return; }
     if (bad) return;
     var src = mode === 'empty' || mode === 'emptycorrections' ? [] : mode === 'large' || mode === 'largecorrections' ? S7.large.list(kind, 64) : isC() ? S7.corrections() : S7.changes(), t = q.trim().toLowerCase();
     var list = shown = src.filter(function (c) { return (!t || [c.candidateName, c.bookingReference, c.reference || '', c.clientName].some(function (x) { return x.toLowerCase().indexOf(t) >= 0; })) && (!stf || c.status === stf) && (!from || c.date >= from) && (!to || c.date <= to); });
@@ -401,17 +402,18 @@
       return;
     }
     var pages = Math.ceil(list.length / PER); page = Math.min(page, pages); var part = list.slice((page - 1) * PER, page * PER);
-    L.innerHTML = '<div class="hidden md:block ' + C.card + ' overflow-hidden"><div class="overflow-x-auto"><table class="w-full"><thead class="bg-slate-50 border-b border-slate-200"><tr>' + hd.map(function (h) { return '<th scope="col" class="' + C.th + '">' + h[0] + '</th>'; }).join('') + '</tr></thead><tbody class="divide-y divide-slate-100">' + part.map(function (c) { return '<tr class="hover:bg-slate-50">' + hd.map(function (h) { return '<td class="' + C.td + '">' + h[1](c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><div data-pager></div></div>' +
-      '<div class="md:hidden flex flex-col gap-3">' + part.map(function (c) { return '<article class="' + C.card + ' p-4"><div class="flex items-start justify-between gap-3"><p class="text-sm font-semibold text-slate-900">' + esc(c.candidateName) + '</p><span class="text-sm">' + open(c) + '</span></div><div class="mt-2">' + status(c) + '</div><dl class="grid grid-cols-2 gap-x-3 gap-y-2 mt-3">' + hd.slice(2).filter(function (h) { return h[0] !== 'Status'; }).map(function (h) { return '<div class="' + (h[0] === 'Role from and to' ? 'col-span-2' : '') + '"><dt class="text-xs text-slate-500">' + h[0] + '</dt><dd class="text-sm text-slate-800">' + h[1](c) + '</dd></div>'; }).join('') + '</dl></article>'; }).join('') + '<div class="' + C.card + '" data-pager></div></div>';
-    L.querySelectorAll('[data-pager]').forEach(function (h) { A7.pager(h, list.length, page, PER, function (p) { page = p; draw(); $('rq-list').scrollIntoView(); }); });
+    L.innerHTML = '<div class="hidden md:block ' + C.card + ' overflow-hidden"><div class="overflow-x-auto"><table class="w-full"><caption class="sr-only">' + (isC() ? 'Role corrections' : 'Booking changes') + '</caption><thead class="bg-slate-50 border-b border-slate-200"><tr>' + hd.map(function (h) { return '<th scope="col" class="' + C.th + '">' + h[0] + '</th>'; }).join('') + '<td></td></tr></thead><tbody class="divide-y divide-slate-100">' + part.map(function (c) { return '<tr data-row="' + c.id + '" class="hover:bg-slate-50 cursor-pointer">' + hd.map(function (h) { var t = h[0] === 'Candidate' ? 'th scope="row"' : 'td'; return '<' + t + ' class="' + C.td + (t === 'td' ? '' : ' text-left font-normal') + '">' + h[1](c) + '</' + t.slice(0, 2) + '>'; }).join('') + '<td class="w-10 pr-4 py-3 align-top text-right text-slate-400" aria-hidden="true"><i class="fa-solid fa-chevron-right text-xs"></i></td></tr>'; }).join('') + '</tbody></table></div><div data-pager></div></div>' +
+      '<div class="md:hidden flex flex-col gap-3">' + part.map(function (c) { return '<article data-row="' + c.id + '" class="' + C.card + ' p-4 cursor-pointer"><div class="flex items-start justify-between gap-3"><p class="text-sm font-semibold text-slate-900">' + esc(c.candidateName) + '</p><span class="text-sm flex items-center gap-2">' + open(c) + '<i class="fa-solid fa-chevron-right text-xs text-slate-400" aria-hidden="true"></i></span></div><div class="mt-2">' + status(c) + '</div><dl class="grid grid-cols-2 gap-x-3 gap-y-2 mt-3">' + hd.slice(2).filter(function (h) { return h[0] !== 'Status'; }).map(function (h) { return '<div class="' + (h[0] === 'Role from and to' ? 'col-span-2' : '') + '"><dt class="text-xs text-slate-500">' + h[0] + '</dt><dd class="text-sm text-slate-800">' + h[1](c) + '</dd></div>'; }).join('') + '</dl></article>'; }).join('') + '<div class="' + C.card + '" data-pager></div></div>';
+    L.querySelectorAll('[data-pager]').forEach(function (h) { A7.pager(h, list.length, page, PER, function (p) { page = p; draw(); A7.paged($('rq-list')); }); });
+    $('live').textContent = list.length + (list.length === 1 ? ' request' : ' requests');
   }
   function clear() { q = stf = from = to = ''; page = 1; }
 
   // ---------- the drawers ----------
   function drawer(id, o) {
     var c = shown.concat(isC() ? S7.corrections() : S7.changes()).filter(function (x) { return x.id === id; })[0]; if (!c) return;
-    var L = [], body, foot = '', wk = '<a class="' + C.link + '" href="agency.timesheets.timesheets.html?week=' + S7.monday(c.date) + '">' + S7.date(c.date) + '</a>';
-    var bk = '<a class="' + C.link + '" href="agency.bookings.booking-detail.html?id=' + c.bookingId + '">' + c.bookingReference + '</a>';
+    var L = [], body, foot = '', wk = '<a class="inline-flex items-center min-h-[36px] -my-2 ' + C.link + '" href="agency.timesheets.timesheets.html?week=' + S7.monday(c.date) + '">' + S7.date(c.date) + '</a>';
+    var bk = '<a class="inline-flex items-center min-h-[36px] -my-2 ' + C.link + '" href="agency.bookings.booking-detail.html?id=' + c.bookingId + '">' + c.bookingReference + '</a>';
     var note = o && o.answered ? A7.banner('info', esc('This record has changed. The latest version is shown.')) : '';
     if (isC()) {
       L = [['Worked date', wk], ['Status', status(c)], ['Candidate', esc(c.candidateName)], ['Booking', bk], ['Role recorded', esc(c.from)], ['Role worked', esc(c.to)], ['Raised on', S7.dateTime(c.raisedAt)]];
@@ -438,7 +440,7 @@
     };
     return w;
   }
-  document.addEventListener('click', function (e) { var o = e.target.closest('[data-open]'); if (o) drawer(o.dataset.open); });
+  document.addEventListener('click', function (e) { var o = e.target.closest('[data-open]'), r = e.target.closest('[data-row]'); if (o) drawer(o.dataset.open); else if (r && !e.target.closest('a,button') && !String(getSelection())) drawer(r.dataset.row); });
 
   document.querySelectorAll('#kinds button').forEach(function (b, i, all) {
     b.onclick = function () { kind = b.dataset.kind; clear(); draw(); };

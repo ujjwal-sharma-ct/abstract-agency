@@ -418,3 +418,14 @@ From the slice 6 TSD review R5, the re-read of R4's fix pass (project-docs `revi
 7. **Large grid:** the week status filter leaves bookings with no timesheet in place, as the read does.
 8. **Marks the TSD is silent on** stay hidden as `data-s8-later`: the proposal form's toolbar, the client vacancy industry line, the
    export buttons and a self-bill's *Print*.
+
+## 2026-12-24 — Slice 7 pages: responsive review, choices for review
+
+1. **The week grid shares its width.** The seven days take the spare width (96 px at least); Candidate, Week total and Pay are bounded.
+   All ten columns fit from about 1390 px. Narrower, the grid scrolls, its edges shade where more days are hidden, and the
+   current week opens with today in view.
+2. **Headings stay.** From 768 px the grid scrolls inside its card under fixed day headings; below it, each cell names its day.
+3. **Phones:** the legend is behind a closed *Legend* line, and the week list names the dates without the week number.
+4. **A request opens from its whole row or card**, not only its date; a chevron says so.
+5. **Kept as drawn, for a ruling:** a worked day's height (its *Booking:* line and two buttons), and *Un-book* beside *Book* on a day the
+   client recorded Not Booked.
