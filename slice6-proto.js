@@ -40,8 +40,8 @@
 
   // ---------- the slice mode ----------
   function raw() { var m = null; try { m = window.localStorage.getItem('s1-mode'); } catch (e) { /* blocked */ } return m; }
-  S6.six = function () { return window.S1 && S1.isSlice6Mode ? S1.isSlice6Mode() : raw() === 's6'; };
-  S6.on = function () { var m = raw(); return m === 's6' || m === 'off' || m == null; };
+  S6.six = function () { return window.S1 && S1.isSlice6Mode ? S1.isSlice6Mode() : raw() === 's6' || raw() === 's7'; };
+  S6.on = function () { var m = raw(); return m === 's6' || m === 's7' || m === 'off' || m == null; };   // slice 7 mode carries slice 6's parts
 
   // ---------- store: events over the seed ----------
   function read() { try { return JSON.parse(window.localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
