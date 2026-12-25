@@ -449,4 +449,14 @@ redraw* for `agency.timesheets.timesheets.html` alone, and replaces points 1 to 
    it.*; *Worked days are Booked unless marked.*; *You asked to un-book this day on <day>.*; *From <role> to <role>.*; on phones *Worked, but Not Booked* and
    *Recorded Not Booked, still Booked*. Added while building, for review: *Nothing is waiting this week. Select a day to see its details
    and change it.*
-9. **For review:** *Requests* keeps its earlier look (underlined tabs, grey ground), so its tab row no longer matches this page's.
+9. *Requests* was restyled to match on the same day (next entry).
+
+## 2026-12-25 — Slice 7 Requests: restyled to match Timesheets, asked for by Ujjwal Sharma
+
+1. **The same switch, fields and white ground** as *Timesheets*. *Booking changes* and *Role corrections* are the page's two headings.
+2. **Open rows instead of cards:** a table where there is room (about 1250 px and up), one block per request below that.
+3. **A status is a word in its colour**, as on the week grid, without the pill and icon. *Day has passed* and why a request closed stand
+   beneath it.
+4. **The drawer** lists label and value on one line each, as a day's panel does, with its action under them; on a phone it is as tall as
+   what it holds.
+5. No word, column, filter, link or action changed.
