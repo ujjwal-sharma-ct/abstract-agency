@@ -460,3 +460,16 @@ redraw* for `agency.timesheets.timesheets.html` alone, and replaces points 1 to 
 4. **The drawer** lists label and value on one line each, as a day's panel does, with its action under them; on a phone it is as tall as
    what it holds.
 5. No word, column, filter, link or action changed.
+
+## 2026-12-26 — Slice 7: the kernel's visual refresh (K72), and pills, ruled by Ujjwal Sharma
+
+1. **K72's look on every page of the slices 1 to 7 view and the full product**, through `slice7-look.js`: Source Sans 3, the kernel's
+   sizes with no word under 13 px, solid blue and navy, darker greys, visible field borders. The slices 1 to 6 views are unchanged.
+   The app takes the same values through its theme (K72 §10); the script exists only because the prototype shows both looks.
+2. **Pills everywhere** (ruled from a side-by-side comparison). Replaces *a status is a word in its colour* in the two entries above. The
+   words inside a day's own cell (*Booked*, *Not Booked*, an absence) stay text, as in the picture he chose from. Under a narrow day a
+   pill's words may take two or three lines.
+3. **The slate ground with white cards** on *Timesheets* and *Requests* (ruled from a comparison). Replaces their white ground. On a phone the card
+   runs to the screen's edges, so the seven days keep their width.
+4. The approved *Timesheets* layout, every fact and every action are as they were. The one-line week now starts at about 1330 px.
+5. **For review:** the two pages' column labels stay in sentence case, as approved; K72's table labels are uppercase.

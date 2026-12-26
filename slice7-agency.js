@@ -1,6 +1,6 @@
 /*
  * slice7-agency.js — helpers of the agency portal's slice 7 pages (Timesheets, Requests). Hand-written, this repository only.
- * Load after slice7-proto.js. Data and rules come from S7; this file draws. Kernel look: Inter, slate, design-tokens §5 and §6.
+ * Load after slice7-proto.js. Data and rules come from S7; this file draws. Kernel look, with K72's refresh (slice7-look.js): design-tokens §5 to §7.
  */
 (function () {
   'use strict';
@@ -15,10 +15,10 @@
   var css = '.a7-morning{background:radial-gradient(circle at 100% 100%,#ffe27a 0,rgba(255,226,122,.9) 6px,rgba(255,226,122,0) 15px),linear-gradient(120deg,#c4e7fb 0%,#e2f5ff 55%,#e6faf0 100%)}' +
     '.a7-afternoon{background:radial-gradient(circle at 100% 0,#fffdf2 0,#fff0a8 8px,rgba(255,240,168,0) 20px),linear-gradient(120deg,#ffcf82 0%,#ffe3ab 50%,#fff4d6 100%)}' +
     '.a7-night{background:radial-gradient(circle at calc(100% - 9px) 9px,#fff 0,#dbe3ef 3px,#aab6cc 4.5px,rgba(170,182,204,0) 5.5px),radial-gradient(1.4px 1.4px at 18% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 58% 62%,#fff,transparent),radial-gradient(1px 1px at 38% 80%,#cbd5e1,transparent),linear-gradient(120deg,#101a33 0%,#22304f 60%,#3a4a72 100%)}' +
-    '.a7-skel{display:block;border-radius:6px;background:linear-gradient(90deg,#f1f5f9,#e2e8f0,#f1f5f9);background-size:200% 100%;animation:a7sh 1.2s infinite}@keyframes a7sh{from{background-position:200% 0}to{background-position:-200% 0}}' +
+    '@media (max-width:359px){.a7-panel .a7-pill{white-space:normal;text-align:left;border-radius:14px}.a7-panel .dt dl>div{grid-template-columns:96px minmax(0,1fr)}.a7-panel .ol button{grid-template-columns:46px minmax(0,1fr) minmax(0,118px)}}.a7-pill>i{flex:none}.a7-skel{display:block;border-radius:6px;background:linear-gradient(90deg,#f1f5f9,#e2e8f0,#f1f5f9);background-size:200% 100%;animation:a7sh 1.2s infinite}@keyframes a7sh{from{background-position:200% 0}to{background-position:-200% 0}}' +
     '.a7-dlg{max-width:480px;max-height:calc(100vh - 32px);display:flex;flex-direction:column}' +
     '.a7-panel{position:fixed;top:0;right:0;height:100%;width:400px;max-width:100vw;background:#fff;z-index:56;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);display:flex;flex-direction:column}' +
-    '.a7-dlg [data-err]{color:#b91c1c!important;font-size:12px!important;font-weight:500;margin-top:4px!important}.a7-dlg [id$="-h"]{color:#64748b!important;font-size:12px!important;margin-top:4px!important}.a7-dlg label,.a7-dlg .a7-lab{color:#334155!important;font-size:12px!important;font-weight:600;margin-bottom:6px!important}' +
+    '.a7-dlg [data-err]{color:#dc2626!important;font-size:.8125rem!important;font-weight:500;margin-top:4px!important}.a7-dlg [id$="-h"]{color:#475569!important;font-size:.8125rem!important;margin-top:4px!important}.a7-dlg label,.a7-dlg .a7-lab{color:#0f172a!important;font-size:.9375rem!important;font-weight:600;margin-bottom:6px!important}' +
     '@media (max-width:639px){.a7-scrim{align-items:flex-end!important;padding:0!important}.a7-dlg{max-width:none;max-height:92vh;border-radius:16px 16px 0 0!important}.a7-dlg .s1-dlg-foot{flex-direction:column-reverse}.a7-dlg .s1-dlg-foot .s1-btn{width:100%}' +
     '.a7-panel{top:auto;bottom:0;height:85%;width:100%;border-radius:16px 16px 0 0}#notif-drawer{top:auto!important;bottom:0;height:85%!important;border-radius:16px 16px 0 0}}' +
     '.a7-opt[aria-selected=true]{background:#eff6ff;font-weight:600}.a7-opt.on{background:#dbeafe}@media (max-height:520px){.a7-opts{max-height:none!important}}' +
@@ -48,7 +48,7 @@
     'Awaiting agency': ['waiting', 'fa-hourglass-half'], 'Justified': ['good', 'fa-circle-check'], 'Overridden by Abstract': ['neutral', 'fa-user-shield'],
     'Day has passed': ['neutral', 'fa-clock-rotate-left'], 'Correction requested': ['waiting', 'fa-user-pen']
   };
-  A7.badge = function (s, small) { var w = WORD[s] || ['neutral', 'fa-circle']; return '<span class="inline-flex items-center gap-1.5 border rounded-full font-semibold ' + (s.length > 20 ? 'rounded-2xl ' : 'whitespace-nowrap ') + (small ? 'px-2 py-0.5 text-[11px] ' : 'px-2.5 py-1 text-xs ') + BUCKET[w[0]] + '"><i class="fa-solid ' + w[1] + ' text-[10px]" aria-hidden="true"></i>' + esc(s) + '</span>'; };
+  A7.badge = function (s, small) { var w = WORD[s] || ['neutral', 'fa-circle']; return '<span class="a7-pill inline-flex items-center gap-1.5 border rounded-full font-semibold whitespace-nowrap ' + (small ? 'px-2 py-0.5 text-xs ' : 'px-2.5 py-1 text-xs ') + BUCKET[w[0]] + '"><i class="fa-solid ' + w[1] + ' text-[10px]" aria-hidden="true"></i>' + esc(s) + '</span>'; };
   A7.skel = function (w, h) { return '<span class="a7-skel" style="width:' + w + ';height:' + (h || 12) + 'px"></span>'; };
   A7.banner = function (tone, html) { var t = { error: ['border-red-200 bg-red-50 text-red-800', 'fa-circle-exclamation'], warning: ['border-amber-200 bg-amber-50 text-amber-800', 'fa-triangle-exclamation'], info: ['border-blue-200 bg-blue-50 text-blue-800', 'fa-circle-info'] }[tone]; return '<div class="flex gap-3 rounded-xl border px-4 py-3 text-sm ' + t[0] + '" role="' + (tone === 'error' ? 'alert' : 'status') + '"><i class="fa-solid ' + t[1] + ' mt-0.5" aria-hidden="true"></i><div class="min-w-0">' + html + '</div></div>'; };
   A7.empty = function (icon, title, cta) { return '<div class="' + C.card + ' px-6 py-12 text-center"><div class="w-14 h-14 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mx-auto mb-4"><i class="fa-solid ' + icon + ' text-xl" aria-hidden="true"></i></div><h2 class="text-base font-bold text-slate-900">' + esc(title) + '</h2>' + (cta ? '<div class="mt-5">' + cta + '</div>' : '') + '</div>'; };

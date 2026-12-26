@@ -14,6 +14,7 @@ Each `.html` is openable directly; the click-path between them is the demonstrat
 
 ## Log
 
+- 2026-12-26 — **Kernel K72's refresh** on every page in the slices 1 to 7 view (`slice7-look.js`), with pills and white cards on Timesheets and Requests (ruled by Ujjwal Sharma). Every state of both pages at 320, 375, 1024, 1440 and 1920 px; the other 41 pages at 1024 and 375 px; slices 1 to 6 views compared with the version before. Choices: `DECISIONS.md`.
 - 2026-12-25 — **Slice 7 Requests restyled** to match the redrawn Timesheets (asked for by Ujjwal Sharma): switch, fields, open rows, coloured words, drawer. Every row, drawer and link compared with the page before; all states checked from 320 to 1440 px, the main ones to 2560 px. Choices: `DECISIONS.md`.
 - 2026-12-25 — **Slice 7 Timesheets redrawn** (approved by Ujjwal Sharma). Quiet days, exceptions under the day, one panel for a day's facts and actions, *Open this week*. Every fact and action of the grid before it is kept (compared day by day). All 37 states checked from 320 to 2560 px. Choices: `DECISIONS.md`.
 - 2026-12-24 — **Slice 7 pages, responsive review.** Timesheets and Requests checked in every state from 320 to 2560 px. Fixed: the week grid's unused width, headings and focus lost while scrolling, 30 px buttons, 10 px text, cut-off week and date fields, the page header lost on paging role corrections, the role search's keys. Choices: `DECISIONS.md`.
