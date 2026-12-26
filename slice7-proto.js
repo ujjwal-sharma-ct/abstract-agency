@@ -21,7 +21,9 @@
  *   S7.large.*              the large states' generated rows
  *   client: S7.s4.*         the slice 4 seams (slice4-proto.js calls them where slice 7 is on): the agency's bookings join the
  *                           client's weeks, each day gains its un-booking, request and correction, an approved correction its role
- *           S7.preview(correction)   what approving it would charge; S7.act.answer / answerCorrection
+ *   abstract: the same seams for every client; S7.conflicts(); S7.offersOn(week, day) and S7.act.* on Abstract's own bookings;
+ *           S7.act.reject (on a client's behalf), S7.act.priced (a corrected day priced by hand)
+ *   client: S7.preview(correction)   what approving it would charge; S7.act.answer / answerCorrection
  */
 (function () {
   'use strict';
