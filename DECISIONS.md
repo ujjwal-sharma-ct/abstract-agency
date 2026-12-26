@@ -473,3 +473,12 @@ redraw* for `agency.timesheets.timesheets.html` alone, and replaces points 1 to 
    runs to the screen's edges, so the seven days keep their width.
 4. The approved *Timesheets* layout, every fact and every action are as they were. The one-line week now starts at about 1330 px.
 5. **For review:** the two pages' column labels stay in sentence case, as approved; K72's table labels are uppercase.
+
+## 2026-12-26 — Slice 7: no legend on the timesheet pages
+
+**Ruled (Ujjwal Sharma):** the legend is removed from the timesheet pages in all three portals. It replaces the short legend approved earlier.
+
+**What names each thing instead:** the row names the usual Shift beside its icon; a day on another Shift, or in a covered role, says so under
+the day; the day's panel gives Shift and role in full.
+
+The note *Worked days are Booked unless marked.* stays: it is a rule about the grid, not a key.
