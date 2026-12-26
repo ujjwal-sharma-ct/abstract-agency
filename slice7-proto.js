@@ -19,6 +19,9 @@
  *   S7.changes() / S7.corrections()   the two request lists
  *   S7.act.setDay / withdrawChange / requestCorrection / withdrawCorrection
  *   S7.large.*              the large states' generated rows
+ *   client: S7.s4.*         the slice 4 seams (slice4-proto.js calls them where slice 7 is on): the agency's bookings join the
+ *                           client's weeks, each day gains its un-booking, request and correction, an approved correction its role
+ *           S7.preview(correction)   what approving it would charge; S7.act.answer / answerCorrection
  */
 (function () {
   'use strict';
@@ -134,12 +137,14 @@
   // ---------- the records with the events applied ----------
   function dress(x) {
     var b = rawBooking(x.bookingId);
-    return Object.assign({}, x, { bookingReference: b.reference, candidateId: b.candidateId, candidateName: b.candidateName, clientName: b.clientName, orgNodeName: b.orgNodeName, supplyingParty: b.agencyName, passed: x.date < TODAY });
+    return Object.assign({}, x, { bookingReference: b.reference, candidateId: b.candidateId, candidateName: b.candidateName, clientName: b.clientName, orgNodeName: b.orgNodeName, supplyingParty: b.agencyName, passed: x.date < TODAY
+    });
   }
   S7.OPEN = ['Pending client approval', 'To be discussed'];
   S7.isOpen = function (c) { return S7.OPEN.indexOf(c.status) >= 0; };
   S7.changes = function () {
-    var list = CHANGES.map(dress);
+    var list = CHANGES
+      .map(dress);
     read().forEach(function (e) {
       if (e.t === 'change') list.push(dress(ch({ id: e.id, bookingId: e.b, date: e.d, status: 'Pending client approval', requestedAt: e.at, reason: e.reason || null })));
       var c = list.filter(function (x) { return x.id === e.id; })[0]; if (!c) return;
@@ -149,7 +154,8 @@
     return list.sort(function (a, b) { return S7.isOpen(b) - S7.isOpen(a) || (a.date < b.date ? -1 : 1); });
   };
   S7.corrections = function () {
-    var list = CORRECTIONS.map(dress);
+    var list = CORRECTIONS
+      .map(dress);
     read().forEach(function (e) {
       if (e.t === 'correction') list.push(dress(cr({ id: e.id, reference: e.ref, bookingId: e.b, date: e.d, from: e.from, to: e.to, raisedAt: e.at, reason: e.reason, status: e.status || 'Pending' })));
       var c = list.filter(function (x) { return x.id === e.id; })[0]; if (!c) return;
@@ -329,6 +335,7 @@
     S5.myCandidates = function () { var l = cands5(); return S7.on() ? l.concat(extra.map(asCandidate)) : l; };
     S5.myCandidate = function (id) { var c = cand5(id); if (c || !S7.on()) return c; var i = extra.map(function (b) { return b.candidateId; }).indexOf(id); return i >= 0 ? asCandidate(extra[i], i) : null; };
   }
+
 
   // the prototype states' names in the Prototype menu (the kit reads this at boot)
   window.S1_EXTRA_LABELS = Object.assign(window.S1_EXTRA_LABELS || {}, {

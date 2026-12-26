@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   var was = window.tailwind && window.tailwind.config, root = document.documentElement;
-  function on() { var m = null; try { m = localStorage.getItem('s1-mode'); } catch (e) { /* no storage: the full product */ } return ['on', 's2', 's5', 's6'].indexOf(m) < 0; }
+  function on() { var m = null; try { m = localStorage.getItem('s1-mode'); } catch (e) { /* no storage: the full product */ } return ['on', 's2', 's3', 's4', 's5', 's6'].indexOf(m) < 0; }
   var FACE = "'Source Sans 3', sans-serif";
   // the pages still in the first export's theme (Sora and Manrope, gray, its own status colours) take the kernel's faces and ramps
   var SLATE = { 50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0', 300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b', 600: '#475569', 700: '#334155', 800: '#1e293b', 900: '#0f172a' };
