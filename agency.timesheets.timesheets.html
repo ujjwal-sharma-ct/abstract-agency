@@ -108,7 +108,7 @@
         .dt dl { display: grid; gap: 9px; font-size: .9375rem; }
         .dt dl div { display: grid; grid-template-columns: 86px 1fr; }
         .dt dt { color: #475569; } .dt dd { font-weight: 500; color: #0f172a; overflow-wrap: anywhere; }
-        .dt .bd { display: grid; gap: 16px; }
+        .dt .bd { display: grid; gap: 16px; } .dt dd .cm { display: block; margin-top: 3px; color: #475569; font-weight: 400; }
         .acts { display: grid; gap: 8px; }
         .acts > * { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; background: #fff; font-size: .9375rem; font-weight: 600; color: #172554; box-shadow: inset 0 0 0 1px #cbd5e1; }
         .acts > *:hover { background: #e2e8f0; }
@@ -626,8 +626,8 @@
   function flags(r, y) {
     var e = y.entry, k = kind(r, y), f = [], cov = covered(r, y); if (k === 'out') return f;
     if (k === 'abs') f.push(['only', '', e.st + (e.pay ? ', ' + e.pay : '')]);
-    if ((k === 'work' || k === 'abs') && y.booked.state === 'Not Booked') f.push(['plain', 'You un-booked it', 'You un-booked this day']);
-    if (k === 'off' && e && y.booked.state === 'Booked' && y.booked.explicit) f.push(['plain', 'You booked it', 'You booked this day']);   // a day nobody set says nothing here; its panel does
+    if ((k === 'work' || k === 'abs') && y.booked.state === 'Not Booked') f.push(['plain', 'You un-booked it', 'You un-booked it']);
+    if (k === 'off' && e && y.booked.state === 'Booked' && y.booked.explicit) f.push(['plain', 'You booked it', 'You booked it']);   // a day nobody set says nothing here; its panel does
     if (cov) f.push(['cov', cov, 'Covered as ' + cov]);
     if (k === 'work' && shiftOf(r.booking, e) !== r.booking.shiftName) f.push(['plain', e.shift, e.shift + ' Shift']);
     if (e && e.unmet) f.push(['wait', 'Compliance exception', 'Compliance exception']);
@@ -697,7 +697,7 @@
   function dayTop(p) { var b = p.r.booking, n = S7.day(p.y.date).split(' '); return { date: LONGDAY[n[0]] + ' ' + n[1] + ' ' + n[2], name: b.candidateName, at: b.clientName + ', ' + b.orgNodeName }; }
   function dayBody(p) {
     var r = p.r, y = p.y, b = r.booking, e = y.entry, c = y.correction, g = y.request, n = '', a = actions(r, y);
-    var L = [['Recorded', recorded(y)], ['Shift', shiftOf(b, e) + ', ' + S7.shiftTimes[shiftOf(b, e)]], ['Role', (e && e.role) || b.jobRoleTitle], ['Booking', y.booked.state, 1]];
+    var L = [['Recorded', recorded(y) + (e && e.st === 'Not Booked' ? ', by the client' : '')], ['Shift', shiftOf(b, e) + ', ' + S7.shiftTimes[shiftOf(b, e)]], ['Role', (e && e.role) || b.jobRoleTitle], ['Booking', y.booked.state, 1, y.booked.state === 'Not Booked' ? 'You un-booked it' : y.booked.explicit ? 'You booked it' : e && e.st === 'Not Booked' ? 'As the booking says: you have not changed this day' : '']];
     if (covered(r, y)) L[2][1] += ' (covered)';
     if (e && e.conf) L.push(['Absence', e.conf === 'Justified' ? 'Justified' : 'Awaiting agency', 1]);
     if (e && e.comment) L.push(['Comment', e.comment]);
@@ -705,7 +705,7 @@
     if (e && e.overridden) L.push(['Changed', 'Overridden by Abstract']);
     if (g) n += '<div class="ask"><p class="st">' + A7.badge(g.status) + '</p><p>You asked to un-book this day on ' + S7.day(g.requestedAt.slice(0, 10)) + '.' + (g.passed ? ' Day has passed.' : '') + '</p></div>';
     if (c) n += '<div class="ask"><p class="st">' + A7.badge('Correction requested') + '</p><p>From ' + esc(c.from) + ' to ' + esc(c.to) + '.</p></div>';
-    return '<div class="bd">' + n + '<dl>' + L.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + (x[2] ? A7.badge(x[1], true) : esc(x[1])) + '</dd></div>'; }).join('') + '</dl>' + (closed(b) ? '<p class="pc">' + closed(b) + '</p>' : '') + (a ? '<div class="acts">' + a + '</div>' : '') + '</div>';
+    return '<div class="bd">' + n + '<dl>' + L.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + (x[2] ? A7.badge(x[1], true) : esc(x[1])) + (x[3] ? '<span class="cm">' + x[3] + '</span>' : '') + '</dd></div>'; }).join('') + '</dl>' + (closed(b) ? '<p class="pc">' + closed(b) + '</p>' : '') + (a ? '<div class="acts">' + a + '</div>' : '') + '</div>';
   }
   function waiting() {
     var L = [];
