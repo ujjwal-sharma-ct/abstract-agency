@@ -45,7 +45,7 @@
     'Withdrawn': ['closed', 'fa-rotate-left'], 'Rejected (outside cutoff)': ['closed', 'fa-calendar-xmark'],
     'Worked': ['good', 'fa-check'], 'Sick Leave': ['waiting', 'fa-notes-medical'], 'Holiday': ['info', 'fa-umbrella-beach'], 'No-show': ['bad', 'fa-user-xmark'],
     'Draft': ['neutral', 'fa-file-pen'], 'Submitted': ['info', 'fa-paper-plane'], 'Invoiced': ['closed', 'fa-file-invoice'], 'Adjusted': ['closed', 'fa-pen-to-square'],
-    'Awaiting agency': ['waiting', 'fa-hourglass-half'], 'Justified': ['good', 'fa-circle-check'], 'Overridden by Abstract': ['neutral', 'fa-user-shield'],
+    'Awaiting agency': ['waiting', 'fa-hourglass-half'], 'Justified': ['good', 'fa-circle-check'], 'Compliance exception': ['waiting', 'fa-triangle-exclamation'], 'Overridden by Abstract': ['neutral', 'fa-user-shield'],
     'Day has passed': ['neutral', 'fa-clock-rotate-left'], 'Correction requested': ['waiting', 'fa-user-pen']
   };
   A7.badge = function (s, small) { var w = WORD[s] || ['neutral', 'fa-circle']; return '<span class="a7-pill inline-flex items-center gap-1.5 border rounded-full font-semibold whitespace-nowrap ' + (small ? 'px-2 py-0.5 text-xs ' : 'px-2.5 py-1 text-xs ') + BUCKET[w[0]] + '"><i class="fa-solid ' + w[1] + ' text-[10px]" aria-hidden="true"></i>' + esc(s) + '</span>'; };
@@ -56,7 +56,7 @@
   // one error line under a field, in the words the portal's shipped forms use
   A7.setErr = function (box, msg) { var i = box.querySelector('textarea,input,[role=radiogroup]'), e = box.querySelector('[data-err]'); e.textContent = msg || ''; e.style.display = msg ? '' : 'none'; if (i) { i.classList.toggle('border-red-400', !!msg); if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); if (!e.id) { e.id = i.id + '-e'; i.setAttribute('aria-describedby', ((i.getAttribute('aria-describedby') || '') + ' ' + e.id).trim()); } } };
   // the redrawn Timesheets page's own states, named in the Prototype menu
-  window.S1_EXTRA_LABELS = Object.assign(window.S1_EXTRA_LABELS || {}, { dayselected: 'A day selected', openlist: 'Open this week', nothingwaiting: 'Nothing waiting this week' });
+  window.S1_EXTRA_LABELS = Object.assign(window.S1_EXTRA_LABELS || {}, { dayselected: 'A day selected', othershift: 'A day on another Shift', compliance: 'A compliance exception', absencecomment: 'An absence with a comment', openlist: 'Waiting this week', nothingwaiting: 'Nothing waiting this week' });
   A7.textarea = function (id, label, help, value) { return '<div data-field="' + id + '"><label for="' + id + '" class="' + C.label + '">' + label + '</label><textarea id="' + id + '" rows="3" aria-describedby="' + id + '-h" class="' + C.input + '">' + esc(value || '') + '</textarea><p id="' + id + '-h" class="text-xs text-slate-500 mt-1">' + esc(help) + '</p><p data-err role="alert" class="text-xs font-medium text-red-700 mt-1" style="display:none"></p></div>'; };
 
   // ---------- focus: Tab stays inside, Escape closes, focus returns to the button that opened it ----------

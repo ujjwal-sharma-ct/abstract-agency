@@ -188,7 +188,7 @@
     </script>
     <script src="slice7-look.js"></script>
 </head>
-<body class="font-inter bg-slate-100 overflow-hidden text-slate-600" data-s7-page data-s1-states="default dayselected openlist nothingwaiting loading empty nomatch error denied past waiting future viewer noschedule nocorrection unbook unbooklong unbookopen unbookrange unbookclosed unbookinactive withdrawchange correct correctloading correctempty correctvalidation correctlong correctcutoff correcterased correctinactive correctinactivesend correctpending correctnotworked correctlarge withdrawcorrection stale large">
+<body class="font-inter bg-slate-100 overflow-hidden text-slate-600" data-s7-page data-s1-states="default dayselected othershift compliance absencecomment openlist nothingwaiting loading empty nomatch error denied past waiting future viewer noschedule nocorrection unbook unbooklong unbookopen unbookrange unbookclosed unbookinactive withdrawchange correct correctloading correctempty correctvalidation correctlong correctcutoff correcterased correctinactive correctinactivesend correctpending correctnotworked correctlarge withdrawcorrection stale large">
 <!-- Slice 7 (project-docs docs/slices/7/design/DESIGN-BRIEF.md 4.1; TSD §3.3.12, 5.4): the agency's week, redrawn 2026-12-25 with
      Ujjwal Sharma's approval; every fact and action of the old export's grid is kept.
      data-s8-later: parts of the export that slice 7 does not carry (header search, branch select, client list,
@@ -245,7 +245,7 @@
                         <div class="wkl"><h2 id="wk-t"></h2><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><select id="wk" aria-label="Change week"></select></div>
                         <button type="button" id="wk-next" aria-label="Next week"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                     </div>
-                    <p class="sub"><span id="wk-n"></span> Hours are entered by the client as workers attend, so you can't edit them. You choose which days your candidates are booked, and you see pay once a week is invoiced.</p>
+                    <p class="sub"><span id="wk-n"></span> Hours are entered by the client as workers attend, so you can't edit them. <span id="wk-who">You choose which days your candidates are booked</span>, and you see pay once a week is invoiced.</p>
                 </div>
                 <div id="nums">
                     <div class="c1"><p class="nl">On assignment<i class="fa-solid fa-user-check" aria-hidden="true"></i></p><p class="nv"><b id="stat-cands">0</b><span>candidates</span></p></div>
@@ -261,7 +261,7 @@
                 <label class="fld"><i class="fa-solid fa-filter" aria-hidden="true"></i><span class="sr-only">Week status</span><select id="f-st"></select></label>
             </div>
             <div id="ts-banner" class="mb-4" hidden></div>
-            <button type="button" id="openb" hidden><span>Open this week</span><b id="openn"></b><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" id="openb" hidden><span>Waiting this week</span><b id="openn"></b><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
             <div class="cols" id="ts-card">
                 <div class="min-w-0">
                     <div id="board" role="table"></div>
@@ -597,6 +597,8 @@
   // ---------- one day ----------
   function kind(r, y) { var e = y.entry; if (!y.inRange) return 'out'; if (!e) return y.booked.state === 'Not Booked' ? 'off' : 'plan'; return e.st === 'Worked' ? 'work' : e.st === 'Not Booked' ? 'off' : 'abs'; }
   function covered(r, y) { var e = y.entry; return e && e.st === 'Worked' && e.role && e.role !== r.booking.jobRoleTitle ? e.role : ''; }
+  // the Shift the client recorded: the booking's own unless its entry says another
+  function shiftOf(b, e) { return e && e.shift || b.shiftName; }
   // what differs from the ordinary. A recorded day is Booked, and in the booking's own role, unless one of these says otherwise: [tone, under the day, in full]
   function flags(r, y) {
     var e = y.entry, k = kind(r, y), f = [], cov = covered(r, y); if (k === 'out') return f;
@@ -604,6 +606,8 @@
     if ((k === 'work' || k === 'abs') && y.booked.state === 'Not Booked') f.push(['grey', 'Not Booked', k === 'work' ? 'Worked, but Not Booked' : 'Not Booked']);
     if (k === 'off' && e && y.booked.state === 'Booked') f.push(['blue', 'Booked', 'Recorded Not Booked, still Booked']);
     if (cov) f.push(['cov', cov, 'Covered as ' + cov]);
+    if (k === 'work' && shiftOf(r.booking, e) !== r.booking.shiftName) f.push(['plain', e.shift, e.shift + ' Shift']);
+    if (e && e.unmet) f.push(['wait', 'Compliance exception', 'Compliance exception']);
     if (e && e.conf) f.push(e.conf === 'Justified' ? ['good', 'Justified', 'Justified'] : ['wait', 'Awaiting agency', 'Awaiting agency']);
     if (y.correction) f.push(['wait', 'Correction requested', 'Correction requested: ' + y.correction.to]);
     if (y.request) f.push(['wait', y.request.status, y.request.status + (y.request.passed ? ', day has passed' : '')]);
@@ -613,10 +617,10 @@
   }
   function recorded(y) { var e = y.entry; return !e ? 'Nothing recorded yet' : e.st === 'Worked' ? 'Worked, ' + e.h + ' hours' : e.st + (e.pay ? ', ' + e.pay : ''); }
   function day(r, y, k, join) {
-    var b = r.booking, e = y.entry, f = flags(r, y), sh = S7.shiftKey(b.shiftName), on = sel[0] === key(r) && sel[1] === y.date;
+    var b = r.booking, e = y.entry, f = flags(r, y), sn = shiftOf(b, e), sh = S7.shiftKey(sn), on = sel[0] === key(r) && sel[1] === y.date;
     var word = k === 'work' ? '<b>' + e.h + '</b>' : k === 'plan' ? 'Booked' : k === 'off' ? 'Not Booked' : '<strong>' + e.st + '</strong>' + (e.pay ? '<small>' + e.pay + '</small>' : '');
     var said = [b.candidateName + ', ' + S7.day(y.date), k === 'plan' ? 'Booked' : k === 'off' ? 'Not Booked' : recorded(y)].concat(f.filter(function (x) { return x[2] && x[0] !== 'only'; }).map(function (x) { return x[2]; })).join('. ');
-    return '<div class="day" role="cell" data-cell="' + key(r) + '|' + y.date + '"><button type="button" data-b="' + key(r) + '" data-d="' + y.date + '" aria-pressed="' + on + '" aria-label="' + esc(said) + '"' + (k === 'work' ? ' title="' + esc(b.shiftName + ' ' + S7.shiftTimes[b.shiftName]) + '"' : '') + ' class="slot ' + k + (k === 'work' ? ' a7-' + sh + ' b-' + sh : '') + (k === 'abs' ? ' ' + e.st.replace(/\W/g, '') : '') + join + '">' + word + '</button><div class="fl" aria-hidden="true">' + f.map(function (x) { return !x[1] ? '' : x[0] === 'cov' ? '<span class="cov">' + esc(x[1]) + '</span>' : A7.badge(x[1], true); }).join('') + '</div></div>';
+    return '<div class="day" role="cell" data-cell="' + key(r) + '|' + y.date + '"><button type="button" data-b="' + key(r) + '" data-d="' + y.date + '" aria-pressed="' + on + '" aria-label="' + esc(said) + '"' + (k === 'work' ? ' title="' + esc(sn + ' ' + S7.shiftTimes[sn]) + '"' : '') + ' class="slot ' + k + (k === 'work' ? ' a7-' + sh + ' b-' + sh : '') + (k === 'abs' ? ' ' + e.st.replace(/\W/g, '') : '') + join + '">' + word + '</button><div class="fl" aria-hidden="true">' + f.map(function (x) { return !x[1] ? '' : x[0] === 'cov' || x[0] === 'plain' ? '<span class="' + (x[0] === 'cov' ? 'cov' : 'grey') + '">' + esc(x[1]) + '</span>' : A7.badge(x[1], true); }).join('') + '</div></div>';
   }
   function lane(r) {
     var out = '', D = r.days;
@@ -628,7 +632,7 @@
     return out;
   }
   // a status in a phone's list is its pill, then what it is about
-  function full3(x) { return x[2].indexOf(x[1]) || !x[1] || x[0] === 'cov' ? esc(x[2]) : A7.badge(x[1], true) + (/day has passed$/.test(x[2]) ? A7.badge('Day has passed', true) : '<span>' + esc(x[2].slice(x[1].length).replace(/^: /, '')) + '</span>'); }
+  function full3(x) { return x[2].indexOf(x[1]) || !x[1] || x[0] === 'cov' || x[0] === 'plain' ? esc(x[2]) : A7.badge(x[1], true) + (/day has passed$/.test(x[2]) ? A7.badge('Day has passed', true) : '<span>' + esc(x[2].slice(x[1].length).replace(/^: /, '')) + '</span>'); }
   // a phone names every exception in full under the week, so nothing depends on the narrow days
   function notes(r) {
     var L = r.days.map(function (y) { var t = flags(r, y).filter(function (x) { return x[2]; }); return t.length ? '<li><button type="button" data-b="' + key(r) + '" data-d="' + y.date + '"><span>' + short(y.date) + '</span><span>' + t.map(function (x) { return '<em class="' + x[0] + '">' + full3(x) + '</em>'; }).join('') + '</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></li>' : ''; }).join('');
@@ -644,7 +648,7 @@
     if (t && t.invoiced) return '<span class="wt">Pay appears once Abstract prices ' + S7.days(r.waitingDays) + '.</span>';
     var x = full() && S5.agencyBooking(r.booking.id); return x && x.payRate ? '<span class="wt">Pay rate £' + x.payRate + '/hr</span>' : '';
   }
-  function closed(b) { return ['Completed', 'Cancelled'].indexOf(b.status) >= 0 ? 'This booking is ' + b.status + ': its days can no longer be changed' : ''; }
+  function closed(b) { return ['Completed', 'Cancelled'].indexOf(b.status) >= 0 ? 'This booking is ' + b.status + ': which days are booked can no longer be changed' : ''; }
   function detail(r) { return 'agency.bookings.booking-detail.html?id=' + r.booking.id + '&amp;week=' + r.weekStart; }
   function row(r) {
     var b = r.booking, t = r.timesheet, sh = S7.shiftKey(b.shiftName);
@@ -670,9 +674,11 @@
   function dayTop(p) { var b = p.r.booking, n = S7.day(p.y.date).split(' '); return { date: LONGDAY[n[0]] + ' ' + n[1] + ' ' + n[2], name: b.candidateName, at: b.clientName + ', ' + b.orgNodeName }; }
   function dayBody(p) {
     var r = p.r, y = p.y, b = r.booking, e = y.entry, c = y.correction, g = y.request, n = '', a = actions(r, y);
-    var L = [['Recorded', recorded(y)], ['Shift', b.shiftName + ', ' + S7.shiftTimes[b.shiftName]], ['Role', (e && e.role) || b.jobRoleTitle], ['Booking', y.booked.state, 1]];
+    var L = [['Recorded', recorded(y)], ['Shift', shiftOf(b, e) + ', ' + S7.shiftTimes[shiftOf(b, e)]], ['Role', (e && e.role) || b.jobRoleTitle], ['Booking', y.booked.state, 1]];
     if (covered(r, y)) L[2][1] += ' (covered)';
     if (e && e.conf) L.push(['Absence', e.conf === 'Justified' ? 'Justified' : 'Awaiting agency', 1]);
+    if (e && e.comment) L.push(['Comment', e.comment]);
+    if (e && e.unmet) L.push(['Checks', 'Compliance exception', 1]);
     if (e && e.overridden) L.push(['Changed', 'Overridden by Abstract']);
     if (g) n += '<div class="ask"><p class="st">' + A7.badge(g.status) + '</p><p>You asked to un-book this day on ' + S7.day(g.requestedAt.slice(0, 10)) + '.' + (g.passed ? ' Day has passed.' : '') + '</p></div>';
     if (c) n += '<div class="ask"><p class="st">' + A7.badge('Correction requested') + '</p><p>From ' + esc(c.from) + ' to ' + esc(c.to) + '.</p></div>';
@@ -688,7 +694,7 @@
     var p = pick(), t = p && dayTop(p), verb = can.schedule || can.correct ? ' and change it' : '';
     $('openb').hidden = !L.length; $('openn').textContent = L.length;
     $('rail').innerHTML = (p ? '<section class="bx1 dt" aria-labelledby="day-t"><button type="button" class="x" data-close aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><div class="top"><p class="pd">' + t.date + '</p><h3 class="dn" id="day-t">' + esc(t.name) + '</h3><p class="pc">' + esc(t.at) + '</p></div>' + dayBody(p) + '</section>' : '') +
-      '<section class="' + (p ? 'bx2' : 'bx1') + ' ol"><h3>Open this week <span>' + L.length + '</span></h3>' + (p ? '' : '<p class="hint">' + (L.length ? 'Select a day in the week, or an item here, to see its details' : 'Nothing is waiting this week. Select a day to see its details') + verb + '.</p>') + items(L) + '</section>';
+      '<section class="' + (p ? 'bx2' : 'bx1') + ' ol"><h3>Waiting this week <span>' + L.length + '</span></h3>' + (p ? '' : '<p class="hint">' + (L.length ? 'Select a day in the week, or an item here, to see its details' : 'Nothing is waiting this week. Select a day to see its details') + verb + '.</p>') + items(L) + '</section>';
   }
   var sheet = null;                                                          // the drawer, where the page has no room for the panel
   function shut(quiet) { var s = sheet; sheet = null; if (s) s.close(quiet); }
@@ -699,14 +705,14 @@
     var t = dayTop(p); slot(b, d);
     sheet = A7.drawer({ title: t.name, sub: t.date + '. ' + esc(t.at), body: '<div class="dt a7-fit">' + dayBody(p) + '</div>', onClose: function () { sheet = null; sel = []; draw(); slot(b, d); } });
   }
-  function openList() { sheet = A7.drawer({ title: 'Open this week', sub: range(ws), body: '<div class="ol a7-fit">' + items(waiting()) + '</div>', onClose: function () { sheet = null; } }); }
+  function openList() { sheet = A7.drawer({ title: 'Waiting this week', sub: range(ws), body: '<div class="ol a7-fit">' + items(waiting()) + '</div>', onClose: function () { sheet = null; } }); }
   function slot(b, d) { var c = document.querySelector('[data-cell="' + b + '|' + d + '"] button'); if (c) c.focus({ preventScroll: false }); }
 
   // ---------- the page ----------
   function tiles(s) { [['stat-cands', s.candidates], ['stat-hours', s.hours.toFixed(2)], ['stat-justify', s.absences], ['stat-pending', s.requests]].forEach(function (x) { $(x[0]).textContent = x[1]; }); }
   function banner(tone, text) { $('ts-banner').hidden = !text; $('ts-banner').innerHTML = text ? A7.banner(tone, esc(text)) : ''; }
   function draw() {
-    $('wk').value = ws; $('f-q').value = q; $('f-st').value = stf; $('wk-t').textContent = range(ws); $('wk-n').textContent = 'Week ' + weekNo(ws) + '.';
+    $('wk').value = ws; $('f-q').value = q; $('f-st').value = stf; $('wk-t').textContent = range(ws); $('wk-n').textContent = 'Week ' + weekNo(ws) + '.'; $('wk-who').textContent = can.schedule ? 'You choose which days your candidates are booked' : 'A recruiter or administrator at your agency chooses which days your candidates are booked';
     $('ts-card').hidden = false; $('ts-none').innerHTML = ''; $('ts-foot').innerHTML = ''; $('board').setAttribute('aria-label', 'Your booked candidates, week ' + weekNo(ws));
     if (mode === 'loading') {
       ['stat-cands', 'stat-hours', 'stat-justify', 'stat-pending'].forEach(function (i) { $(i).innerHTML = A7.skel('40px', 24); });
@@ -718,6 +724,8 @@
     $('board').removeAttribute('aria-busy');
     var w = S7.week(ws, { q: q, status: stf }), rows = w.rows, sum = w.summary;
     if (mode === 'large') { rows = S7.large.rows(ws, 64).concat(rows.filter(function (r) { return !r.timesheet; })); sum = S7.summary(rows); }
+    // two samples: a day on another Shift, and a covered day with a check not met
+    rows.forEach(function (r) { r.days.forEach(function (y) { var at = r.booking.id + '|' + y.date; if (y.entry && mode === 'othershift' && at === 'b2213|2026-10-08') y.entry = Object.assign({}, y.entry, { shift: 'Afternoon' }); if (y.entry && mode === 'compliance' && at === 'b2212|2026-10-06') y.entry = Object.assign({}, y.entry, { unmet: true }); }); });
     rowsAll = rows; tiles(sum); if (sel[0] && !pick()) sel = [];
     if (!rows.length) {
       $('ts-card').hidden = true; $('openb').hidden = true; var f = q || stf;
@@ -818,6 +826,7 @@
   var NEXT = S7.add(S7.CURRENT, 7);
   var ST = {
     dayselected: function () { return function () { openDay('b2212', '2026-10-08'); }; }, nothingwaiting: function () { q = 'Owen'; },
+    othershift: function () { return function () { openDay('b2213', '2026-10-08'); }; }, compliance: function () { return function () { openDay('b2212', '2026-10-06'); }; }, absencecomment: function () { return function () { openDay('b2214', '2026-10-06'); }; },
     openlist: function () { return function () { if (!wide()) openList(); }; },
     past: function () { ws = '2026-09-21'; }, waiting: function () { ws = '2026-09-21'; q = 'Grace'; }, future: function () { ws = NEXT; }, empty: function () { ws = '2026-07-13'; }, nomatch: function () { q = 'Ashworth'; },
     viewer: function () { can = {}; }, noschedule: function () { can.schedule = false; }, nocorrection: function () { can.correct = false; },
@@ -825,7 +834,7 @@
     unbooklong: function () { ws = NEXT; return function () { var x = askUnbook('b2212', '2026-10-15'); x.t.value = 'We need one night operative at another site and can send cover. '.repeat(9); x.send(); }; },
     unbookopen: function () { ws = NEXT; return function () { askUnbook('b2212', '2026-10-15', err('A request to un-book Thu 15 Oct is already open.')).send(); }; },
     unbookrange: function () { ws = NEXT; return function () { askUnbook('b2212', '2026-10-15', err('Thu 15 Oct is no longer in this booking’s dates.')).send(); }; },
-    unbookclosed: function () { ws = NEXT; return function () { askUnbook('b2212', '2026-10-15', err('This booking is Completed: its days can no longer be changed')).send(); }; },
+    unbookclosed: function () { ws = NEXT; return function () { askUnbook('b2212', '2026-10-15', err('This booking is Completed: which days are booked can no longer be changed')).send(); }; },
     unbookinactive: function () { ws = NEXT; return function () { askUnbook('b2218', '2026-10-15').send(); }; },
     withdrawchange: function () { return function () { A7.withdrawChange(find('b2212', '2026-10-11').y.request || S7.changes()[0], function () { done('b2212', '2026-10-11', 'Request withdrawn. The day stays Booked.'); }); }; },
     correct: function () { return function () { askCorrection('b2210', '2026-10-09'); }; },
