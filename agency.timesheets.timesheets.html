@@ -118,12 +118,12 @@
         .acts > *:hover { background: #e2e8f0; }
         .acts > *:first-child { background: #1d4ed8; color: #fff; box-shadow: none; }
         .acts > *:first-child:hover { background: #1e40af; }
-        .acts > *:focus-visible, .ol button:focus-visible, .dt .x:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
-        .ol button { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; width: 100%; min-height: 52px; align-items: center; text-align: left; padding: 9px 0; border-top: 1px solid #e2e8f0; font-size: .9375rem; }
-        .ol li:first-child button { border-top: 0; }
-        .ol button { align-items: start; } .ol .od { color: #475569; } .ol .on { color: #475569; min-width: 0; } .ol .on b { display: block; font-weight: 600; color: #0f172a; }
-        .ol .os { text-align: right; }
-        .ol button:hover .on b, .ol button[aria-pressed=true] .on b { color: #1d4ed8; }
+        .acts > *:focus-visible, .ol :is(button, a):focus-visible, .dt .x:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+        .ol :is(button, a) { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; width: 100%; min-height: 52px; align-items: center; text-align: left; padding: 9px 0; border-top: 1px solid #e2e8f0; font-size: .9375rem; }
+        .ol li:first-child :is(button, a) { border-top: 0; }
+        .ol :is(button, a) { align-items: start; } .ol .od { color: #475569; } .ol .on { color: #475569; min-width: 0; } .ol .on b { display: block; font-weight: 600; color: #0f172a; }
+        .ol .os { text-align: right; } .ol .on em { display: block; font-style: normal; font-weight: 600; color: #1d4ed8; }
+        .ol :is(button, a):hover .on b, .ol :is(button, a)[aria-pressed=true] .on b { color: #1d4ed8; }
 
         @container (max-width: 330px) { .who { grid-column: 1 / 5; } .tot { grid-column: 5 / 8; } .slot, .slot.plan, .slot strong { font-size: .8125rem; letter-spacing: -.03em; padding: 0; } .slot b { font-size: .9375rem; } .wkl h2 { font-size: 1.0625rem !important; } }
         /* a phone's card runs to the screen's edges, so the seven days keep their width */
@@ -162,8 +162,8 @@
             #rail { display: block; position: sticky; top: 0; max-height: calc(100vh - 130px); overflow-y: auto; margin: -4px; padding: 4px; }
             #rail > section { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 1px 2px rgba(15,23,42,.05); padding: 20px; } #rail .bx2 { margin-top: 16px; }
             #rail .ol h3 { font-size: .9375rem; font-weight: 600; color: #0f172a; margin-bottom: 6px; } #rail .bx1.ol h3 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 4px; } #rail .ol h3 span { color: #475569; font-weight: 500; margin-left: 4px; }
-            #rail .ol button { font-size: .8125rem; align-items: start; min-height: 0; } #rail .ol li:first-child button { border-top: 1px solid #e2e8f0; } #rail .bx1.ol button { padding: 11px 0; border-color: #e2e8f0; }
-            #rail .ol button { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 122px); } #rail .ol .a7-pill { white-space: normal; text-align: left; border-radius: 14px; }
+            #rail .ol :is(button, a) { font-size: .8125rem; align-items: start; min-height: 0; } #rail .ol li:first-child :is(button, a) { border-top: 1px solid #e2e8f0; } #rail .bx1.ol :is(button, a) { padding: 11px 0; border-color: #e2e8f0; }
+            #rail .ol :is(button, a) { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 122px); } #rail .ol .a7-pill { white-space: normal; text-align: left; border-radius: 14px; }
             #rail .hint { color: #475569; margin-bottom: 14px; max-width: 34ch; } #rail .dt { position: relative; } #rail .dt .top { padding-right: 40px; } #rail .dt .bd { margin-top: 16px; }
             #rail .x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; color: #334155; }
         }
@@ -188,7 +188,7 @@
     </script>
     <script src="slice7-look.js"></script>
 </head>
-<body class="font-inter bg-slate-100 overflow-hidden text-slate-600" data-s7-page data-s1-states="default dayselected othershift compliance absencecomment openlist nothingwaiting loading empty nomatch error denied past waiting future viewer noschedule nocorrection unbook unbooklong unbookopen unbookrange unbookclosed unbookinactive withdrawchange correct correctloading correctempty correctvalidation correctlong correctcutoff correcterased correctinactive correctinactivesend correctpending correctnotworked correctlarge withdrawcorrection stale large">
+<body class="font-inter bg-slate-100 overflow-hidden text-slate-600" data-s7-page data-s1-states="default dayselected othershift compliance absencecomment afterend openlist nothingwaiting loading empty nomatch error denied past waiting future viewer noschedule nocorrection unbook unbooklong unbookopen unbookrange unbookclosed unbookinactive withdrawchange correct correctloading correctempty correctvalidation correctlong correctcutoff correcterased correctinactive correctinactivesend correctpending correctnotworked correctlarge withdrawcorrection stale large">
 <!-- Slice 7 (project-docs docs/slices/7/design/DESIGN-BRIEF.md 4.1; TSD §3.3.12, 5.4): the agency's week, redrawn 2026-12-25 with
      Ujjwal Sharma's approval; every fact and action of the old export's grid is kept.
      data-s8-later: parts of the export that slice 7 does not carry (header search, branch select, client list,
@@ -689,7 +689,9 @@
     rowsAll.forEach(function (r) { r.days.forEach(function (y) { var e = y.entry, a = function (s, x) { L.push({ r: r, d: y.date, s: s, x: x }); }; if (e && e.conf === AWAIT) a('Awaiting agency', e.st); if (y.correction) a('Correction requested', y.correction.to); if (y.request) a(y.request.status, y.request.passed ? 'Day has passed' : 'Un-book'); }); });
     return L.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
   }
-  function items(L) { return '<ul>' + L.map(function (x) { return '<li><button type="button" data-b="' + key(x.r) + '" data-d="' + x.d + '" aria-pressed="' + (sel[0] === key(x.r) && sel[1] === x.d) + '"><span class="od">' + short(x.d) + '</span><span class="on"><b>' + esc(x.r.booking.candidateName) + '</b>' + esc(x.x) + '</span><span class="os">' + A7.badge(x.s, true) + '</span></button></li>'; }).join('') + '</ul>'; }
+  // a day its booking no longer covers can't be selected: its item opens the booking's page at that week, where Justify is
+  function out(x) { return !x.r.days.filter(function (y) { return y.date === x.d; })[0].inRange; }
+  function items(L) { return '<ul>' + L.map(function (x) { return out(x) ? '<li><a href="' + detail(x.r) + (mode === 'afterend' ? '&amp;sample=afterend' : '') + '"><span class="od">' + short(x.d) + '</span><span class="on"><b>' + esc(x.r.booking.candidateName) + '</b>' + esc(x.x) + '<em>Open booking</em></span><span class="os">' + A7.badge(x.s, true) + '</span></a></li>' : '<li><button type="button" data-b="' + key(x.r) + '" data-d="' + x.d + '" aria-pressed="' + (sel[0] === key(x.r) && sel[1] === x.d) + '"><span class="od">' + short(x.d) + '</span><span class="on"><b>' + esc(x.r.booking.candidateName) + '</b>' + esc(x.x) + '</span><span class="os">' + A7.badge(x.s, true) + '</span></button></li>'; }).join('') + '</ul>'; }
   function rail(L) {
     var p = pick(), t = p && dayTop(p), verb = can.schedule || can.correct ? ' and change it' : '';
     $('openb').hidden = !L.length; $('openn').textContent = L.length;
@@ -826,6 +828,7 @@
   var NEXT = S7.add(S7.CURRENT, 7);
   var ST = {
     dayselected: function () { return function () { openDay('b2212', '2026-10-08'); }; }, nothingwaiting: function () { q = 'Owen'; },
+    afterend: function () { ws = '2026-09-28'; return function () { if (!wide()) openList(); }; },
     othershift: function () { return function () { openDay('b2213', '2026-10-08'); }; }, compliance: function () { return function () { openDay('b2212', '2026-10-06'); }; }, absencecomment: function () { return function () { openDay('b2214', '2026-10-06'); }; },
     openlist: function () { return function () { if (!wide()) openList(); }; },
     past: function () { ws = '2026-09-21'; }, waiting: function () { ws = '2026-09-21'; q = 'Grace'; }, future: function () { ws = NEXT; }, empty: function () { ws = '2026-07-13'; }, nomatch: function () { q = 'Ashworth'; },
@@ -852,7 +855,7 @@
     withdrawcorrection: function () { return function () { A7.withdrawCorrection(find('b2210', '2026-10-06').y.correction || S7.corrections()[0], function () { done('b2210', '2026-10-06', 'Request CR-1048 withdrawn.'); }); }; }
   };
   A7.ready(function (s) {
-    A7.closeAll(); sheet = null; sel = []; mode = s; q = s === 'default' && A7.q('q') || ''; stf = ''; page = 1; can = { schedule: true, correct: true };
+    A7.closeAll(); sheet = null; sel = []; mode = s; S7.leftover(s === 'afterend'); q = s === 'default' && A7.q('q') || ''; stf = ''; page = 1; can = { schedule: true, correct: true };
     var w = A7.q('week'); ws = s === 'default' && w && $('wk').querySelector('option[value="' + S7.monday(w) + '"]') ? S7.monday(w) : S7.CURRENT;
     $('ts-error').innerHTML = s === 'error' ? A7.error('the timesheets') : '';
     if (s === 'denied' || s === 'error') return;

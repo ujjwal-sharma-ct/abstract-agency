@@ -194,7 +194,17 @@
     var c = S7.corrections().filter(function (x) { return x.bookingId === b.id && x.date === date && x.status === 'Approved'; })[0];
     return c ? Object.assign({}, e, { role: c.to, waiting: c.awaitingPrice }) : e;
   }
+  // a sample: a booking cancelled on Thu 1 Oct, with an absence on Fri 2 Oct still waiting for the agency's reason
+  var LEFT = { b: 'b2219', d: '2026-10-02', e: E('Sick Leave', { pay: 'Unpaid', conf: 'Requested (awaiting agency)', comment: 'Rang the bakery on Thursday: unwell until Monday.' }) }, leftWas = null;
+  S7.leftover = function (on) {
+    var b = rawBooking(LEFT.b), k = LEFT.b + '|2026-09-28'; if (!!leftWas === !!on) return;
+    if (on) { leftWas = { endDate: b.endDate, cancelledAt: b.cancelledAt }; Object.assign(b, { endDate: '2026-10-01', cancelledAt: '2026-10-01T16:10:00' }); ENTRIES[LEFT.b] = {}; ENTRIES[LEFT.b][LEFT.d] = LEFT.e; STATUS[k] = 'Submitted'; }
+    else { Object.assign(b, leftWas); leftWas = null; delete ENTRIES[LEFT.b]; delete STATUS[k]; }
+  };
+  S7.leftover(new URLSearchParams(location.search).get('sample') === 'afterend');
   function recorded(b, date) {
+    // an absence keeps its confirmation when its booking stops covering the day
+    if (leftWas && b.id === LEFT.b && date === LEFT.d) { var lw = read().filter(function (e) { return e.t === 'justified' && e.b === b.id && e.d === date; })[0]; return lw ? Object.assign({}, LEFT.e, { conf: 'Justified', why: lw.reason, whyAt: lw.at }) : LEFT.e; }
     if (!inRange(b, date)) return null;
     var ws = monday(date);
     if (b.id === 'b2210') { var k = kofiWeek(ws); return k ? k.entries[date] || null : null; }
