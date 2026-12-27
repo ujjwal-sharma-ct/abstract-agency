@@ -60,19 +60,15 @@
         .hd .now, .hd .now b { color: #1d4ed8; font-weight: 600; }
         .hd .hc, .hd .r, .hd .td { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
         .rw { position: relative; padding: 20px 0 14px; border-bottom: 1px solid #e2e8f0; row-gap: 12px; }
-        .who { grid-column: 1 / 6; grid-row: 1; min-width: 0; font-size: .8125rem; color: #475569; line-height: 1.45; overflow-wrap: anywhere; }
+        .who { grid-column: 1 / 5; grid-row: 1; min-width: 0; font-size: .8125rem; color: #475569; line-height: 1.45; overflow-wrap: anywhere; }
         .who .nm { font-size: .9375rem; font-weight: 700; color: #0f172a; }
         .who .rf { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
         .who a { color: #1d4ed8; font-weight: 600; min-height: 28px; display: inline-flex; align-items: center; border-radius: 4px; }
         .who a:hover { text-decoration: underline; }
         .sh { display: inline-flex; align-items: center; gap: 6px; }
         .ic { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; border-radius: 5px; font-size: 10px; }
-        .cl { margin-top: 3px; font-weight: 500; color: #334155; }
-        .tot { grid-column: 6 / 8; grid-row: 1; text-align: right; font-size: .8125rem; color: #475569; }
-        .tot b { display: block; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
-        .tot > span { display: block; margin-top: 2px; }
-        .tot .pay { color: #0f172a; font-weight: 600; font-variant-numeric: tabular-nums; }
-        .tot .wt { font-size: .8125rem; line-height: 1.3; }
+        .cl { grid-column: 1 / -1; margin-top: 8px; font-size: .8125rem; font-weight: 500; color: #334155; }
+
         .day { min-width: 0; }
         .slot { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; width: calc(100% - 3px); height: 52px; padding: 0 2px; border-radius: 9px; font-size: .8125rem; line-height: 1.2; border: 1px solid transparent; }
         .slot b { font-size: .9375rem; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
@@ -92,7 +88,7 @@
         .slot.plan.jl::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: #cbd5e1; }
         .slot.plan:hover { background: #f8fafc; }
         .slot[aria-pressed=true] { outline: 2.5px solid #1d4ed8; outline-offset: 2px; z-index: 2; border-radius: 9px; }
-        .out { height: 52px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px; font-size: .8125rem; line-height: 1.2; color: #475569; }
+
         .fl { display: none; }
         .wait { color: #b45309; } .grey { color: #475569; } .blue { color: #1d4ed8; } .cov { color: #5B2E91; }
         /* under a day a pill has the day's width, so its words may take two lines */
@@ -125,7 +121,7 @@
         .ol .os { text-align: right; } .ol .on em { display: block; font-style: normal; font-weight: 600; color: #1d4ed8; }
         .ol :is(button, a):hover .on b, .ol :is(button, a)[aria-pressed=true] .on b { color: #1d4ed8; }
 
-        @container (max-width: 330px) { .who { grid-column: 1 / 5; } .tot { grid-column: 5 / 8; } .slot, .slot.plan, .slot strong { font-size: .8125rem; letter-spacing: -.03em; padding: 0; } .slot b { font-size: .9375rem; } .wkl h2 { font-size: 1.0625rem !important; } }
+        @container (max-width: 330px) { .who { grid-column: 1 / 5; } .slot, .slot.plan, .slot strong { font-size: .8125rem; letter-spacing: -.03em; padding: 0; } .slot b { font-size: .9375rem; } .wkl h2 { font-size: 1.0625rem !important; } }
         /* a phone's card runs to the screen's edges, so the seven days keep their width */
         @container (max-width: 639px) { .cols > :first-child { margin: 0 -16px; padding: 0 16px 16px; border-width: 1px 0; border-radius: 0; box-shadow: none; } }
         @container (max-width: 639px) { .bar { gap: 14px; margin-bottom: 14px; } .wk { justify-content: space-between; gap: 6px; } .wkl h2 { font-size: 1.375rem; } .sub { font-size: .8125rem; } }
@@ -141,19 +137,19 @@
             .tools nav { width: auto; margin-right: auto; } .fld { width: auto; } .fld.q { flex: 1 1 250px; max-width: 340px; }
             .ex { display: none; } .fl { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 7px 6px 0 0; font-size: .8125rem; line-height: 1.3; font-weight: 500; }
             .slot { width: calc(100% - 6px); height: 50px; font-size: .8125rem; border-radius: 10px; } .slot b { font-size: 1.0625rem; } .slot small { display: block; } .slot.plan { font-size: .8125rem; letter-spacing: 0; } .slot.plan:not(.jr) { width: calc(100% - 6px); }
-            .out { height: 50px; font-size: .8125rem; }
-            .who { grid-column: 1 / 7; } .who .mt { display: flex; flex-wrap: wrap; column-gap: 14px; align-items: center; } .tot { grid-column: 6 / 8; } .who { grid-column: 1 / 6; }
+
+             .who .mt { display: flex; flex-wrap: wrap; column-gap: 14px; align-items: center; } 
         }
         /* laptop and wider: the candidate, the week and the total on one line */
         @container (min-width: 980px) {
-            .hd, .rw { grid-template-columns: 212px repeat(7, minmax(0, 1fr)) 108px; }
+            .hd, .rw { grid-template-columns: 212px repeat(7, minmax(0, 1fr)) 142px; }
             .hd { padding: 0 0 10px; padding-top: 10px; text-align: left; font-size: .8125rem; } .hd > div { padding-left: 11px; } .hd b { display: inline; font-size: .8125rem; }
             .hd .hc, .hd .r, .hd .td { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; } .hd .hc { padding: 0; } .hd .r { text-align: right; padding: 0; }
             .rw { padding: 15px 0 13px; row-gap: 0; min-height: 108px; border-color: #e2e8f0; }
-            .who, .tot { grid-column: auto; grid-row: auto; } .who { padding-right: 16px; } .who .nm { font-size: .9375rem; } .who .mt { display: block; }
-            .tot b { height: 50px; line-height: 50px; } .tot > span { margin-top: 0; padding-top: 4px; }
-            .slot { align-items: flex-start; text-align: left; padding: 0 10px; } .slot.plan { padding: 0 11px; } .fl .cov { padding-left: 11px; }
-            .out { justify-content: flex-start; padding: 0 11px; gap: 12px; } .out::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; margin-right: 14px; }
+            .who { grid-column: auto; grid-row: auto; } .who { padding-right: 16px; } .who .nm { font-size: .9375rem; } .who .mt { display: block; }
+
+            .slot { align-items: flex-start; text-align: left; padding: 0 10px; } .slot.plan { padding: 0 11px; } .fl :is(.cov, .grey) { padding-left: 11px; }
+
         }
         @container (min-width: 1260px) { #nums b { font-size: 1.875rem; } .bar { grid-template-columns: minmax(0, 600px) minmax(0, 840px); justify-content: space-between; align-items: start; gap: 32px; } .wk { padding-top: 2px; } }
         /* room for the panel beside the grid */
@@ -167,11 +163,38 @@
             #rail .hint { color: #475569; margin-bottom: 14px; max-width: 34ch; } #rail .dt { position: relative; } #rail .dt .top { padding-right: 40px; } #rail .dt .bd { margin-top: 16px; }
             #rail .x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; color: #334155; }
         }
-        @container (min-width: 980px) and (max-width: 1100px) { .cols > :first-child { padding: 0 14px 16px; } .fl { padding-right: 0; } .fl .a7-pill { padding: 2px 4px; gap: 3px; } }
-        @container (min-width: 980px) and (max-width: 1060px), (min-width: 1400px) and (max-width: 1499px) { .slot, .slot.plan, .out { padding: 0 7px; } .fl .cov, .hd > div { padding-left: 8px; } .hd .hc { padding: 0; } }
-        @container (min-width: 1500px) { .hd, .rw { grid-template-columns: 248px repeat(7, minmax(0, 1fr)) 112px; } .slot { padding: 0 14px; } .slot.plan, .out { padding: 0 14px; } .fl .cov, .hd > div { padding-left: 14px; } .hd .hc { padding: 0; } }
+        @container (min-width: 980px) and (max-width: 1100px) { .cols > :first-child { padding: 0 14px 16px; } .fl { padding-right: 5px; } .fl .a7-pill { padding: 2px 4px; gap: 3px; } }
+        @container (min-width: 980px) and (max-width: 1060px), (min-width: 1400px) and (max-width: 1499px) { .slot, .slot.plan { padding: 0 7px; } .fl :is(.cov, .grey), .hd > div { padding-left: 8px; } .hd .hc { padding: 0; } }
+        @container (min-width: 1500px) { .hd, .rw { grid-template-columns: 248px repeat(7, minmax(0, 1fr)) 152px; } .slot { padding: 0 14px; } .slot.plan { padding: 0 14px; } .fl :is(.cov, .grey), .hd > div { padding-left: 14px; } .hd .hc { padding: 0; } }
         /* the drawer on a phone is as tall as what it holds */
         @media (max-width: 639px) { .a7-panel:has(.a7-fit) { height: auto; max-height: 86vh; } }
+        /* the week's total, its status and what can be done with it. A phone: the hours beside the name, the status and the buttons under the days */
+        .tot { display: contents; }
+        .th { grid-column: 5 / 8; grid-row: 1; text-align: right; font-size: .8125rem; line-height: 1.45; color: #475569; }
+        .th b { display: block; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; white-space: nowrap; } .th b small { font-size: .8125rem; font-weight: 600; color: #475569; }
+        .th > span { display: inline-block; margin-left: 10px; font-variant-numeric: tabular-nums; } .th .pay { color: #0f172a; font-weight: 600; }
+        .ta { grid-column: 1 / -1; order: 9; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .8125rem; color: #475569; }
+        .ta .a7-pill { white-space: normal; text-align: left; border-radius: 14px; } .ta > .go:first-of-type { margin-left: auto; }
+        .ta .go { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid #1d4ed8; border-radius: 8px; background: #fff; color: #1d4ed8; font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+        .ta .go:hover { background: #1d4ed8; color: #fff; } .ta .go.alt { border-color: #94a3b8; color: #334155; } .ta .go.alt:hover { background: #e2e8f0; color: #0f172a; }
+        /* a day outside the booking is a day like the others, greyed; a phone joins them in one box */
+        .out { height: 52px; width: calc(100% - 3px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px; border: 1px solid #dbe2ea; border-radius: 9px; background: #f1f5f9; font-size: .8125rem; line-height: 1.2; color: #475569; }
+        .out > span + span { display: none; }
+        .slot.off { border-color: #dbe2ea; }
+        /* tablet and small laptop: the total and the buttons on two lines at the right, beside the candidate's two */
+        @container (min-width: 640px) {
+            .tot { grid-column: 5 / 8; grid-row: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+            .th { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; column-gap: 12px; } .th > span { margin: 0; } .th b { order: 9; }
+            .ta { justify-content: flex-end; gap: 6px; } .ta > .go:first-of-type { margin-left: 4px; } .ta .go { min-height: 30px; padding: 0 13px; }
+            .out { width: auto; height: 50px; padding: 0; border: 0; background: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+            .out > span, .out > span + span { display: flex; align-items: center; justify-content: center; width: calc(100% - 6px); height: 50px; padding: 0 4px; border: 1px solid #dbe2ea; border-radius: 10px; background: #f1f5f9; }
+        }
+        /* laptop and wider: a column of its own at the end of the row */
+        @container (min-width: 980px) {
+            .tot { grid-column: auto; grid-row: auto; gap: 7px; } .th { display: block; } .th > span { margin-left: 8px; } .th > span:first-of-type { margin-left: 0; }
+            .out > span, .out > span + span { justify-content: flex-start; text-align: left; padding: 0 10px; }
+        }
+        @container (min-width: 980px) and (max-width: 1060px), (min-width: 1400px) and (max-width: 1499px) { .out > span, .out > span + span { padding: 0 7px; } }
     </style>
     <script>
         tailwind.config = {
@@ -603,8 +626,8 @@
   function flags(r, y) {
     var e = y.entry, k = kind(r, y), f = [], cov = covered(r, y); if (k === 'out') return f;
     if (k === 'abs') f.push(['only', '', e.st + (e.pay ? ', ' + e.pay : '')]);
-    if ((k === 'work' || k === 'abs') && y.booked.state === 'Not Booked') f.push(['grey', 'Not Booked', k === 'work' ? 'Worked, but Not Booked' : 'Not Booked']);
-    if (k === 'off' && e && y.booked.state === 'Booked') f.push(['blue', 'Booked', 'Recorded Not Booked, still Booked']);
+    if ((k === 'work' || k === 'abs') && y.booked.state === 'Not Booked') f.push(['plain', 'You un-booked it', 'You un-booked this day']);
+    if (k === 'off' && e && y.booked.state === 'Booked' && y.booked.explicit) f.push(['plain', 'You booked it', 'You booked this day']);   // a day nobody set says nothing here; its panel does
     if (cov) f.push(['cov', cov, 'Covered as ' + cov]);
     if (k === 'work' && shiftOf(r.booking, e) !== r.booking.shiftName) f.push(['plain', e.shift, e.shift + ' Shift']);
     if (e && e.unmet) f.push(['wait', 'Compliance exception', 'Compliance exception']);
@@ -626,7 +649,7 @@
     var out = '', D = r.days;
     for (var i = 0; i < 7; i++) {
       var k = kind(r, D[i]), n = 1;
-      if (k === 'out') { while (i + n < 7 && kind(r, D[i + n]) === 'out') n++; out += '<div class="out" role="cell" aria-colspan="' + n + '" style="grid-column:span ' + n + '"><span>Outside booking</span></div>'; i += n - 1; continue; }
+      if (k === 'out') { while (i + n < 7 && kind(r, D[i + n]) === 'out') n++; out += '<div class="out" role="cell" aria-colspan="' + n + '" style="grid-column:span ' + n + ';--n:' + n + '"><span>Outside booking</span>' + '<span aria-hidden="true">Outside booking</span>'.repeat(n - 1) + '</div>'; i += n - 1; continue; }
       out += day(r, D[i], k, k === 'plan' ? (D[i - 1] && kind(r, D[i - 1]) === k ? ' jl' : '') + (D[i + 1] && kind(r, D[i + 1]) === k ? ' jr' : '') : '');
     }
     return out;
@@ -652,8 +675,8 @@
   function detail(r) { return 'agency.bookings.booking-detail.html?id=' + r.booking.id + '&amp;week=' + r.weekStart; }
   function row(r) {
     var b = r.booking, t = r.timesheet, sh = S7.shiftKey(b.shiftName);
-    return '<div class="rw" role="row"><div class="who" role="rowheader"><p class="nm">' + esc(b.candidateName) + '</p><div class="mt"><p>' + esc(b.jobRoleTitle) + '</p><p>' + esc(b.clientName) + ', ' + esc(b.orgNodeName) + '</p><p class="rf">' + (r.synthetic ? '<span class="font-semibold">' + b.reference + '</span>' : '<a href="' + detail(r) + '">' + b.reference + '</a>') + '<span class="sh"><i class="ic a7-' + sh + ' b-' + sh + ' fa-solid ' + ICON[sh] + '" aria-hidden="true"></i>' + esc(b.shiftName) + '</span></p></div>' + (closed(b) ? '<p class="cl">' + closed(b) + '</p>' : '') + '</div>' +
-      lane(r) + '<div class="tot" role="cell"><b>' + (t ? r.workedHours.toFixed(2) : '—') + '</b><span>' + (t ? A7.badge(t.status, true) : 'No timesheet yet') + '</span>' + pay(r) + '</div>' + notes(r) + '</div>';
+    return '<div class="rw" role="row"><div class="who" role="rowheader"><p class="nm">' + esc(b.candidateName) + '</p><div class="mt"><p>' + esc(b.jobRoleTitle) + '</p><p>' + esc(b.clientName) + ', ' + esc(b.orgNodeName) + '</p><p class="rf">' + (r.synthetic ? '<span class="font-semibold">' + b.reference + '</span>' : '<a href="' + detail(r) + '">' + b.reference + '</a>') + '<span class="sh"><i class="ic a7-' + sh + ' b-' + sh + ' fa-solid ' + ICON[sh] + '" aria-hidden="true"></i>' + esc(b.shiftName) + '</span></p></div>' + '</div>' +
+      lane(r) + '<div class="tot" role="cell"><div class="th"><b>' + (t ? r.workedHours.toFixed(2) + ' <small>hrs</small>' : '—') + '</b>' + pay(r) + '</div><div class="ta">' + (t ? A7.badge(t.status, true) : 'No timesheet yet') + '</div></div>' + (closed(b) ? '<p class="cl" role="cell">' + closed(b) + '</p>' : '') + notes(r) + '</div>';
   }
   function head() { return '<div class="hd" role="row"><div role="columnheader" class="hc">Candidate</div>' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { var d = S7.add(ws, i), p = S7.day(d).split(' '), t = d === S7.TODAY; return '<div role="columnheader"' + (t ? ' class="now"' : '') + '>' + (t ? '<span class="td">Today, </span>' : '') + p[0] + ' <b>' + p[1] + '</b></div>'; }).join('') + '<div role="columnheader" class="r">Week total</div></div>'; }
 
