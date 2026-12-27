@@ -179,11 +179,11 @@
         .ta .go:hover { background: #1d4ed8; color: #fff; } .ta .go.alt { border-color: #94a3b8; color: #334155; } .ta .go.alt:hover { background: #e2e8f0; color: #0f172a; }
         /* a day outside the booking is a day like the others, greyed; a phone joins them in one box */
         .out { height: 52px; width: calc(100% - 3px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 4px; border: 1px solid #dbe2ea; border-radius: 9px; background: #f1f5f9; font-size: .8125rem; line-height: 1.2; color: #475569; }
-        .out > span + span { display: none; }
+        .out > span + span { display: none; } .fl:empty { padding: 0 !important; }
         .slot.off { border-color: #dbe2ea; }
         /* tablet and small laptop: the total and the buttons on two lines at the right, beside the candidate's two */
         @container (min-width: 640px) {
-            .tot { grid-column: 5 / 8; grid-row: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+            .who { grid-column: 1 / 6; } .tot { grid-column: 6 / 8; grid-row: 1; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
             .th { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; column-gap: 12px; } .th > span { margin: 0; } .th b { order: 9; }
             .ta { justify-content: flex-end; gap: 6px; } .ta > .go:first-of-type { margin-left: 4px; } .ta .go { min-height: 30px; padding: 0 13px; }
             .out { width: auto; height: 50px; padding: 0; border: 0; background: none; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
@@ -191,7 +191,7 @@
         }
         /* laptop and wider: a column of its own at the end of the row */
         @container (min-width: 980px) {
-            .tot { grid-column: auto; grid-row: auto; gap: 7px; } .th { display: block; } .th > span { margin-left: 8px; } .th > span:first-of-type { margin-left: 0; }
+            .who { grid-column: auto; } .tot { grid-column: auto; grid-row: auto; gap: 7px; } .th { display: block; } .th > span { margin-left: 8px; } .th > span:first-of-type { margin-left: 0; }
             .out > span, .out > span + span { justify-content: flex-start; text-align: left; padding: 0 10px; }
         }
         @container (min-width: 980px) and (max-width: 1060px), (min-width: 1400px) and (max-width: 1499px) { .out > span, .out > span + span { padding: 0 7px; } }
